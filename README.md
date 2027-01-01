@@ -1,9 +1,14 @@
 # Banish: a Mac app uninstaller you can undo
 
-Banish is a free, open-source uninstaller for macOS. Pick an app, see every file it found and why,
-move the ticked ones to the Trash, and put them back if you change your mind.
+Banish is a free, open-source Mac app uninstaller for macOS 14 and later. Choose an app, review
+the files Banish found and why they match, then move only the items you select to the Trash. If
+you change your mind, put them back from Banish's history.
 
 SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network access, no permanent deletion.
+
+**[Download Banish 0.2.0-beta.2](https://github.com/macshed/banish/releases/tag/v0.2.0-beta.2)** ·
+[View all releases](https://github.com/macshed/banish/releases) ·
+[Browse the source](https://github.com/macshed/banish)
 
 > **Status: pre-release.** Matching, removal and Put Back are tested against fake apps, a fake
 > Library and a fake Trash. They have not yet been exercised on real apps and the real Trash, so
@@ -33,12 +38,12 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 
 The pictures are drawn offscreen from made-up apps.
 
-## Install
+## Download and install
 
-Download `Banish-<version>.zip` from [Releases](https://github.com/macshed/banish/releases),
-if one is published, unzip it and move Banish to Applications. It is ad-hoc signed and **not
-notarized**, so on first launch macOS will refuse; open System Settings › Privacy & Security and
-choose **Open Anyway**. Compare the download with the `.sha256` file next to it.
+Download the current pre-release from [GitHub Releases](https://github.com/macshed/banish/releases),
+unzip it and move Banish to Applications. The app is ad-hoc signed and **not notarized**, so
+macOS blocks the first launch; open System Settings › Privacy & Security and choose **Open
+Anyway**. Compare the download with the `.sha256` checksum file next to it.
 
 Banish works without Full Disk Access. With it, macOS lets Banish read more app data (such as
 sandbox containers) and the Trash. Settings (⌘,) has a button to the right pane.

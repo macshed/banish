@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-beta.2 (2027-01-01)
+
+### Changed
+- Clarified the macOS version requirement, pre-release download, and installation guidance in
+  the README.
+
 ## 0.2.0-beta.1 (2026-12-22)
 
 ### Changed
