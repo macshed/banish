@@ -4,6 +4,10 @@
 
 ### Added
 
+- Read-only Storage overview (Apps / Leftovers / History / Storage): measures the approved
+  Library and application folders via `StorageScan` (reusing `PathPolicy` and `FileSafety`),
+  grouped by category with size and item count, searchable and sortable by size or name, with
+  Show in Finder only. Nothing can be moved or removed from this view.
 - Put Back for legacy 0.1 Storage and Junk Cleanup records across the folders those tools used
   (Caches, Logs, Preferences including ByHost, Application Support, Saved Application State,
   HTTPStorages, WebKit). Anything that cannot be restored is reported with a clear reason, and

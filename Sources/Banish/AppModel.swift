@@ -6,12 +6,19 @@ enum Tab: String, CaseIterable, Identifiable {
     case apps = "Apps"
     case leftovers = "Leftovers"
     case history = "History"
+    case storage = "Storage"
     var id: Self { self }
 }
 
 enum AppSort: String, CaseIterable, Identifiable {
     case size = "Size"
     case lastUsed = "Longest unused"
+    case name = "Name"
+    var id: Self { self }
+}
+
+enum StorageSort: String, CaseIterable, Identifiable {
+    case size = "Size"
     case name = "Name"
     var id: Self { self }
 }
@@ -23,7 +30,16 @@ struct RemovalRequest {
 
 @MainActor
 final class AppModel: ObservableObject {
-    @Published var tab: Tab = .apps { didSet { if tab == .leftovers, leftovers == nil { loadLeftovers() } } }
+    @Published var tab: Tab = .apps {
+        didSet {
+            if oldValue == .storage, tab != .storage {
+                storageTask?.cancel()
+                scanningStorage = false
+            }
+            if tab == .leftovers, leftovers == nil { loadLeftovers() }
+            if tab == .storage, storage == nil || storageFailed { loadStorage() }
+        }
+    }
     @Published var apps: [InstalledApp] = []
     @Published var search = ""
     @Published var sort: AppSort = .size
@@ -48,6 +64,13 @@ final class AppModel: ObservableObject {
     @Published var leftoverSearch = ""
     @Published var showKeptLeftovers = false
 
+    /// nil until the first storage scan.
+    @Published var storage: [StorageGroup]?
+    @Published var scanningStorage = false
+    @Published var storageSearch = ""
+    @Published var storageSort: StorageSort = .size
+    @Published private(set) var storageFailed = false
+
     @Published var showWelcome = !UserDefaults.standard.bool(forKey: "banish.welcomeSeen")
     @Published var showHelp = false
     @Published var explaining: Candidate?
@@ -68,6 +91,7 @@ final class AppModel: ObservableObject {
     private var sizeTask: Task<Void, Never>?
     private var loadTask: Task<Void, Never>?
     private var leftoversTask: Task<Void, Never>?
+    private var storageTask: Task<Void, Never>?
     private var started = false
 
     init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil) {
@@ -127,6 +151,27 @@ final class AppModel: ObservableObject {
                 item.bundleID.localizedCaseInsensitiveContains(query) ||
                 item.category.rawValue.localizedCaseInsensitiveContains(query) ||
                 item.reason.localizedCaseInsensitiveContains(query)
+        }
+    }
+
+    var visibleStorage: [StorageGroup] {
+        let query = storageSearch.trimmingCharacters(in: .whitespacesAndNewlines)
+        let filtered = (storage ?? []).filter { group in
+            query.isEmpty ||
+                group.name.localizedCaseInsensitiveContains(query) ||
+                group.category.rawValue.localizedCaseInsensitiveContains(query)
+        }
+        return filtered.sorted { left, right in
+            switch storageSort {
+            case .size where left.bytes != right.bytes:
+                return left.bytes > right.bytes
+            case .name where left.name.caseInsensitiveCompare(right.name) != .orderedSame:
+                return left.name.localizedCaseInsensitiveCompare(right.name) == .orderedAscending
+            case .size, .name:
+                return left.bytes != right.bytes
+                    ? left.bytes > right.bytes
+                    : left.name.localizedCaseInsensitiveCompare(right.name) == .orderedAscending
+            }
         }
     }
 
@@ -214,6 +259,7 @@ final class AppModel: ObservableObject {
             loading = false
         }
         if tab == .leftovers || leftovers != nil || scanningLeftovers { loadLeftovers() }
+        if tab == .storage || storage != nil || scanningStorage { loadStorage() }
     }
 
     private func measureSizes() {
@@ -460,6 +506,33 @@ final class AppModel: ObservableObject {
             let historyWarning = records == nil ? ["Removal history could not be read."] : []
             leftovers = CleanupScanResult(candidates: result.candidates, warnings: historyWarning + result.warnings)
             scanningLeftovers = false
+        }
+    }
+
+    // MARK: - Storage (read-only)
+
+    func loadStorage() {
+        storageTask?.cancel()
+        scanningStorage = true
+        storageFailed = false
+        let policy = policy
+
+        storageTask = Task {
+            let work = Task.detached(priority: .userInitiated) {
+                try await StorageScan(policy: policy).scan()
+            }
+            let result = await withTaskCancellationHandler {
+                try? await work.value
+            } onCancel: {
+                work.cancel()
+            }
+            guard !Task.isCancelled else { return }
+            if let result {
+                storage = result
+            } else if !(work.isCancelled) {
+                storageFailed = true
+            }
+            scanningStorage = false
         }
     }
 
