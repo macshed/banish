@@ -47,6 +47,8 @@ final class AppModel: ObservableObject {
     @Published var scanningLeftovers = false
     @Published var leftoverSearch = ""
     @Published var showKeptLeftovers = false
+    @Published var leftoverGrouping: LeftoverGrouping = .bundleID
+    @Published var leftoverSort: LeftoverSort = .largest
 
     @Published var showWelcome = !UserDefaults.standard.bool(forKey: "banish.welcomeSeen")
     @Published var showHelp = false
@@ -128,6 +130,16 @@ final class AppModel: ObservableObject {
                 item.category.rawValue.localizedCaseInsensitiveContains(query) ||
                 item.reason.localizedCaseInsensitiveContains(query)
         }
+    }
+
+    var leftoverSections: [LeftoverSection] {
+        LeftoverOrganizer.sections(
+            visibleLeftovers(), grouping: leftoverGrouping, sort: leftoverSort)
+    }
+
+    func leftoverSectionTitle(_ section: LeftoverSection) -> String {
+        let name = leftoverGrouping == .developer ? "\(section.title) · developer" : section.title
+        return "\(name) · \(section.items.count) · \(formattedBytes(section.bytes))"
     }
 
     var movedTotal: Int {
