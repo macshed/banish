@@ -49,6 +49,7 @@ if nm -u "$BIN" 2>/dev/null | grep -Eq 'SMJobBless|AuthorizationExecuteWithPrivi
     fail "privileged-helper symbols found in the app binary"
 fi
 echo "No privileged-helper symbols in the app binary."
+./Scripts/check-safety.sh || fail "static safety check failed"
 
 step "Localization catalog"
 python3 Scripts/check-localization.py || fail "localization catalog check failed"
