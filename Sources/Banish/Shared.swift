@@ -83,11 +83,11 @@ struct CandidateRow: View {
     private var blocked: Bool { item.eligibility == .blocked }
 
     private var certainty: String {
-        if blocked { return "Kept" }
+        if blocked { return String(localized: "Kept") }
         switch item.confidence {
-        case .high: return item.preselected ? "Certain" : "Exact match"
-        case .likely: return "Likely"
-        case .review: return "Unsure"
+        case .high: return item.preselected ? String(localized: "Certain") : String(localized: "Exact match")
+        case .likely: return String(localized: "Likely")
+        case .review: return String(localized: "Unsure")
         }
     }
 
@@ -109,7 +109,7 @@ struct CandidateRow: View {
                         .foregroundStyle(.secondary)
                         .frame(width: 16)
                         .accessibilityHidden(true)
-                    Text(title).fontWeight(.medium)
+                    Text(LocalizedStringKey(title)).fontWeight(.medium)
                     Text(certainty)
                         .font(.caption.weight(.medium))
                         .foregroundStyle(item.preselected ? Color.green : blocked || item.confidence == .high ? .secondary : .orange)
@@ -135,7 +135,7 @@ struct CandidateRow: View {
             }
             .buttonStyle(.borderless)
             .help("Explain this item")
-            .accessibilityLabel("Explain \(item.url.lastPathComponent)")
+            .accessibilityLabel(String(format: String(localized: "Explain %@"), item.url.lastPathComponent))
 
             Button {
                 model.reveal(item.url)
@@ -144,7 +144,7 @@ struct CandidateRow: View {
             }
             .buttonStyle(.borderless)
             .help("Show in Finder")
-            .accessibilityLabel("Show \(item.url.lastPathComponent) in Finder")
+            .accessibilityLabel(String(format: String(localized: "Show %@ in Finder"), item.url.lastPathComponent))
         }
         .padding(.vertical, 4)
     }
@@ -155,13 +155,21 @@ struct RemoveBar: View {
     @EnvironmentObject private var model: AppModel
     let plan: [Candidate]
 
+    private var summary: String {
+        guard !plan.isEmpty else { return String(localized: "Nothing ticked") }
+        let items = plan.count == 1
+            ? String(localized: "1 item")
+            : String(format: String(localized: "%lld items"), plan.count)
+        return "\(items) · \(formattedBytes(plan.compactMap(\.bytes).reduce(0, +)))"
+    }
+
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(plan.isEmpty ? "Nothing ticked" : "\(plan.count) item\(plan.count == 1 ? "" : "s") · \(formattedBytes(plan.compactMap(\.bytes).reduce(0, +)))")
+                Text(verbatim: summary)
                     .fontWeight(.medium)
                     .monospacedDigit()
-                Text("Goes to the Trash. You can put it back.")
+                Text(String(localized: "Goes to the Trash. You can put it back."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

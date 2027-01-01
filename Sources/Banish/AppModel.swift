@@ -8,6 +8,15 @@ enum Tab: String, CaseIterable, Identifiable {
     case history = "History"
     case storage = "Storage"
     var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .apps: String(localized: "Apps")
+        case .leftovers: String(localized: "Leftovers")
+        case .history: String(localized: "History")
+        case .storage: String(localized: "Storage")
+        }
+    }
 }
 
 enum AppSort: String, CaseIterable, Identifiable {
@@ -15,12 +24,27 @@ enum AppSort: String, CaseIterable, Identifiable {
     case lastUsed = "Longest unused"
     case name = "Name"
     var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .size: String(localized: "Size")
+        case .lastUsed: String(localized: "Longest unused")
+        case .name: String(localized: "Name")
+        }
+    }
 }
 
 enum StorageSort: String, CaseIterable, Identifiable {
     case size = "Size"
     case name = "Name"
     var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .size: String(localized: "Size")
+        case .name: String(localized: "Name")
+        }
+    }
 }
 
 struct RemovalRequest {
@@ -203,8 +227,10 @@ final class AppModel: ObservableObject {
     }
 
     func leftoverSectionTitle(_ section: LeftoverSection) -> String {
-        let name = leftoverGrouping == .developer ? "\(section.title) · developer" : section.title
-        return "\(name) · \(section.items.count) · \(formattedBytes(section.bytes))"
+        let name = leftoverGrouping == .developer
+            ? String(format: String(localized: "%@ · developer"), section.title)
+            : section.title
+        return String(format: String(localized: "%@ · %lld · %@"), name, section.items.count, formattedBytes(section.bytes))
     }
 
     var movedTotal: Int {
@@ -224,7 +250,7 @@ final class AppModel: ObservableObject {
         if let url = item.trashed, FileManager.default.fileExists(atPath: url.path) {
             reveal(url)
         } else {
-            message = "This item is no longer in the Trash (it may have been emptied)."
+            message = String(localized: "This item is no longer in the Trash (it may have been emptied).")
         }
     }
 
@@ -287,7 +313,7 @@ final class AppModel: ObservableObject {
             } catch {
                 guard !Task.isCancelled else { return }
                 message = error.localizedDescription
-                inventoryWarnings = ["The app list could not be refreshed."]
+                inventoryWarnings = [String(localized: "The app list could not be refreshed.")]
             }
             loading = false
         }
@@ -357,13 +383,13 @@ final class AppModel: ObservableObject {
         tab = .apps
         if let app = apps.first(where: { $0.url.standardizedFileURL.path == path }) {
             if app.protected {
-                message = "\(app.name) is part of macOS or is Banish itself, so it can't be removed."
+                message = String(format: String(localized: "%@ is part of macOS or is Banish itself, so it can't be removed."), app.name)
             } else {
                 search = ""
                 selectedPath = app.url.path
             }
         } else {
-            message = "Banish removes apps that are in the Applications folder. Move “\(url.lastPathComponent)” there, then press ⌘R."
+            message = String(format: String(localized: "Banish removes apps that are in the Applications folder. Move “%@” there, then press ⌘R."), url.lastPathComponent)
         }
     }
 
@@ -371,7 +397,7 @@ final class AppModel: ObservableObject {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.application]
         panel.directoryURL = policy.applicationRoots.first
-        panel.prompt = "Show Files"
+        panel.prompt = String(localized: "Show Files")
         if panel.runModal() == .OK, let url = panel.url { open(url) }
     }
 
@@ -420,7 +446,7 @@ final class AppModel: ObservableObject {
                 }
                 try? await Task.sleep(nanoseconds: 250_000_000)
             }
-            message = "\(app.name) is still running. Quit it (it may live in the menu bar), then try again. Nothing was moved."
+            message = String(format: String(localized: "%@ is still running. Quit it (it may live in the menu bar), then try again. Nothing was moved."), app.name)
         }
     }
 
@@ -481,7 +507,7 @@ final class AppModel: ObservableObject {
             do {
                 history = try await operations.history()
             } catch {
-                message = "Banish could not read its history, so it will not move anything. \(error.localizedDescription)"
+                message = String(format: String(localized: "Banish could not read its history, so it will not move anything. %@"), error.localizedDescription)
             }
         }
     }
@@ -658,7 +684,7 @@ final class AppModel: ObservableObject {
                 work.cancel()
             }
             guard !Task.isCancelled else { return }
-            let historyWarning = records == nil ? ["Removal history could not be read."] : []
+            let historyWarning = records == nil ? [String(localized: "Removal history could not be read.")] : []
             leftovers = CleanupScanResult(candidates: result.candidates, warnings: historyWarning + result.warnings)
             scanningLeftovers = false
         }

@@ -24,6 +24,17 @@ mkdir -p ".build/Banish.iconset"
 cp "$BIN/Banish" "$APP/Contents/MacOS/Banish"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 
+# String Catalog translations: SwiftPM compiles Localizable.xcstrings into the
+# target's resource bundle; Bundle.main only looks in Contents/Resources/*.lproj.
+for bundle in "$BIN"/*.bundle; do
+    [ -d "$bundle" ] || continue
+    for lproj in "$bundle/Contents/Resources"/*.lproj; do
+        [ -d "$lproj" ] || continue
+        rm -rf "$APP/Contents/Resources/$(basename "$lproj")"
+        cp -R "$lproj" "$APP/Contents/Resources/"
+    done
+done
+
 # VERSION=0.2.0 overrides the number in Info.plist (the release workflow sets it from the tag).
 if [ -n "${VERSION:-}" ]; then
     /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$APP/Contents/Info.plist"

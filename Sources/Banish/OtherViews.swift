@@ -12,10 +12,10 @@ struct LeftoversView: View {
                     .frame(maxWidth: 240)
                 Menu {
                     Picker("Group by", selection: $model.leftoverGrouping) {
-                        ForEach(LeftoverGrouping.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(LeftoverGrouping.allCases) { Text($0.title).tag($0) }
                     }
                 } label: {
-                    Label("Group: \(model.leftoverGrouping.rawValue)",
+                    Label(String(format: String(localized: "Group: %@"), model.leftoverGrouping.title),
                           systemImage: "square.stack.3d.up")
                 }
                 .menuStyle(.borderlessButton)
@@ -23,17 +23,17 @@ struct LeftoversView: View {
                 .help("Group leftovers by bundle ID or by developer")
                 Menu {
                     Picker("Sort by", selection: $model.leftoverSort) {
-                        ForEach(LeftoverSort.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(LeftoverSort.allCases) { Text($0.title).tag($0) }
                     }
                 } label: {
-                    Label("Sort: \(model.leftoverSort.rawValue)",
+                    Label(String(format: String(localized: "Sort: %@"), model.leftoverSort.title),
                           systemImage: "arrow.up.arrow.down")
                 }
                 .menuStyle(.borderlessButton)
                 .fixedSize()
                 .help("Sort old removal groups and their items")
                 if model.keptLeftoverCount > 0 {
-                    Toggle("Show kept (\(model.keptLeftoverCount))", isOn: $model.showKeptLeftovers)
+                    Toggle(String(format: String(localized: "Show kept (%lld)"), model.keptLeftoverCount), isOn: $model.showKeptLeftovers)
                         .help("Items Banish will not remove: used by another app, unowned, or not attributed by history.")
                 }
                 Spacer()
@@ -56,10 +56,10 @@ struct LeftoversView: View {
                 if visible.isEmpty {
                     EmptyState(
                         symbol: "line.3.horizontal.decrease.circle",
-                        title: "Nothing matches",
+                        title: String(localized: "Nothing matches"),
                         text: model.keptLeftoverCount > 0 && !model.showKeptLeftovers
-                            ? "No removable leftovers match. Turn on “Show kept” to see what Banish left alone and why."
-                            : "No leftovers match “\(model.leftoverSearch)”."
+                            ? String(localized: "No removable leftovers match. Turn on “Show kept” to see what Banish left alone and why.")
+                            : String(format: String(localized: "No leftovers match “%@”."), model.leftoverSearch)
                     ) {
                         if model.keptLeftoverCount > 0 && !model.showKeptLeftovers {
                             Button("Show kept") { model.showKeptLeftovers = true }
@@ -83,8 +83,8 @@ struct LeftoversView: View {
             } else if let result = model.leftovers {
                 EmptyState(
                     symbol: "checkmark.circle",
-                    title: "No leftovers found",
-                    text: (["No caches, logs, preferences or saved state from a missing app were found."] +
+                    title: String(localized: "No leftovers found"),
+                    text: ([String(localized: "No caches, logs, preferences or saved state from a missing app were found.")] +
                         result.warnings).joined(separator: " ")
                 ) {}
             }
@@ -93,22 +93,40 @@ struct LeftoversView: View {
 
 }
 
+extension LeftoverGrouping {
+    var title: String { String(localized: String.LocalizationValue(rawValue)) }
+}
+
+extension LeftoverSort {
+    var title: String { String(localized: String.LocalizationValue(rawValue)) }
+}
+
 struct HistoryView: View {
     @EnvironmentObject private var model: AppModel
+
+    private var summary: String {
+        let removals = model.history.count == 1
+            ? String(localized: "1 removal")
+            : String(format: String(localized: "%lld removals"), model.history.count)
+        let items = model.movedTotal == 1
+            ? String(localized: "1 item in the Trash")
+            : String(format: String(localized: "%lld items in the Trash"), model.movedTotal)
+        return String(format: String(localized: "%@ · %@ · %@"), removals, items, formattedBytes(model.movedBytesTotal))
+    }
 
     var body: some View {
         if model.history.isEmpty {
             EmptyState(
                 symbol: "clock.arrow.circlepath",
-                title: "Nothing removed yet",
-                text: "What you move to the Trash with Banish is listed here, so you can put it back."
+                title: String(localized: "Nothing removed yet"),
+                text: String(localized: "What you move to the Trash with Banish is listed here, so you can put it back.")
             ) {
                 Button("Show Apps") { model.tab = .apps }
             }
         } else {
             VStack(spacing: 0) {
                 HStack {
-                    Text("\(model.history.count) removal\(model.history.count == 1 ? "" : "s") · \(model.movedTotal) item\(model.movedTotal == 1 ? "" : "s") in the Trash · \(formattedBytes(model.movedBytesTotal))")
+                    Text(verbatim: summary)
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .monospacedDigit()
@@ -157,10 +175,10 @@ struct HistoryRow: View {
                         }
                         .buttonStyle(.borderless)
                         .help("Show in Trash")
-                        .accessibilityLabel("Show \(item.original.lastPathComponent) in the Trash")
+                        .accessibilityLabel(String(format: String(localized: "Show %@ in the Trash"), item.original.lastPathComponent))
                         Button("Put Back") { model.putBack(entry.id, item: item.id) }
                             .disabled(model.busy)
-                            .accessibilityLabel("Put back \(item.original.lastPathComponent)")
+                            .accessibilityLabel(String(format: String(localized: "Put back %@"), item.original.lastPathComponent))
                     }
                 }
                 .padding(.vertical, 2)
@@ -169,7 +187,7 @@ struct HistoryRow: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(entry.appName).fontWeight(.medium)
-                    Text("\(entry.date.formatted(date: .abbreviated, time: .shortened)) · \(entry.movedCount) of \(entry.items.count) in Trash · \(formattedBytes(entry.movedBytes))")
+                    Text(verbatim: String(format: String(localized: "%@ · %lld of %lld in Trash · %@"), entry.date.formatted(date: .abbreviated, time: .shortened), entry.movedCount, entry.items.count, formattedBytes(entry.movedBytes)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -177,7 +195,7 @@ struct HistoryRow: View {
                 if entry.movedCount > 0 {
                     Button("Put Back All") { model.putBack(entry.id) }
                         .disabled(model.busy)
-                        .accessibilityLabel("Put back everything from \(entry.appName)")
+                        .accessibilityLabel(String(format: String(localized: "Put back everything from %@"), entry.appName))
                 }
             }
             .padding(.vertical, 4)

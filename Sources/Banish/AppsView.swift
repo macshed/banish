@@ -26,7 +26,7 @@ struct AppsView: View {
                 .textFieldStyle(.roundedBorder)
                 .focused($searching)
             Picker("Sort by", selection: $model.sort) {
-                ForEach(AppSort.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(AppSort.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.menu)
 
@@ -39,15 +39,16 @@ struct AppsView: View {
                     if model.loading {
                         ProgressView("Looking for apps…")
                     } else {
-                        Text(model.search.isEmpty ? "No removable apps found." : "No app matches “\(model.search)”.")
+                        Text(verbatim: emptySearchMessage)
                             .foregroundStyle(.secondary)
                     }
                 }
             }
 
-            Text("\(apps.count) apps. macOS’s own apps are hidden." +
+            Text(String(format: String(localized: "%lld apps. macOS’s own apps are hidden."), apps.count) +
                  (model.externalAppCount > 0
-                  ? " \(model.externalAppCount) outside the Applications folders are known." : ""))
+                  ? " " + String(format: String(localized: "%lld more outside the Applications folders are known."), model.externalAppCount)
+                  : ""))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.bottom, 8)
@@ -55,6 +56,12 @@ struct AppsView: View {
         }
         .padding(.horizontal, 10)
         .padding(.top, 10)
+    }
+
+    private var emptySearchMessage: String {
+        model.search.isEmpty
+            ? String(localized: "No removable apps found.")
+            : String(format: String(localized: "No app matches “%@”."), model.search)
     }
 
     @ViewBuilder private var detail: some View {
@@ -65,8 +72,8 @@ struct AppsView: View {
         } else {
             EmptyState(
                 symbol: "arrow.down.app",
-                title: "Which app should go?",
-                text: "Pick one on the left or drop it here. You see every file Banish found before anything moves."
+                title: String(localized: "Which app should go?"),
+                text: String(localized: "Pick one on the left or drop it here. You see every file Banish found before anything moves.")
             ) {
                 Button("Open App… (⌘O)") { model.chooseApp() }
             }
@@ -79,9 +86,9 @@ struct AppRow: View {
     let app: InstalledApp
 
     private var used: String {
-        if model.isRunning(app) { return "Running" }
-        guard let date = app.lastUsed else { return "Version \(app.version)" }
-        return "Used " + date.formatted(.relative(presentation: .named))
+        if model.isRunning(app) { return String(localized: "Running") }
+        guard let date = app.lastUsed else { return String(format: String(localized: "Version %@"), app.version) }
+        return String(format: String(localized: "Used %@"), date.formatted(.relative(presentation: .named)))
     }
 
     var body: some View {
@@ -89,7 +96,7 @@ struct AppRow: View {
             FileIcon(url: app.url)
             VStack(alignment: .leading, spacing: 1) {
                 Text(app.name).lineLimit(1)
-                Text(used).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text(verbatim: used).font(.caption).foregroundStyle(.secondary).lineLimit(1)
             }
             Spacer()
             Text(app.bytes.map { formattedBytes($0) } ?? "…")
@@ -114,7 +121,7 @@ struct AppDetail: View {
                 List {
                     ForEach(scan.warnings, id: \.self) { warning in
                         HStack {
-                            Banner(text: warning + " Some files may be missing from this list.")
+                            Banner(text: warning + " " + String(localized: "Some files may be missing from this list."))
                             Button("Full Disk Access…") { model.openFullDiskAccess() }
                         }
                     }
@@ -123,20 +130,22 @@ struct AppDetail: View {
                         CandidateRow(item: item, selection: $model.selectedIDs, title: item.category.rawValue)
                     }
                     if scan.candidates.count == 1 {
-                        Text("No other files were found in your Library.")
+                        Text(String(localized: "No other files were found in your Library."))
                             .foregroundStyle(.secondary)
                     }
                 }
                 .listStyle(.inset)
                 RemoveBar(plan: model.plan)
             } else if let error = model.scanError {
-                EmptyState(symbol: "exclamationmark.circle", title: "Couldn’t inspect \(app.name)", text: error) {
+                EmptyState(symbol: "exclamationmark.circle", title: String(format: String(localized: "Couldn’t inspect %@"), app.name), text: error) {
                     Button("Refresh") { model.refresh() }
                         .disabled(model.loading || model.busy || model.quitting)
                 }
             } else {
-                ProgressView("Finding \(app.name)’s files…")
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                ProgressView {
+                    Text(String(format: String(localized: "Finding %@’s files…"), app.name))
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
     }
@@ -144,9 +153,9 @@ struct AppDetail: View {
     private var facts: String {
         var parts: [String] = []
         if let arch = app.architectures { parts.append(arch) }
-        if let os = app.minimumOS { parts.append("macOS \(os)+") }
-        parts.append(app.signature ?? "Not signed")
-        if app.sandboxed { parts.append("Sandboxed") }
+        if let os = app.minimumOS { parts.append(String(format: String(localized: "macOS %@+"), os)) }
+        parts.append(app.signature ?? String(localized: "Not signed"))
+        if app.sandboxed { parts.append(String(localized: "Sandboxed")) }
         return parts.joined(separator: " · ")
     }
 
@@ -162,12 +171,12 @@ struct AppDetail: View {
             FileIcon(url: app.url, size: 56)
             VStack(alignment: .leading, spacing: 3) {
                 Text(app.name).font(.title2.weight(.semibold)).lineLimit(1)
-                Text("Version \(app.version) · \(app.bundleID)")
+                Text(verbatim: String(format: String(localized: "Version %@ · %@"), app.version, app.bundleID))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
                     .lineLimit(1)
-                Text(facts)
+                Text(verbatim: facts)
                     .font(.caption2)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -212,18 +221,22 @@ struct RemovalResult: View {
         let stayed = entry.items.filter { $0.outcome != .moved }
         let appMoved = entry.items.contains { $0.category == .application && $0.outcome == .moved }
         let title = if stayed.isEmpty && appMoved {
-            "\(entry.appName) is in the Trash"
+            String(format: String(localized: "%@ is in the Trash"), entry.appName)
         } else if stayed.isEmpty {
-            "\(entry.movedCount) item\(entry.movedCount == 1 ? "" : "s") moved to the Trash"
+            entry.movedCount == 1
+                ? String(localized: "1 item moved to the Trash")
+                : String(format: String(localized: "%lld items moved to the Trash"), entry.movedCount)
         } else {
-            "\(entry.movedCount) of \(entry.items.count) items moved"
+            String(format: String(localized: "%lld of %lld items moved"), entry.movedCount, entry.items.count)
         }
+        let text = entry.movedCount == 0
+            ? String(localized: "Review the results below.")
+            : String(format: String(localized: "%@ moved. You can put the items back until you empty the Trash."), formattedBytes(entry.movedBytes))
         VStack(spacing: 0) {
             EmptyState(
                 symbol: stayed.isEmpty ? "checkmark.circle" : "exclamationmark.circle",
                 title: title,
-                text: entry.movedCount == 0 ? "Review the results below." :
-                    "\(formattedBytes(entry.movedBytes)) moved. You can put the items back until you empty the Trash."
+                text: text
             ) {
                 HStack {
                     Button("Put Back (⌘Z)") { model.putBack(entry.id) }

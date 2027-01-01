@@ -4,7 +4,7 @@ import BanishCore
 struct WelcomeView: View {
     @EnvironmentObject private var model: AppModel
 
-    private let points: [(String, String)] = [
+    private let points: [(String, LocalizedStringKey)] = [
         ("checklist", "Only what you tick moves, and it goes to the Trash."),
         ("arrow.uturn.backward.circle", "Changed your mind? Put Back (⌘Z) restores items until you empty the Trash."),
         ("lock", "Never touched: macOS’s own apps, Documents/Desktop/Downloads, shared containers, symlinks."),
@@ -25,7 +25,8 @@ struct WelcomeView: View {
             }
 
             VStack(alignment: .leading, spacing: 10) {
-                ForEach(points, id: \.1) { symbol, text in
+                ForEach(points.indices, id: \.self) { index in
+                    let (symbol, text) = points[index]
                     Label(text, systemImage: symbol)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -47,7 +48,7 @@ struct WelcomeView: View {
 struct HelpView: View {
     @EnvironmentObject private var model: AppModel
 
-    private let sections: [(String, [String])] = [
+    private let sections: [(LocalizedStringKey, [LocalizedStringKey])] = [
         ("What moves", [
             "Only the items you tick. They go to the Trash through macOS; Banish never deletes permanently and never uses an administrator password.",
             "The app, exact-ID caches, logs and saved state, and launch agents that start a program inside the app are ticked for you.",
@@ -77,11 +78,12 @@ struct HelpView: View {
             Text("How Banish Decides").font(.title2.weight(.semibold)).padding(.bottom, 10)
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    ForEach(sections, id: \.0) { title, lines in
+                    ForEach(sections.indices, id: \.self) { section in
+                        let (title, lines) = sections[section]
                         VStack(alignment: .leading, spacing: 6) {
                             Text(title).font(.headline)
-                            ForEach(lines, id: \.self) { line in
-                                Text("• " + line)
+                            ForEach(lines.indices, id: \.self) { index in
+                                (Text(verbatim: "• ") + Text(lines[index]))
                                     .fixedSize(horizontal: false, vertical: true)
                                     .foregroundStyle(.secondary)
                                     .textSelection(.enabled)
