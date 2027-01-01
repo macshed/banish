@@ -3482,7 +3482,6 @@
       }
     },
     "Full Disk Access…": {
-      "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -4787,7 +4786,6 @@
       }
     },
     "Move to Trash?": {
-      "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -4816,7 +4814,6 @@
       }
     },
     "Move to Trash…": {
-      "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
@@ -7774,7 +7771,6 @@
       }
     },
     "Select…": {
-      "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
