@@ -4,6 +4,9 @@
 
 ### Added
 
+- English and Spanish UI strings in `Sources/Banish/Resources/Localizable.xcstrings` (String
+  Catalog, 233 keys, checked by `Scripts/check-localization.py`); `Scripts/build-app.sh` copies
+  the compiled `en.lproj`/`es.lproj` into `Banish.app`.
 - Batch removal: **Select…** in the Apps sidebar picks several apps, inspects each, and moves
   only each app’s certain files in one pass. A path claimed by two selected apps moves once,
   duplicate-app data stays, each app keeps its own History record, and **Put Back All (⌘Z)**
@@ -63,6 +66,10 @@
 - Recheck installed apps before moving leftovers and keep files an app may now use.
 - Move the exact selection shown in the confirmation, including after waiting for an app to quit.
 - Show scan errors with a retry button and give leftover removals their own result with Put Back.
+
+### Changed
+
+- Version is now `0.3.0` (`Resources/Info.plist`; release tags still override it via `VERSION`).
 
 ## 0.2.0-beta.2 (2027-01-01)
 
