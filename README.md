@@ -83,6 +83,14 @@ right pane.
 ⌘O open an app · ⌘F search · ⌘1/2/3/4 Apps, Leftovers, History, Storage · ⌘⌫ move to Trash ·
 ⌘Z put back · ⌘R refresh
 
+## Open an app for review
+
+- Finder: **Open With › Banish** on any application, or drop apps on the Banish Dock icon.
+- Services: select apps in Finder and choose **Banish › Review in Banish** (enable it in
+  System Settings › Keyboard › Keyboard Shortcuts › Services if needed).
+- Link: `banish://review?path=/Applications/Foo.app` or `banish://review?bundle=com.example.foo`.
+  Links only select and scan an app; nothing moves without the confirmation in the window.
+
 ## Limits
 
 - It only removes apps in `/Applications` and `~/Applications` (including one folder deep).
@@ -115,9 +123,10 @@ suffix (`v0.2.0-beta.1`) is published as a pre-release.
 UI strings live in `Sources/Banish/Resources/Localizable.xcstrings` (Xcode String Catalog, source
 language English). To add a language, open the catalog in Xcode and add a localization, or add the
 language's `localizations` entries to the JSON by hand; `Scripts/build-app.sh` copies the compiled
-`*.lproj` folders into `Banish.app/Contents/Resources`. Spanish (`es`) is included. Run
-`python3 Scripts/check-localization.py` to confirm the catalog is valid and every key exists in the
-sources.
+`*.lproj` folders into `Banish.app/Contents/Resources`. English (source), Spanish (`es`), German
+(`de`), French (`fr`) and Japanese (`ja`) are included. Run
+`python3 Scripts/check-localization.py` to confirm the catalog is valid, every key exists in the
+sources, and every language is complete with matching format specifiers.
 
 ## License
 

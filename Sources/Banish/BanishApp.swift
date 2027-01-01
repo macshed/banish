@@ -97,6 +97,7 @@ struct RootView: View {
         .sheet(item: $model.cacheCleanupApp) { app in
             CacheCleanupSheet(app: app).environmentObject(model)
         }
+        .onOpenURL { ReviewRouter.shared.submit(url: $0) }
         .dropDestination(for: URL.self) { urls, _ in
             guard let app = urls.first(where: { $0.pathExtension.lowercased() == "app" }) else { return false }
             model.open(app)

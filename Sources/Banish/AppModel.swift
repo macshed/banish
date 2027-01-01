@@ -129,6 +129,7 @@ final class AppModel: ObservableObject {
     @Published private(set) var quitting = false
     @Published private(set) var removalRequest: RemovalRequest?
     @Published var message: String?
+    private var pendingReviews: [ReviewRequest] = []
 
     @Published var batchMode = false
     @Published var batchSelection = Set<String>() {
@@ -369,6 +370,38 @@ final class AppModel: ObservableObject {
         refresh()
         loadHistory()
         startTrashWatcher()
+        NotificationCenter.default.addObserver(
+            forName: .banishReviewRequested, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.drainReviewRequests() }
+        }
+    }
+
+    /// Handles links (`banish://review?...`), "Open With Banish" and the Services menu.
+    /// A request that arrives before the app list is loaded waits for the next refresh.
+    func drainReviewRequests() {
+        let requests = ReviewRouter.shared.takePending()
+        for request in requests {
+            switch request {
+            case .path(let path):
+                let url = URL(fileURLWithPath: path)
+                if apps.contains(where: { $0.url.standardizedFileURL.path == url.standardizedFileURL.path }) {
+                    open(url)
+                } else if loading || apps.isEmpty {
+                    pendingReviews.append(request)
+                } else {
+                    open(url)
+                }
+            case .bundleID(let id):
+                if let app = apps.first(where: { $0.bundleID == id }) {
+                    open(app.url)
+                } else if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) {
+                    open(url)
+                } else {
+                    message = String(format: String(localized: "No installed application has the bundle identifier “%@”."), id)
+                }
+            }
+        }
     }
 
     private var trashURL: URL {
@@ -465,6 +498,13 @@ final class AppModel: ObservableObject {
                 if selectedApp == nil { selectedPath = nil } else { inspect() }
                 measureSizes()
                 refreshExternalApps()
+                if !pendingReviews.isEmpty {
+                    let waiting = pendingReviews
+                    pendingReviews = []
+                    for request in waiting {
+                        if case .path(let path) = request { open(URL(fileURLWithPath: path)) }
+                    }
+                }
                 if batchMode {
                     // Drop apps that are no longer installed from the selection.
                     let installed = Set(apps.map(\.url.path))
