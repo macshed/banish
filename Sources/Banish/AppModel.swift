@@ -103,11 +103,8 @@ final class AppModel: ObservableObject {
     private var sizeTask: Task<Void, Never>?
     private var loadTask: Task<Void, Never>?
     private var leftoversTask: Task<Void, Never>?
-<<<<<<< HEAD
     private var cacheTask: Task<Void, Never>?
-=======
     private var storageTask: Task<Void, Never>?
->>>>>>> origin/main
     private var started = false
 
     init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil, notifier: RemovalNotifying? = nil) {
