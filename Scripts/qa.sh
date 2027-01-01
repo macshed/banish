@@ -50,6 +50,9 @@ if nm -u "$BIN" 2>/dev/null | grep -Eq 'SMJobBless|AuthorizationExecuteWithPrivi
 fi
 echo "No privileged-helper symbols in the app binary."
 
+step "Localization catalog"
+python3 Scripts/check-localization.py || fail "localization catalog check failed"
+
 step "Read-only CLI"
 CLI="dist/banish-cli"
 [ -x "$CLI" ] || fail "missing $CLI"
@@ -111,4 +114,4 @@ fi
 rm -rf "$RENDER_DIR"
 
 printf '\nAll automated checks passed.\n'
-printf 'Manual steps in QA.md (Parts 2-9) are NOT verified by this script.\n'
+printf 'Manual steps in QA.md (Parts 2-10) are NOT verified by this script.\n'

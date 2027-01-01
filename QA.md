@@ -30,6 +30,8 @@ What this proves:
 - The app binary imports no privileged-helper symbols (`SMJobBless`,
   `AuthorizationExecuteWithPrivileges`, `AuthorizationCreate`).
 - `BANISH_RENDER=<dir>` still renders the screenshot screens offscreen.
+- `Scripts/check-localization.py` confirms `Localizable.xcstrings` is valid JSON, every key
+  exists in the UI sources and every entry is translated (English source, Spanish included).
 
 What it **cannot** prove: real Trash behaviour, real app removal, Finder/Gatekeeper launch,
 VoiceOver, or the GUI itself. Those are below.
@@ -129,6 +131,25 @@ VoiceOver, or the GUI itself. Those are below.
 | Q-91 | Copy from DMG to Applications and launch. | Ad-hoc build: opens locally; downloaded release: Open Anyway flow documented in README. | [ ] |
 | Q-92 | Universal build (`ARCHS="arm64 x86_64" VERSION=0.3.0 ./Scripts/build-app.sh` with full Xcode) on Apple silicon and an Intel Mac (or Rosetta). | App and CLI launch; `lipo -verify_arch` passes. Requires full Xcode + Intel hardware/Rosetta; mark NOT verified if unavailable. | [ ] |
 | Q-93 | Developer ID + notarization + stapled DMG. | Only after Apple credentials are provided; `spctl -a -vv` accepts. **NOT verified** until then. | [ ] |
+
+## Part 10: v0.3 features (manual only)
+
+| ID | Steps | Expected | Result |
+|----|-------|----------|--------|
+| Q-100 | In Apps, click **Select…**, pick two disposable apps, wait for both to be inspected. | Rows show tick marks; detail lists each app with item count and size; footer shows combined count/bytes. **Remove 2 Apps…** opens one confirmation naming both apps. | [ ] |
+| Q-101 | Confirm the batch from Q-100. | Progress shows "Removing 1 of 2…" then 2; both apps' certain files are in the Trash; result says 2 apps moved with **Put Back All (⌘Z)**. History has one entry per app. | [ ] |
+| Q-102 | Press ⌘Z (or Put Back All) after Q-101. | Both apps and their data return to the original paths; nothing overwritten; History reflects restored outcomes. | [ ] |
+| Q-103 | Batch-select a running app plus a stopped app; confirm. | Alert asks to quit the running app(s) together; Banish never force-quits. If it stays running, nothing moves and the message names it; if it quits, the batch proceeds. | [ ] |
+| Q-104 | Batch-select two copies of one app (same bundle ID in two Applications folders). | Detail shows only each app itself (shared data kept); confirming moves the two app bundles and leaves their caches/support data in place. | [ ] |
+| Q-105 | Select a kept app, open **Clear Caches & Logs…**. | Sheet lists only exact-ID/own-helper/ShipIt caches and logs; nothing is ticked; running app shows a notice and Move to Trash is disabled; closing leaves the app installed. | [ ] |
+| Q-106 | Tick one cache in the sheet and Move to Trash…, confirm, then Put Back from History. | Only the ticked cache moves; the app stays installed; History records it and Put Back restores it. | [ ] |
+| Q-107 | Open the **Storage** tab, let it finish, search and sort by Size/Name. | Read-only rows grouped by category with sizes and item counts; Show in Finder works; there is no checkbox or remove button; leaving the tab cancels a slow scan. | [ ] |
+| Q-108 | Click the ⓘ button on any candidate row. | "Explain this item" sheet shows outcome, match reason, eligibility/confidence/size/path, pinned inode and checks; Done closes it. | [ ] |
+| Q-109 | Look at the menu bar extra; use Open Banish, Refresh, Put Back Last Removal (after a removal), Quit Banish. | Menu bar icon appears; each action works; Open activates the window; no polling flicker. | [ ] |
+| Q-110 | With notifications allowed and Settings toggle on, finish a removal; click the notification. Toggle off and remove again. | One banner per removal ("Moved … to the Trash"); clicking it activates Banish; with the toggle off no banner appears. Denying permission never blocks removal. | [ ] |
+| Q-111 | In Finder, move a disposable app to the Trash (not via Banish); also remove an app via Banish. | Finder move triggers the "was moved to the Trash" alert with Check Leftovers / Not Now; Banish's own moves do not trigger it. Without Full Disk Access the watcher stays quiet. | [ ] |
+| Q-112 | Switch macOS (or launch `-AppleLanguages "(es)"`) to Spanish and visit Apps, Leftovers, History, Storage, Welcome/Help, Explain, Settings, batch detail and Clear Caches & Logs. | Main labels, buttons, empty states and dialogs are in Spanish and nothing clips; some interpolated strings may remain in English. | [ ] |
+| Q-113 | Settings / app bundle version; DMG file name. | Shows 0.3.0; `dist/Banish-0.3.0.dmg` + `.sha256` match. | [ ] |
 
 ## Safety red lines (must hold after every case above)
 
