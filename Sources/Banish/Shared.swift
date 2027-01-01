@@ -129,6 +129,15 @@ struct CandidateRow: View {
             }
 
             Button {
+                model.explaining = item
+            } label: {
+                Image(systemName: "info.circle")
+            }
+            .buttonStyle(.borderless)
+            .help("Explain this item")
+            .accessibilityLabel("Explain \(item.url.lastPathComponent)")
+
+            Button {
                 model.reveal(item.url)
             } label: {
                 Image(systemName: "magnifyingglass")

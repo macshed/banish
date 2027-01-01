@@ -50,6 +50,7 @@ final class AppModel: ObservableObject {
 
     @Published var showWelcome = !UserDefaults.standard.bool(forKey: "banish.welcomeSeen")
     @Published var showHelp = false
+    @Published var explaining: Candidate?
 
     @Published var history: [HistoryEntry] = []
     @Published var lastRemoval: HistoryEntry?
