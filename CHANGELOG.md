@@ -4,6 +4,10 @@
 
 ### Added
 
+- Batch removal: **Select…** in the Apps sidebar picks several apps, inspects each, and moves
+  only each app’s certain files in one pass. A path claimed by two selected apps moves once,
+  duplicate-app data stays, each app keeps its own History record, and **Put Back All (⌘Z)**
+  restores the whole batch.
 - App sizes are cached between launches in `size-cache.json` (bounded, validated by app
   identity) so the app list shows sizes immediately while they refresh in the background.
 - Trash watcher: an app moved to the Trash in Finder is noticed and offered a leftovers check
