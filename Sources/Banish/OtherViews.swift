@@ -6,42 +6,51 @@ struct LeftoversView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 8) {
-                TextField("Search leftovers", text: $model.leftoverSearch)
-                    .textFieldStyle(.roundedBorder)
-                    .frame(maxWidth: 240)
-                Menu {
-                    Picker("Group by", selection: $model.leftoverGrouping) {
-                        ForEach(LeftoverGrouping.allCases) { Text($0.title).tag($0) }
+            // Two rows so long translated labels never squeeze the search field
+            // at the minimum window width.
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    TextField("Search leftovers", text: $model.leftoverSearch)
+                        .textFieldStyle(.roundedBorder)
+                        .frame(maxWidth: 240)
+                    Spacer()
+                    Button("Scan Again") {
+                        if model.lastRemoval?.items.first?.source == .orphan { model.lastRemoval = nil }
+                        model.refresh()
                     }
-                } label: {
-                    Label(String(format: String(localized: "Group: %@"), model.leftoverGrouping.title),
-                          systemImage: "square.stack.3d.up")
+                    .disabled(model.scanningLeftovers || model.busy || model.quitting)
+                    .fixedSize()
                 }
-                .menuStyle(.borderlessButton)
-                .fixedSize()
-                .help("Group leftovers by bundle ID or by developer")
-                Menu {
-                    Picker("Sort by", selection: $model.leftoverSort) {
-                        ForEach(LeftoverSort.allCases) { Text($0.title).tag($0) }
+                HStack(spacing: 10) {
+                    Menu {
+                        Picker("Group by", selection: $model.leftoverGrouping) {
+                            ForEach(LeftoverGrouping.allCases) { Text($0.title).tag($0) }
+                        }
+                    } label: {
+                        Label(String(format: String(localized: "Group: %@"), model.leftoverGrouping.title),
+                              systemImage: "square.stack.3d.up")
                     }
-                } label: {
-                    Label(String(format: String(localized: "Sort: %@"), model.leftoverSort.title),
-                          systemImage: "arrow.up.arrow.down")
+                    .menuStyle(.borderlessButton)
+                    .fixedSize()
+                    .help("Group leftovers by bundle ID or by developer")
+                    Menu {
+                        Picker("Sort by", selection: $model.leftoverSort) {
+                            ForEach(LeftoverSort.allCases) { Text($0.title).tag($0) }
+                        }
+                    } label: {
+                        Label(String(format: String(localized: "Sort: %@"), model.leftoverSort.title),
+                              systemImage: "arrow.up.arrow.down")
+                    }
+                    .menuStyle(.borderlessButton)
+                    .fixedSize()
+                    .help("Sort old removal groups and their items")
+                    if model.keptLeftoverCount > 0 {
+                        Toggle(String(format: String(localized: "Show kept (%lld)"), model.keptLeftoverCount), isOn: $model.showKeptLeftovers)
+                            .help("Items Banish will not remove: used by another app, unowned, or not attributed by history.")
+                            .fixedSize()
+                    }
+                    Spacer(minLength: 0)
                 }
-                .menuStyle(.borderlessButton)
-                .fixedSize()
-                .help("Sort old removal groups and their items")
-                if model.keptLeftoverCount > 0 {
-                    Toggle(String(format: String(localized: "Show kept (%lld)"), model.keptLeftoverCount), isOn: $model.showKeptLeftovers)
-                        .help("Items Banish will not remove: used by another app, unowned, or not attributed by history.")
-                }
-                Spacer()
-                Button("Scan Again") {
-                    if model.lastRemoval?.items.first?.source == .orphan { model.lastRemoval = nil }
-                    model.refresh()
-                }
-                .disabled(model.scanningLeftovers || model.busy || model.quitting)
             }
             .padding(14)
             Divider()
@@ -163,9 +172,14 @@ struct HistoryRow: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(model.shortPath(item.original))
                             .font(.caption.monospaced())
+                            .lineLimit(2)
+                            .truncationMode(.middle)
                             .textSelection(.enabled)
+                            .help(model.shortPath(item.original))
                         Text(item.message).font(.caption).foregroundStyle(.secondary)
+                            .lineLimit(3)
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     Spacer()
                     if item.outcome == .moved {
                         Button {
@@ -187,14 +201,18 @@ struct HistoryRow: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(entry.appName).fontWeight(.medium)
+                        .lineLimit(2)
+                        .help(entry.appName)
                     Text(verbatim: String(format: String(localized: "%@ · %lld of %lld in Trash · %@"), entry.date.formatted(date: .abbreviated, time: .shortened), entry.movedCount, entry.items.count, formattedBytes(entry.movedBytes)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .lineLimit(2)
                 }
                 Spacer()
                 if entry.movedCount > 0 {
                     Button("Put Back All") { model.putBack(entry.id) }
                         .disabled(model.busy)
+                        .fixedSize()
                         .accessibilityLabel(String(format: String(localized: "Put back everything from %@"), entry.appName))
                 }
             }

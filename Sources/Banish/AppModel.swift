@@ -155,6 +155,7 @@ final class AppModel: ObservableObject {
     private var spotlightTask: Task<Void, Never>?
     private var trashWatchTask: Task<Void, Never>?
     private var trashSeen = Set<String>()
+    private var trashedQueue: [String] = []
     private var sizeCache: [String: CachedSize] = [:]
     private var sizeCacheDirty = false
     private var batchTask: Task<Void, Never>?
@@ -347,14 +348,28 @@ final class AppModel: ObservableObject {
         }
         let added = TrashWatch.arrived(current: current, previous: trashSeen, own: own)
         trashSeen = current
-        if let name = added.last, trashedApp == nil, !busy {
-            trashedApp = name
+        // Several apps trashed between polls are offered one after another.
+        for name in added where name != trashedApp && !trashedQueue.contains(name) {
+            trashedQueue.append(name)
         }
+        showNextTrashedApp()
+    }
+
+    private func showNextTrashedApp() {
+        guard trashedApp == nil, !busy, !trashedQueue.isEmpty else { return }
+        trashedApp = trashedQueue.removeFirst()
+    }
+
+    /// Dismisses the current notice and offers the next app, if one is waiting.
+    func dismissTrashedApp() {
+        trashedApp = nil
+        showNextTrashedApp()
     }
 
     /// The user chose to look for leftovers of an app moved to the Trash in Finder.
     func checkTrashLeftovers() {
         trashedApp = nil
+        trashedQueue.removeAll()
         guard !busy, !quitting else { return }
         showKeptLeftovers = true
         leftoverSearch = ""
@@ -401,7 +416,16 @@ final class AppModel: ObservableObject {
                 if selectedApp == nil { selectedPath = nil } else { inspect() }
                 measureSizes()
                 refreshExternalApps()
-                if batchMode, !batchSelection.isEmpty { scheduleBatchScan() }
+                if batchMode {
+                    // Drop apps that are no longer installed from the selection.
+                    let installed = Set(apps.map(\.url.path))
+                    let kept = batchSelection.intersection(installed)
+                    if kept != batchSelection {
+                        batchSelection = kept
+                    } else if !batchSelection.isEmpty {
+                        scheduleBatchScan()
+                    }
+                }
             } catch {
                 guard !Task.isCancelled else { return }
                 message = error.localizedDescription
