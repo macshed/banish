@@ -45,10 +45,14 @@ struct AppsView: View {
                 }
             }
 
-            Text(String(format: String(localized: "%lld apps. macOS’s own apps are hidden."), apps.count))
+            Text(String(format: String(localized: "%lld apps. macOS’s own apps are hidden."), apps.count) +
+                 (model.externalAppCount > 0
+                  ? " " + String(format: String(localized: "%lld more outside the Applications folders are known."), model.externalAppCount)
+                  : ""))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.bottom, 8)
+                .help("Apps elsewhere on this Mac, found from Spotlight metadata. They are never removed here, and their data stays out of Leftovers.")
         }
         .padding(.horizontal, 10)
         .padding(.top, 10)

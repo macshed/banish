@@ -210,6 +210,17 @@
         }
       }
     },
+    "%lld more outside the Applications folders are known.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld más fuera de las carpetas de Aplicaciones son conocidas."
+          }
+        }
+      }
+    },
     "%lld of %lld items moved": {
       "extractionState": "manual",
       "localizations": {
