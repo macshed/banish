@@ -134,7 +134,13 @@ final class AppModel: ObservableObject {
     private var spotlightTask: Task<Void, Never>?
     private var trashWatchTask: Task<Void, Never>?
     private var trashSeen = Set<String>()
+    private var sizeCache: [String: CachedSize] = [:]
+    private var sizeCacheDirty = false
     private var started = false
+
+    private var sizeCacheURL: URL {
+        policy.library.appendingPathComponent("Application Support/Banish/size-cache.json")
+    }
 
     /// An app someone moved to the Trash outside Banish, offered as a leftovers hint.
     @Published var trashedApp: String?
@@ -279,6 +285,7 @@ final class AppModel: ObservableObject {
                 Task { @MainActor in self?.updateRunning() }
             }
         }
+        sizeCache = SizeCache.load(from: sizeCacheURL)
         refresh()
         loadHistory()
         startTrashWatcher()
@@ -354,6 +361,9 @@ final class AppModel: ObservableObject {
                     if let previous = old[app.url.path], previous.identity == app.identity {
                         app.bytes = previous.bytes
                     }
+                    if app.bytes == nil {
+                        app.bytes = SizeCache.size(for: app.url, identity: app.identity, in: sizeCache)
+                    }
                     return app
                 }
                 inventoryWarnings = result.warnings
@@ -389,10 +399,19 @@ final class AppModel: ObservableObject {
         sizeTask = Task {
             await SizeCalculator.measureEach(urls) { index, size in
                 await MainActor.run {
-                    if !Task.isCancelled, let row = apps.firstIndex(where: { $0.url.path == urls[index].path }) {
-                        apps[row].bytes = size
+                    guard !Task.isCancelled,
+                          let row = apps.firstIndex(where: { $0.url.path == urls[index].path }) else { return }
+                    apps[row].bytes = size
+                    if let size {
+                        sizeCache = SizeCache.updated(
+                            sizeCache, url: apps[row].url, identity: apps[row].identity, bytes: size)
+                        sizeCacheDirty = true
                     }
                 }
+            }
+            if !Task.isCancelled, sizeCacheDirty {
+                sizeCacheDirty = false
+                SizeCache.save(sizeCache, to: sizeCacheURL)
             }
         }
     }

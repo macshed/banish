@@ -4,6 +4,8 @@
 
 ### Added
 
+- App sizes are cached between launches in `size-cache.json` (bounded, validated by app
+  identity) so the app list shows sizes immediately while they refresh in the background.
 - Trash watcher: an app moved to the Trash in Finder is noticed and offered a leftovers check
   (nothing preselected; Banish's own moves are ignored). Without Full Disk Access the Trash
   cannot be listed, so the watcher stays quiet.
