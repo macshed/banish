@@ -4,6 +4,10 @@
 
 ### Added
 
+- Command palette (⌘K): type to run a command or jump to any app. New menu shortcuts:
+  ⌘I App Information (with Copy Info / Bundle ID / Path), ⌘⇧R rescan selected app, ⌘⇧F reveal
+  in Finder, ⌘⇧C copy app path. Fixed the batch **Select…** button staying in English under other
+  languages (now es/de/fr/ja too).
 - Protected items: right-click a candidate in Apps, Leftovers or cache cleanup (or use **Protect
   App** in the app header / right-click an app) to keep it — and anything inside a protected
   folder — out of every removal, Put Back and leftover cleanup. The list lives in

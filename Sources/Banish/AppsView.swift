@@ -72,7 +72,7 @@ struct AppsView: View {
                 .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 4)
-                Button(model.batchMode ? String(localized: "Done") : "Select…") { model.toggleBatchMode() }
+                Button(model.batchMode ? String(localized: "Done") : String(localized: "Select…")) { model.toggleBatchMode() }
                     .buttonStyle(.borderless)
                     .font(.caption)
                     .fixedSize()

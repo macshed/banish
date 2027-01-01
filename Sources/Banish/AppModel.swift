@@ -109,6 +109,8 @@ final class AppModel: ObservableObject {
 
     @Published var showWelcome = !UserDefaults.standard.bool(forKey: "banish.welcomeSeen")
     @Published var showHelp = false
+    @Published var showPalette = false
+    @Published var infoApp: InstalledApp?
     @Published var explaining: Candidate?
 
     // Caches and logs of a kept app, scanned on demand in a sheet.
