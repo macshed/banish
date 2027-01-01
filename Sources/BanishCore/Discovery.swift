@@ -94,6 +94,8 @@ public struct AppDiscovery: Sendable {
         public let name: String
         public let version: String
         public let names: Set<String>
+        public let executable: String?
+        public let minimumOS: String?
     }
 
     public static func metadata(at url: URL) throws -> Metadata {
@@ -123,7 +125,9 @@ public struct AppDiscovery: Sendable {
             name: display ?? short ?? file,
             version: dictionary["CFBundleShortVersionString"] as? String ??
                 dictionary["CFBundleVersion"] as? String ?? "Unknown",
-            names: Set([display, short, file].compactMap { $0 }.filter { !$0.isEmpty })
+            names: Set([display, short, file].compactMap { $0 }.filter { !$0.isEmpty }),
+            executable: dictionary["CFBundleExecutable"] as? String,
+            minimumOS: dictionary["LSMinimumSystemVersion"] as? String
         )
     }
 
@@ -164,6 +168,12 @@ public struct AppDiscovery: Sendable {
         let isBanish = url.lastPathComponent.lowercased() == "banish.app" ||
             url.standardizedFileURL.path == Bundle.main.bundleURL.standardizedFileURL.path
 
+        let executable = url.appendingPathComponent("Contents/MacOS")
+            .appendingPathComponent(meta.executable ?? url.deletingPathExtension().lastPathComponent)
+        let architectures = (try? FileSafety.identity(executable))?.directory == false
+            ? MachO.architectures(at: executable) : nil
+        let code = CodeInfo.read(url)
+
         return InstalledApp(
             name: meta.name,
             bundleID: meta.id,
@@ -176,7 +186,11 @@ public struct AppDiscovery: Sendable {
             names: meta.names,
             lastUsed: MDItemCreate(nil, url.path as CFString).flatMap {
                 MDItemCopyAttribute($0, kMDItemLastUsedDate) as? Date
-            }
+            },
+            architectures: architectures,
+            minimumOS: meta.minimumOS,
+            signature: code.signature,
+            sandboxed: code.sandboxed
         )
     }
 

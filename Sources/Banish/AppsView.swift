@@ -138,6 +138,15 @@ struct AppDetail: View {
         }
     }
 
+    private var facts: String {
+        var parts: [String] = []
+        if let arch = app.architectures { parts.append(arch) }
+        if let os = app.minimumOS { parts.append("macOS \(os)+") }
+        parts.append(app.signature ?? "Not signed")
+        if app.sandboxed { parts.append("Sandboxed") }
+        return parts.joined(separator: " · ")
+    }
+
     /// The app, then what is ticked by default, then the rest, then what stays.
     private func order(_ item: Candidate) -> Int {
         if item.category == .application { return 0 }
@@ -155,6 +164,11 @@ struct AppDetail: View {
                     .foregroundStyle(.secondary)
                     .textSelection(.enabled)
                     .lineLimit(1)
+                Text(facts)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .help("Facts read from the app bundle and its code signature")
             }
             Spacer()
             if let scan = model.scan {

@@ -452,3 +452,89 @@ struct RemovalTests {
         #expect(f.exists("Library/Preferences/org.acme.a.plist"))
     }
 }
+
+@Suite("App facts and history backup")
+struct FactsAndBackupTests {
+    private func thin(_ cpuType: UInt32) -> Data {
+        var data = Data([0xCF, 0xFA, 0xED, 0xFE]) // MH_MAGIC_64, little-endian
+        var le = cpuType.littleEndian
+        withUnsafeBytes(of: &le) { data.append(contentsOf: $0) }
+        return data
+    }
+
+    @Test("Mach-O headers are labelled Apple silicon, Intel or Universal")
+    func machOArchitectures() {
+        #expect(MachO.architectures(of: thin(0x0100000c)) == "Apple silicon")
+        #expect(MachO.architectures(of: thin(0x01000007)) == "Intel")
+        #expect(MachO.architectures(of: Data("not a binary".utf8)) == nil)
+        #expect(MachO.architectures(of: Data()) == nil)
+
+        var fat = Data([0xCA, 0xFE, 0xBA, 0xBE, 0x00, 0x00, 0x00, 0x02])
+        func entry(_ cpu: UInt32) {
+            var be = cpu.bigEndian
+            withUnsafeBytes(of: &be) { fat.append(contentsOf: $0) }
+            fat.append(contentsOf: [UInt8](repeating: 0, count: 16))
+        }
+        entry(0x01000007)
+        entry(0x0100000c)
+        #expect(MachO.architectures(of: fat) == "Universal")
+    }
+
+    @Test("Discovery reads architecture, minimum macOS and signature facts")
+    func discoveryFacts() throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.plist("Applications/Facts.app/Contents/Info.plist", [
+            "CFBundleIdentifier": "org.acme.facts", "CFBundleName": "Facts",
+            "CFBundleExecutable": "facts", "LSMinimumSystemVersion": "13.5"
+        ])
+        try f.write("Applications/Facts.app/Contents/MacOS/facts", "") // replaced below
+        try thin(0x0100000c).write(to: f.url("Applications/Facts.app/Contents/MacOS/facts"))
+
+        let app = try #require(try f.inventory().first { $0.bundleID == "org.acme.facts" })
+        #expect(app.architectures == "Apple silicon")
+        #expect(app.minimumOS == "13.5")
+        #expect(app.sandboxed == false)
+    }
+
+    @Test("History keeps a backup and recovers from a damaged file")
+    func historyBackupRecovery() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.app("Applications/A.app", id: "org.acme.a", name: "Alpha")
+        try f.write("Library/Caches/org.acme.a/x", "cache")
+        let (app, scan) = try await f.scan("org.acme.a")
+
+        let entry = try await f.coordinator().execute(
+            app: app, candidates: scan.candidates,
+            selection: Set(scan.candidates.map(\.id)), isRunning: { false })
+
+        let primary = f.url("Library/Application Support/Banish/history.json")
+        let backup = f.url("Library/Application Support/Banish/history.backup.json")
+        #expect(FileManager.default.fileExists(atPath: primary.path))
+        #expect(FileManager.default.fileExists(atPath: backup.path))
+        let mode = try FileManager.default.attributesOfItem(atPath: backup.path)[.posixPermissions] as? Int
+        #expect(mode == 0o600)
+
+        // Damage the primary file as a bad write or disk problem would.
+        try Data("{not json".utf8).write(to: primary)
+
+        let coordinator = f.coordinator()
+        let recovered = try await coordinator.history()
+        #expect(recovered.count == 1)
+        #expect(recovered[0].id == entry.id)
+        // The primary file was rewritten as valid JSON.
+        let rewritten = try JSONDecoder().decode([HistoryEntry].self, from: Data(contentsOf: primary))
+        #expect(rewritten.count == 1)
+        #expect(try await coordinator.putBackAll(entryID: entry.id).isEmpty)
+        #expect(f.exists("Applications/A.app"))
+    }
+
+    @Test("A damaged history with no backup fails loudly instead of starting empty")
+    func damagedWithoutBackup() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.write("Library/Application Support/Banish/history.json", "{not json")
+
+        await #expect(throws: (any Error).self) {
+            _ = try await f.coordinator().history()
+        }
+    }
+}

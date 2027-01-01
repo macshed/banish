@@ -81,6 +81,8 @@ enum Render {
             trashService: RenderTrash(directory: home.appendingPathComponent("Trash")),
             launchControl: NoLaunch())
         let model = AppModel(policy: policy, operations: operations)
+        model.showWelcome = false
+        model.showHelp = false
 
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 1000, height: 660),

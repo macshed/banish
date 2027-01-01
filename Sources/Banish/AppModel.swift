@@ -45,6 +45,11 @@ final class AppModel: ObservableObject {
     @Published var leftovers: CleanupScanResult?
     @Published var leftoverIDs = Set<String>()
     @Published var scanningLeftovers = false
+    @Published var leftoverSearch = ""
+    @Published var showKeptLeftovers = false
+
+    @Published var showWelcome = !UserDefaults.standard.bool(forKey: "banish.welcomeSeen")
+    @Published var showHelp = false
 
     @Published var history: [HistoryEntry] = []
     @Published var lastRemoval: HistoryEntry?
@@ -103,6 +108,46 @@ final class AppModel: ObservableObject {
 
     var leftoverPlan: [Candidate] {
         RemovalPlanner.make(candidates: leftovers?.candidates ?? [], selection: leftoverIDs)
+    }
+
+    var keptLeftoverCount: Int {
+        leftovers?.candidates.filter { $0.eligibility == .blocked }.count ?? 0
+    }
+
+    func visibleLeftovers() -> [Candidate] {
+        let all = leftovers?.candidates ?? []
+        let hasRemovable = all.contains { $0.eligibility == .manual }
+        let includeKept = showKeptLeftovers || !hasRemovable
+        let query = leftoverSearch.trimmingCharacters(in: .whitespacesAndNewlines)
+        return all.filter { item in
+            if !includeKept && item.eligibility == .blocked { return false }
+            guard !query.isEmpty else { return true }
+            return item.url.lastPathComponent.localizedCaseInsensitiveContains(query) ||
+                item.bundleID.localizedCaseInsensitiveContains(query) ||
+                item.category.rawValue.localizedCaseInsensitiveContains(query) ||
+                item.reason.localizedCaseInsensitiveContains(query)
+        }
+    }
+
+    var movedTotal: Int {
+        history.reduce(0) { $0 + $1.movedCount }
+    }
+
+    var movedBytesTotal: Int64 {
+        history.reduce(0) { $0 + $1.movedBytes }
+    }
+
+    func dismissWelcome() {
+        UserDefaults.standard.set(true, forKey: "banish.welcomeSeen")
+        showWelcome = false
+    }
+
+    func revealTrash(_ item: HistoryItem) {
+        if let url = item.trashed, FileManager.default.fileExists(atPath: url.path) {
+            reveal(url)
+        } else {
+            message = "This item is no longer in the Trash (it may have been emptied)."
+        }
     }
 
     func isRunning(_ app: InstalledApp) -> Bool {
@@ -322,6 +367,7 @@ final class AppModel: ObservableObject {
                 if let app = request.app, selectedPath == app.url.path { selectedPath = nil }
                 lastRemoval = done
                 leftoverIDs = []
+                leftoverSearch = ""
             }
             reload()
         }

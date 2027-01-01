@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Added
+
+- App facts in the detail header: architecture (Apple silicon, Intel, Universal), minimum macOS,
+  signature (Signed, Ad-hoc signed, Not signed) and whether the app is sandboxed.
+- `banish-cli` read-only companion: `list`, `scan <app>`, `leftovers`, `history`, with `--json`.
+- First-run welcome, and **How Banish Decides** (Help menu, ⌘/ and Settings) explaining what
+  moves, what stays, Put Back, and the shortcuts. Settings links to the Releases page.
+- History totals (removals, items in Trash, bytes) and a Show in Trash button per item.
+- Leftovers search, and kept (not removable) items are hidden behind a "Show kept" toggle when
+  removable leftovers exist.
+- `history.backup.json` is kept next to the history file; a damaged history is restored from it
+  instead of starting empty.
+- `./Scripts/build-app.sh` also copies `dist/banish-cli` and builds `dist/Banish-<version>.dmg`
+  with an Applications link and a `.sha256` checksum (`DMG=0` skips it).
+
 ### Fixed
 
 - Recover items renamed by the Trash if Banish quits before saving their new paths.

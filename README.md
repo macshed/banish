@@ -20,6 +20,8 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 
 - **Lists your apps** with size and last use. Sort by size, longest unused or name; search by name
   or bundle ID. Apps that are part of macOS are hidden.
+- **App facts**: architecture (Apple silicon, Intel, Universal), minimum macOS, signature
+  (Signed, Ad-hoc signed, Not signed) and whether the app is sandboxed.
 - **Shows exactly what goes** and how much space it takes: the app, its caches, logs, preferences,
   containers, Application Support folder, saved state, web data and background (launch) items.
 - **Ticks only what is certain**: the app, caches, logs and saved state named exactly for its
@@ -29,9 +31,16 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
   used by a second copy of the app stay put, with the reason shown.
 - **Tells you what it cannot do**: system extensions, a vendor's own uninstaller, package receipts
   and items in `/Library` that need an administrator are listed as notes and left alone.
-- **Finds leftovers** of apps that are already gone. Nothing there is ticked for you.
-- **Undoes**: everything goes to the Trash and is written to a history file first. Put it back
-  (⌘Z, or per item) even after relaunching, as long as the Trash has not been emptied.
+- **Finds leftovers** of apps that are already gone. Nothing there is ticked for you. Search
+  them, and reveal kept items when you want to see what was left alone and why.
+- **Undoes**: everything goes to the Trash and is written to a history file first, with a backup
+  copy (`history.backup.json`) restored automatically if the history file gets damaged. Put it
+  back (⌘Z, or per item) even after relaunching, as long as the Trash has not been emptied.
+  History shows totals and can reveal each item in the Trash.
+- **Explains itself**: a first-run welcome and **How Banish Decides** (Help menu, ⌘/) cover what
+  moves, what stays, Put Back and shortcuts. The app never uses the network.
+- **Read-only command line**: `banish-cli list | scan <app> | leftovers | history` (add `--json`)
+  prints the same facts and never moves or deletes anything.
 
 ![Leftovers of an app that is gone](docs/images/leftovers-light.png)
 ![After removal, with Put Back](docs/images/removed-light.png)
@@ -67,8 +76,9 @@ Needs a Swift 6 toolchain (Xcode 16+ or the Command Line Tools).
 
 ```bash
 swift test
-./Scripts/build-app.sh                 # tests, release build, icon, dist/Banish.app
+./Scripts/build-app.sh                 # tests, release build, icon, dist/Banish.app, banish-cli, DMG + sha256
 BANISH_RENDER=docs/images swift run Banish   # redraw the screenshots from fake apps
+swift run banish-cli scan "Blender"    # read-only CLI (list, scan, leftovers, history, --json)
 ```
 
 `Sources/BanishCore` holds matching, scanning, removal and history, with no UI; `Sources/Banish`
