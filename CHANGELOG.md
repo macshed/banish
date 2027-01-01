@@ -4,6 +4,9 @@
 
 ### Added
 
+- Trash watcher: an app moved to the Trash in Finder is noticed and offered a leftovers check
+  (nothing preselected; Banish's own moves are ignored). Without Full Disk Access the Trash
+  cannot be listed, so the watcher stays quiet.
 - Spotlight metadata inventory of apps outside `/Applications` and `~/Applications`: their
   bundle IDs are known to Leftovers (and its removal recheck) so their data is never offered as
   a leftover. The Apps footer shows how many were found; nothing is removed from there.

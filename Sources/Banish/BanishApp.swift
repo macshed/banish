@@ -115,6 +115,18 @@ struct RootView: View {
         } message: { _ in
             Text("Save your work. Banish asks it to quit and never forces it.")
         }
+        .alert(
+            "\(model.trashedAppName.isEmpty ? "An app" : model.trashedAppName) was moved to the Trash",
+            isPresented: Binding(
+                get: { model.trashedApp != nil },
+                set: { if !$0 { model.trashedApp = nil } }
+            )
+        ) {
+            Button("Check Leftovers") { model.checkTrashLeftovers() }
+            Button("Not Now", role: .cancel) {}
+        } message: {
+            Text("Banish can look for caches, logs and preferences that app left behind. Nothing is ticked for you.")
+        }
         .alert("Banish", isPresented: Binding(
             get: { model.message != nil },
             set: { if !$0 { model.message = nil } }
