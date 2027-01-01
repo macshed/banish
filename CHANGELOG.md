@@ -4,6 +4,9 @@
 
 ### Added
 
+- macOS integration: `banish://review?path=…` / `?bundle=…` links, **Open With › Banish** and
+  Dock drops for `.app` bundles, and a **Review in Banish** Services menu item. All of them only
+  select and scan; nothing moves without confirmation.
 - English and Spanish UI strings in `Sources/Banish/Resources/Localizable.xcstrings` (String
   Catalog, 233 keys, checked by `Scripts/check-localization.py`); `Scripts/build-app.sh` copies
   the compiled `en.lproj`/`es.lproj` into `Banish.app`.
