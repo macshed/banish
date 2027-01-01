@@ -79,6 +79,14 @@ right pane.
 ⌘O open an app · ⌘F search · ⌘1/2/3/4 Apps, Leftovers, History, Storage · ⌘⌫ move to Trash ·
 ⌘Z put back · ⌘R refresh
 
+## Open an app for review
+
+- Finder: **Open With › Banish** on any application, or drop apps on the Banish Dock icon.
+- Services: select apps in Finder and choose **Banish › Review in Banish** (enable it in
+  System Settings › Keyboard › Keyboard Shortcuts › Services if needed).
+- Link: `banish://review?path=/Applications/Foo.app` or `banish://review?bundle=com.example.foo`.
+  Links only select and scan an app; nothing moves without the confirmation in the window.
+
 ## Limits
 
 - It only removes apps in `/Applications` and `~/Applications` (including one folder deep).

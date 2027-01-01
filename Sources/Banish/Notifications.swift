@@ -38,8 +38,35 @@ struct UserNotificationPoster: RemovalNotifying {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        NSApp.servicesProvider = self
+        NSUpdateDynamicServices()
         guard Bundle.main.bundleIdentifier != nil else { return }
         UNUserNotificationCenter.current().delegate = self
+    }
+
+    /// "Open With Banish" and apps dropped on the Dock icon.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        ReviewRouter.shared.submit(urls: urls)
+    }
+
+    func application(_ sender: NSApplication, openFile filename: String) -> Bool {
+        ReviewRouter.shared.submit(urls: [URL(fileURLWithPath: filename)])
+        return true
+    }
+
+    /// Services menu: "Review in Banish" with apps selected in Finder.
+    @objc func reviewInBanish(
+        _ pasteboard: NSPasteboard,
+        userData: String?,
+        error: AutoreleasingUnsafeMutablePointer<NSString?>
+    ) {
+        let urls = (pasteboard.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL]) ?? []
+        let apps = urls.filter { $0.pathExtension.lowercased() == "app" }
+        guard !apps.isEmpty else {
+            error.pointee = "Select an application (.app) to review in Banish." as NSString
+            return
+        }
+        ReviewRouter.shared.submit(urls: apps)
     }
 
     /// Shows the banner even while Banish is the frontmost app.
