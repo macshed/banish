@@ -146,6 +146,8 @@
 - **Relationships** (read-only): vendor families, cross-owned helper identifiers and duplicate
   bundle IDs derived from installed app metadata, each with a plain-English explanation
   (`SharedDependencies.swift`). Nothing here removes or changes anything.
+- Community docs (`CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`, `docs/`), GitHub issue and PR
+  templates, and a static no-JS placeholder website in `website/`.
 
 ### Fixed
 
