@@ -135,6 +135,17 @@
 - "Explain this item" (the ⓘ button on any row) shows what happens to it, why it matched, the
   pinned inode and the checks made right before moving.
 - Deterministic property/fuzz tests for bundle-ID matching and the path allowlist.
+- Storage **Insights** (read-only, Storage tab › Folders | Insights | Relationships): application
+  storage vs associated data, rebuildable vs personal data, usage by developer and category,
+  largest apps and data folders, large-cache/support flags (explicit heuristic: > 1 GB and > 50%
+  of the app’s footprint, or top decile when the owner is unknown), unused apps in 30/90/180/365
+  day buckets (`lastUsed` older or never recorded), duplicate copies, a clearly labelled
+  reclaimable estimate, recovered history by month, and notes on allocated size/APFS clones and
+  iCloud Drive (read-only detection of `~/Library/CloudStorage`, never scanned). Pure and tested
+  in `StorageInsights.swift`.
+- **Relationships** (read-only): vendor families, cross-owned helper identifiers and duplicate
+  bundle IDs derived from installed app metadata, each with a plain-English explanation
+  (`SharedDependencies.swift`). Nothing here removes or changes anything.
 
 ### Fixed
 

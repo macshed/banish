@@ -144,6 +144,7 @@ final class AppModel: ObservableObject {
     @Published var scanningStorage = false
     @Published var storageSearch = ""
     @Published var storageSort: StorageSort = .size
+    @Published var storageSection: StorageSection = .folders
     @Published private(set) var storageFailed = false
 
     @Published var showWelcome = !UserDefaults.standard.bool(forKey: "banish.welcomeSeen")
