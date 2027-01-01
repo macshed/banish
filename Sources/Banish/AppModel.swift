@@ -132,7 +132,16 @@ final class AppModel: ObservableObject {
     private var cacheTask: Task<Void, Never>?
     private var storageTask: Task<Void, Never>?
     private var spotlightTask: Task<Void, Never>?
+    private var trashWatchTask: Task<Void, Never>?
+    private var trashSeen = Set<String>()
     private var started = false
+
+    /// An app someone moved to the Trash outside Banish, offered as a leftovers hint.
+    @Published var trashedApp: String?
+
+    var trashedAppName: String {
+        (trashedApp as NSString?)?.deletingPathExtension ?? ""
+    }
 
     init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil, notifier: RemovalNotifying? = nil) {
         self.policy = policy
@@ -272,6 +281,48 @@ final class AppModel: ObservableObject {
         }
         refresh()
         loadHistory()
+        startTrashWatcher()
+    }
+
+    private var trashURL: URL {
+        URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent(".Trash")
+    }
+
+    /// Polls the Trash lightly so an app moved there in Finder can be offered
+    /// its leftovers. Without Full Disk Access the Trash cannot be listed.
+    private func startTrashWatcher() {
+        trashSeen = TrashWatch.appNames(in: trashURL)
+        trashWatchTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 4_000_000_000)
+                guard !Task.isCancelled else { return }
+                self?.checkTrash()
+            }
+        }
+    }
+
+    private func checkTrash() {
+        let current = TrashWatch.appNames(in: trashURL)
+        // Banish's own moves are recorded (and still pending in lastRemoval while reloading).
+        var own = Set(history.flatMap { $0.items.compactMap { $0.trashed?.lastPathComponent } })
+        if let last = lastRemoval {
+            own.formUnion(last.items.compactMap { $0.trashed?.lastPathComponent })
+        }
+        let added = TrashWatch.arrived(current: current, previous: trashSeen, own: own)
+        trashSeen = current
+        if let name = added.last, trashedApp == nil, !busy {
+            trashedApp = name
+        }
+    }
+
+    /// The user chose to look for leftovers of an app moved to the Trash in Finder.
+    func checkTrashLeftovers() {
+        trashedApp = nil
+        guard !busy, !quitting else { return }
+        showKeptLeftovers = true
+        leftoverSearch = ""
+        tab = .leftovers
+        loadLeftovers()
     }
 
     private func updateRunning() {
