@@ -904,3 +904,130 @@ struct FactsAndBackupTests {
         }
     }
 }
+
+@Suite("Cache cleanup of kept apps")
+struct CacheCleanupTests {
+    private func setUp() async throws -> (Fixture, InstalledApp, [InstalledApp]) {
+        let f = try Fixture()
+        try f.app("Applications/Alpha.app", id: "org.acme.a", name: "Alpha")
+        try f.app("Applications/Beta.app", id: "org.acme.b", name: "Beta")
+        try f.write("Library/Caches/org.acme.a/x", "cache")
+        try f.write("Library/Logs/org.acme.a/x", "log")
+        try f.write("Library/Caches/org.acme.a.ShipIt/x", "update")
+        // None of these exact-ID-only rules may offer:
+        try f.write("Library/Caches/org.acme.a.helper/x", "helper without a helper bundle")
+        try f.write("Library/Caches/Alpha/x", "name match")
+        try f.write("Library/Caches/org.acme.a.beta/x", "not a helper of this app")
+        try f.write("Library/Caches/org.acme.b/x", "other app")
+        try f.write("Library/Preferences/org.acme.a.plist", "prefs")
+        try f.write("Library/Application Support/org.acme.a/x", "data")
+        let all = try f.inventory()
+        let app = try #require(all.first { $0.url.path == f.url("Applications/Alpha.app").path })
+        return (f, app, all)
+    }
+
+    @Test("Only exact-ID caches and logs are offered, nothing preselected")
+    func exactOnly() async throws {
+        let (f, app, all) = try await setUp(); defer { f.remove() }
+        let result = try await CacheCleanupScanner(policy: f.policy).scan(app, inventory: all)
+        let picked = Set(result.candidates.map { "\($0.category.rawValue)/\($0.url.lastPathComponent)" })
+        #expect(picked == ["Caches/org.acme.a", "Logs/org.acme.a", "Caches/org.acme.a.ShipIt"])
+        #expect(result.candidates.allSatisfy {
+            $0.eligibility == .manual && !$0.preselected && $0.source == .cacheCleanup &&
+            $0.confidence == .high && $0.bytes != nil && $0.bundleID == "org.acme.a"
+        })
+        #expect(result.warnings.isEmpty)
+    }
+
+    @Test("Clearing caches and logs keeps the app, records history and can be put back")
+    func roundTrip() async throws {
+        let (f, app, all) = try await setUp(); defer { f.remove() }
+        let scan = try await CacheCleanupScanner(policy: f.policy).scan(app, inventory: all)
+        let coordinator = f.coordinator()
+        let entry = try await coordinator.executeCacheCleanup(
+            app: app, candidates: scan.candidates,
+            selection: Set(scan.candidates.map(\.id)), isRunning: { false })
+
+        #expect(entry.items.allSatisfy { $0.outcome == .moved })
+        #expect(entry.appName.contains("Caches and logs"))
+        #expect(f.exists("Applications/Alpha.app"))
+        #expect(!f.exists("Library/Caches/org.acme.a"))
+        #expect(!f.exists("Library/Logs/org.acme.a"))
+        #expect(!f.exists("Library/Caches/org.acme.a.ShipIt"))
+        // Nothing else was touched.
+        #expect(f.exists("Library/Caches/org.acme.a.helper/x"))
+        #expect(f.exists("Library/Caches/Alpha/x"))
+        #expect(f.exists("Library/Caches/org.acme.b/x"))
+        #expect(f.exists("Library/Preferences/org.acme.a.plist"))
+        #expect(f.exists("Library/Application Support/org.acme.a/x"))
+
+        #expect(try await coordinator.putBackAll(entryID: entry.id).isEmpty)
+        #expect(f.exists("Library/Caches/org.acme.a/x"))
+        #expect(f.exists("Library/Logs/org.acme.a/x"))
+        #expect(f.exists("Applications/Alpha.app"))
+    }
+
+    @Test("A running app blocks cache cleanup")
+    func runningBlocks() async throws {
+        let (f, app, all) = try await setUp(); defer { f.remove() }
+        let scan = try await CacheCleanupScanner(policy: f.policy).scan(app, inventory: all)
+        let coordinator = f.coordinator()
+        await #expect(throws: BanishError.self) {
+            _ = try await coordinator.executeCacheCleanup(
+                app: app, candidates: scan.candidates,
+                selection: Set(scan.candidates.map(\.id)), isRunning: { true })
+        }
+        #expect(f.exists("Library/Caches/org.acme.a/x"))
+        #expect(try await coordinator.history().isEmpty)
+    }
+
+    @Test("Selections outside this app's exact caches and logs are rejected")
+    func invalidSelection() async throws {
+        let (f, app, all) = try await setUp(); defer { f.remove() }
+        let scan = try await CacheCleanupScanner(policy: f.policy).scan(app, inventory: all)
+        let cache = try #require(scan.candidates.first)
+        let foreign = Candidate(
+            url: f.url("Library/Preferences/org.acme.a.plist"), category: .preferences,
+            confidence: .high, eligibility: .manual, reason: "test", bytes: 4,
+            identity: try FileSafety.identity(f.url("Library/Preferences/org.acme.a.plist")),
+            rootIdentity: try FileSafety.identity(f.url("Library/Preferences")),
+            bundleID: app.bundleID, appURL: app.url, source: .cacheCleanup)
+        let wrongSource = Candidate(
+            url: cache.url, category: cache.category, confidence: cache.confidence,
+            eligibility: cache.eligibility, reason: cache.reason, bytes: cache.bytes,
+            identity: cache.identity, rootIdentity: cache.rootIdentity,
+            bundleID: cache.bundleID, appURL: cache.appURL, source: .orphan)
+        let coordinator = f.coordinator()
+
+        for candidate in [foreign, wrongSource] {
+            await #expect(throws: BanishError.self) {
+                _ = try await coordinator.executeCacheCleanup(
+                    app: app, candidates: [candidate], selection: [candidate.id],
+                    isRunning: { false })
+            }
+        }
+        #expect(f.exists("Library/Preferences/org.acme.a.plist"))
+        #expect(f.exists("Library/Caches/org.acme.a/x"))
+        #expect(try await coordinator.history().isEmpty)
+    }
+
+    @Test("A second copy of the app keeps the shared caches and logs")
+    func duplicateCopyBlocks() async throws {
+        let (f, _, _) = try await setUp(); defer { f.remove() }
+        try f.app("Applications/Old/Alpha.app", id: "org.acme.a", name: "Alpha")
+        let all = try f.inventory()
+        let app = try #require(all.first { $0.url.path == f.url("Applications/Alpha.app").path })
+        let result = try await CacheCleanupScanner(policy: f.policy).scan(app, inventory: all)
+        #expect(!result.candidates.isEmpty)
+        #expect(result.candidates.allSatisfy { $0.eligibility == .blocked })
+    }
+
+    @Test("An app that changed since the inventory is refused")
+    func changedAppRefused() async throws {
+        let (f, app, all) = try await setUp(); defer { f.remove() }
+        try f.write("Applications/Alpha.app/Contents/Info.plist", "not a plist")
+        await #expect(throws: (any Error).self) {
+            _ = try await CacheCleanupScanner(policy: f.policy).scan(app, inventory: all)
+        }
+    }
+}

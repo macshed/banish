@@ -33,6 +33,7 @@ public enum ScanSource: String, Codable, Sendable {
     case storage
     case junk
     case orphan
+    case cacheCleanup
 }
 
 public enum Confidence: String, Codable, Sendable {

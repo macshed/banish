@@ -184,16 +184,22 @@ struct AppDetail: View {
                     Text(formattedBytes(scan.candidates.compactMap(\.bytes).reduce(0, +)))
                         .font(.title2.weight(.semibold))
                         .monospacedDigit()
-                    Menu("Select") {
-                        Button("Only certain files") {
-                            model.selectedIDs = Set(scan.candidates.filter(\.preselected).map(\.id))
+                    HStack(spacing: 8) {
+                        Button("Clear Caches & Logs…") { model.openCacheCleanup(app) }
+                            .controlSize(.small)
+                            .disabled(model.busy || model.quitting)
+                            .help("Move only caches and logs named exactly for this app to the Trash, leaving the app installed")
+                        Menu("Select") {
+                            Button("Only certain files") {
+                                model.selectedIDs = Set(scan.candidates.filter(\.preselected).map(\.id))
+                            }
+                            Button("Everything that can be removed") {
+                                model.selectedIDs = Set(scan.candidates.filter { $0.eligibility != .blocked }.map(\.id))
+                            }
+                            Button("Nothing") { model.selectedIDs = [] }
                         }
-                        Button("Everything that can be removed") {
-                            model.selectedIDs = Set(scan.candidates.filter { $0.eligibility != .blocked }.map(\.id))
-                        }
-                        Button("Nothing") { model.selectedIDs = [] }
+                        .fixedSize()
                     }
-                    .fixedSize()
                 }
             }
         }
@@ -205,6 +211,7 @@ struct AppDetail: View {
 struct RemovalResult: View {
     @EnvironmentObject private var model: AppModel
     let entry: HistoryEntry
+    var onDone: (() -> Void)? = nil
 
     var body: some View {
         let stayed = entry.items.filter { $0.outcome != .moved }
@@ -230,8 +237,10 @@ struct RemovalResult: View {
                 HStack {
                     Button("Put Back (⌘Z)") { model.putBack(entry.id) }
                         .disabled(entry.movedCount == 0 || model.busy)
-                    Button("Done") { model.lastRemoval = nil }
-                        .keyboardShortcut(.defaultAction)
+                    Button("Done") {
+                        if let onDone { onDone() } else { model.lastRemoval = nil }
+                    }
+                    .keyboardShortcut(.defaultAction)
                 }
             }
             if !stayed.isEmpty {

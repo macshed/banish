@@ -4,6 +4,8 @@
 
 ### Added
 
+- Clear caches and logs for an app that stays installed: exact identifiers only, nothing
+  preselected, running apps blocked, recorded in History with Put Back.
 - Read-only Storage overview (Apps / Leftovers / History / Storage): measures the approved
   Library and application folders via `StorageScan` (reusing `PathPolicy` and `FileSafety`),
   grouped by category with size and item count, searchable and sortable by size or name, with
