@@ -37,7 +37,7 @@ struct BanishApp: App {
             }
             CommandMenu("Go") {
                 ForEach(Array(Tab.allCases.enumerated()), id: \.element) { index, tab in
-                    Button(tab.rawValue) { model.tab = tab }
+                    Button(tab.title) { model.tab = tab }
                         .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
                 }
                 Divider()
@@ -68,7 +68,7 @@ struct RootView: View {
     var body: some View {
         VStack(spacing: 0) {
             Picker("Section", selection: $model.tab) {
-                ForEach(Tab.allCases) { Text($0.rawValue).tag($0) }
+                ForEach(Tab.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.segmented)
             .labelsHidden()
@@ -105,7 +105,7 @@ struct RootView: View {
         } message: { _ in
             Text("Only the ticked items move. You can put them back until you empty the Trash.")
         }
-        .alert("Quit \(model.removalRequest?.app?.name ?? "the app") first?",
+        .alert(quitTitle,
                isPresented: $model.quitPrompt, presenting: model.removalRequest) { request in
             Button("Quit") { model.quitSelected(request) }
             Button("Cancel", role: .cancel) {}
@@ -123,11 +123,19 @@ struct RootView: View {
     }
 
     private var confirmTitle: String {
-        guard let request = model.removalRequest else { return "Move to Trash?" }
+        guard let request = model.removalRequest else { return String(localized: "Move to Trash?") }
         let plan = request.plan
         let size = formattedBytes(plan.compactMap(\.bytes).reduce(0, +))
-        let name = request.app?.name ?? "Leftovers"
-        return "\(name) · Move \(plan.count) item\(plan.count == 1 ? "" : "s") (\(size)) to the Trash?"
+        let name = request.app?.name ?? String(localized: "Leftovers")
+        let items = plan.count == 1
+            ? String(localized: "1 item")
+            : String(format: String(localized: "%lld items"), plan.count)
+        return String(format: String(localized: "%@ · Move %@ (%@) to the Trash?"), name, items, size)
+    }
+
+    private var quitTitle: String {
+        let name = model.removalRequest?.app?.name ?? String(localized: "the app")
+        return String(format: String(localized: "Quit %@ first?"), name)
     }
 }
 
@@ -137,13 +145,13 @@ struct SettingsView: View {
         UserDefaults.standard.object(forKey: UserNotificationPoster.enabledKey) as? Bool ?? true)
 
     private var version: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "development build"
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? String(localized: "development build")
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Full Disk Access").font(.headline)
-            Text("Banish works without it. macOS may then hide or refuse some app data, such as sandbox containers, and the Trash. To allow it: open the settings below, press +, choose Banish, then quit and reopen Banish.")
+            Text(String(localized: "Banish works without it. macOS may then hide or refuse some app data, such as sandbox containers, and the Trash. To allow it: open the settings below, press +, choose Banish, then quit and reopen Banish."))
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
                 Button("Open Full Disk Access Settings") { model.openFullDiskAccess() }
@@ -167,12 +175,12 @@ struct SettingsView: View {
                     }
                 }
             }
-            Text("Updates are installed by downloading the next release; Banish does not update itself.")
+            Text(String(localized: "Updates are installed by downloading the next release; Banish does not update itself."))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Divider()
-            Text("Banish \(version). Free and open source. No accounts, tracking or network access. Nothing is permanently deleted.")
+            Text(String(format: String(localized: "Banish %@. Free and open source. No accounts, tracking or network access. Nothing is permanently deleted."), version))
                 .fixedSize(horizontal: false, vertical: true)
             Text("History: ~/Library/Application Support/Banish/history.json (backup: history.backup.json)")
                 .font(.caption.monospaced())

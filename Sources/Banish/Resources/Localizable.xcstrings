@@ -1,0 +1,2261 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        }
+      }
+    },
+    "Leftovers": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restos"
+          }
+        }
+      }
+    },
+    "History": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historial"
+          }
+        }
+      }
+    },
+    "Size": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamaño"
+          }
+        }
+      }
+    },
+    "Longest unused": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más tiempo sin usar"
+          }
+        }
+      }
+    },
+    "Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        }
+      }
+    },
+    "Application": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicación"
+          }
+        }
+      }
+    },
+    "Caches": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cachés"
+          }
+        }
+      }
+    },
+    "Preferences": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferencias"
+          }
+        }
+      }
+    },
+    "Logs": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros"
+          }
+        }
+      }
+    },
+    "Application Support": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de aplicación"
+          }
+        }
+      }
+    },
+    "Containers": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenedores"
+          }
+        }
+      }
+    },
+    "Group Containers": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenedores de grupo"
+          }
+        }
+      }
+    },
+    "Saved Application State": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado guardado de aplicaciones"
+          }
+        }
+      }
+    },
+    "Web Storage": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almacenamiento web"
+          }
+        }
+      }
+    },
+    "Launch Agents": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agentes de inicio"
+          }
+        }
+      }
+    },
+    "High": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alta"
+          }
+        }
+      }
+    },
+    "Likely": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probable"
+          }
+        }
+      }
+    },
+    "Review": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar"
+          }
+        }
+      }
+    },
+    "Kept": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservado"
+          }
+        }
+      }
+    },
+    "Certain": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguro"
+          }
+        }
+      }
+    },
+    "Exact match": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coincidencia exacta"
+          }
+        }
+      }
+    },
+    "Unsure": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dudoso"
+          }
+        }
+      }
+    },
+    "Explain this item": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explicar este elemento"
+          }
+        }
+      }
+    },
+    "Explain %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explicar %@"
+          }
+        }
+      }
+    },
+    "Show in Finder": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en Finder"
+          }
+        }
+      }
+    },
+    "Show %@ in Finder": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar %@ en Finder"
+          }
+        }
+      }
+    },
+    "Nothing ticked": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada marcado"
+          }
+        }
+      }
+    },
+    "1 item": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 elemento"
+          }
+        }
+      }
+    },
+    "%lld items": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld elementos"
+          }
+        }
+      }
+    },
+    "Goes to the Trash. You can put it back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Va a la Papelera. Puedes recuperarlo."
+          }
+        }
+      }
+    },
+    "Move to Trash…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a la Papelera…"
+          }
+        }
+      }
+    },
+    "Move to Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a la Papelera"
+          }
+        }
+      }
+    },
+    "Find": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar"
+          }
+        }
+      }
+    },
+    "Search apps (⌘F)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar apps (⌘F)"
+          }
+        }
+      }
+    },
+    "Sort by": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar por"
+          }
+        }
+      }
+    },
+    "Looking for apps…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando apps…"
+          }
+        }
+      }
+    },
+    "No removable apps found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron apps que se puedan eliminar."
+          }
+        }
+      }
+    },
+    "No app matches “%@”.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna app coincide con «%@»."
+          }
+        }
+      }
+    },
+    "%lld apps. macOS’s own apps are hidden.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld apps. Las apps propias de macOS están ocultas."
+          }
+        }
+      }
+    },
+    "Which app should go?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué app quieres quitar?"
+          }
+        }
+      }
+    },
+    "Pick one on the left or drop it here. You see every file Banish found before anything moves.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige una a la izquierda o arrástrala aquí. Verás todos los archivos que encontró Banish antes de que se mueva nada."
+          }
+        }
+      }
+    },
+    "Open App… (⌘O)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir app… (⌘O)"
+          }
+        }
+      }
+    },
+    "Running": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ejecución"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %@"
+          }
+        }
+      }
+    },
+    "Used %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usada %@"
+          }
+        }
+      }
+    },
+    "Full Disk Access…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso a disco completo…"
+          }
+        }
+      }
+    },
+    "No other files were found in your Library.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron más archivos en tu Biblioteca."
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualizar"
+          }
+        }
+      }
+    },
+    "Couldn’t inspect %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo inspeccionar %@"
+          }
+        }
+      }
+    },
+    "Finding %@’s files…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando los archivos de %@…"
+          }
+        }
+      }
+    },
+    "Not signed": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin firma"
+          }
+        }
+      }
+    },
+    "Sandboxed": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En sandbox"
+          }
+        }
+      }
+    },
+    "macOS %@+": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS %@+"
+          }
+        }
+      }
+    },
+    "Facts read from the app bundle and its code signature": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos leídos del paquete de la app y de su firma de código"
+          }
+        }
+      }
+    },
+    "Version %@ · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión %@ · %@"
+          }
+        }
+      }
+    },
+    "Select": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar"
+          }
+        }
+      }
+    },
+    "Only certain files": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo archivos seguros"
+          }
+        }
+      }
+    },
+    "Everything that can be removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo lo que se puede eliminar"
+          }
+        }
+      }
+    },
+    "Nothing": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada"
+          }
+        }
+      }
+    },
+    "%@ is in the Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ está en la Papelera"
+          }
+        }
+      }
+    },
+    "1 item moved to the Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 elemento movido a la Papelera"
+          }
+        }
+      }
+    },
+    "%lld items moved to the Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld elementos movidos a la Papelera"
+          }
+        }
+      }
+    },
+    "%lld of %lld items moved": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld de %lld elementos movidos"
+          }
+        }
+      }
+    },
+    "Review the results below.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa los resultados de abajo."
+          }
+        }
+      }
+    },
+    "%@ moved. You can put the items back until you empty the Trash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ movidos. Puedes devolver los elementos hasta que vacíes la Papelera."
+          }
+        }
+      }
+    },
+    "Put Back (⌘Z)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver (⌘Z)"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho"
+          }
+        }
+      }
+    },
+    "Search leftovers": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar restos"
+          }
+        }
+      }
+    },
+    "Show kept (%lld)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar conservados (%lld)"
+          }
+        }
+      }
+    },
+    "Items Banish will not remove: used by another app, unowned, or not attributed by history.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elementos que Banish no eliminará: los usa otra app, no tienen dueño o el historial no los atribuye."
+          }
+        }
+      }
+    },
+    "Scan Again": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizar de nuevo"
+          }
+        }
+      }
+    },
+    "Looking for leftovers…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando restos…"
+          }
+        }
+      }
+    },
+    "Nothing matches": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin coincidencias"
+          }
+        }
+      }
+    },
+    "No removable leftovers match. Turn on “Show kept” to see what Banish left alone and why.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún resto eliminable coincide. Activa «Mostrar conservados» para ver qué dejó Banish y por qué."
+          }
+        }
+      }
+    },
+    "No leftovers match “%@”.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún resto coincide con «%@»."
+          }
+        }
+      }
+    },
+    "Show kept": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar conservados"
+          }
+        }
+      }
+    },
+    "No leftovers found": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron restos"
+          }
+        }
+      }
+    },
+    "No caches, logs, preferences or saved state from a missing app were found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron cachés, registros, preferencias ni estado guardado de ninguna app ausente."
+          }
+        }
+      }
+    },
+    "Nothing removed yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no se ha eliminado nada"
+          }
+        }
+      }
+    },
+    "What you move to the Trash with Banish is listed here, so you can put it back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que mueves a la Papelera con Banish aparece aquí, para que puedas recuperarlo."
+          }
+        }
+      }
+    },
+    "Show Apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar apps"
+          }
+        }
+      }
+    },
+    "1 removal": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 eliminación"
+          }
+        }
+      }
+    },
+    "%lld removals": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld eliminaciones"
+          }
+        }
+      }
+    },
+    "1 item in the Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 elemento en la Papelera"
+          }
+        }
+      }
+    },
+    "%lld items in the Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld elementos en la Papelera"
+          }
+        }
+      }
+    },
+    "%@ · %@ · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ · %@"
+          }
+        }
+      }
+    },
+    "Undo Last (⌘Z)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer último (⌘Z)"
+          }
+        }
+      }
+    },
+    "Show in Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar en la Papelera"
+          }
+        }
+      }
+    },
+    "Show %@ in the Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar %@ en la Papelera"
+          }
+        }
+      }
+    },
+    "Put Back": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver"
+          }
+        }
+      }
+    },
+    "Put back %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver %@"
+          }
+        }
+      }
+    },
+    "%@ · %lld of %lld in Trash · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld de %lld en la Papelera · %@"
+          }
+        }
+      }
+    },
+    "Put Back All": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver todo"
+          }
+        }
+      }
+    },
+    "Put back everything from %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver todo lo de %@"
+          }
+        }
+      }
+    },
+    "Only what you tick moves, and it goes to the Trash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se mueve lo que marques, y va a la Papelera."
+          }
+        }
+      }
+    },
+    "Changed your mind? Put Back (⌘Z) restores items until you empty the Trash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cambias de opinión? Devolver (⌘Z) restaura los elementos hasta que vacíes la Papelera."
+          }
+        }
+      }
+    },
+    "Never touched: macOS’s own apps, Documents/Desktop/Downloads, shared containers, symlinks.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca se tocan: las apps de macOS, Documentos/Escritorio/Descargas, contenedores compartidos ni enlaces simbólicos."
+          }
+        }
+      }
+    },
+    "Every file shows why it matched and how sure Banish is.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada archivo muestra por qué coincidió y cuánta seguridad tiene Banish."
+          }
+        }
+      }
+    },
+    "No account, no tracking, no network access.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin cuenta, sin rastreo y sin acceso a la red."
+          }
+        }
+      }
+    },
+    "Welcome to Banish": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te damos la bienvenida a Banish"
+          }
+        }
+      }
+    },
+    "Remove a Mac app completely — and undo it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina una app del Mac por completo y deshazlo si quieres."
+          }
+        }
+      }
+    },
+    "Get Started": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empezar"
+          }
+        }
+      }
+    },
+    "What moves": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué se mueve"
+          }
+        }
+      }
+    },
+    "Only the items you tick. They go to the Trash through macOS; Banish never deletes permanently and never uses an administrator password.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo los elementos que marques. Van a la Papelera mediante macOS; Banish nunca borra de forma permanente ni pide una contraseña de administrador."
+          }
+        }
+      }
+    },
+    "The app, exact-ID caches, logs and saved state, and launch agents that start a program inside the app are ticked for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app, las cachés con ID exacto, los registros y el estado guardado, y los agentes de inicio que arrancan un programa dentro de la app se marcan automáticamente."
+          }
+        }
+      }
+    },
+    "Anything that may hold your data (preferences, Application Support, containers, web data) waits for you to tick it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo lo que pueda contener tus datos (preferencias, datos de aplicación, contenedores, datos web) espera a que lo marques."
+          }
+        }
+      }
+    },
+    "What stays": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué se conserva"
+          }
+        }
+      }
+    },
+    "Apps that are part of macOS and Banish itself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las apps que forman parte de macOS y Banish mismo."
+          }
+        }
+      }
+    },
+    "Files claimed by another installed app, data used by a second copy of the app, writing in Documents/Desktop/Downloads/Keychains.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos reclamados por otra app instalada, datos usados por una segunda copia de la app y cualquier cosa en Documentos/Escritorio/Descargas/Llaveros."
+          }
+        }
+      }
+    },
+    "Shared group containers the app’s signature does not claim, symlinks, items that changed after scanning, and anything in /Library that needs an administrator.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contenedores de grupo compartidos que la firma de la app no reclama, enlaces simbólicos, elementos que cambiaron tras el análisis y todo lo que haya en /Library y requiera un administrador."
+          }
+        }
+      }
+    },
+    "Files whose app is gone and that Banish’s own history recorded removing. Nothing is ticked for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos cuya app ya no existe y que el propio historial de Banish registró como eliminados. Nada se marca automáticamente."
+          }
+        }
+      }
+    },
+    "If an app cannot be inspected, leftover removal stays off until the list is complete.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si no se puede inspeccionar una app, la eliminación de restos se desactiva hasta que la lista esté completa."
+          }
+        }
+      }
+    },
+    "History is written before anything moves. Put Back restores items to their original path and never overwrites something already there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El historial se escribe antes de mover nada. Devolver restaura los elementos a su ruta original y nunca sobrescribe algo que ya esté ahí."
+          }
+        }
+      }
+    },
+    "Restoration only works while the item is still identifiable in the Trash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La restauración solo funciona mientras el elemento siga siendo identificable en la Papelera."
+          }
+        }
+      }
+    },
+    "Shortcuts": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atajos"
+          }
+        }
+      }
+    },
+    "⌘⌫ Move to Trash · ⌘Z Put Back last removal · ⌘R Refresh · ⌘/ this help": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘⌫ Mover a la Papelera · ⌘Z Devolver la última eliminación · ⌘R Actualizar · ⌘/ esta ayuda"
+          }
+        }
+      }
+    },
+    "How Banish Decides": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo decide Banish"
+          }
+        }
+      }
+    },
+    "Open App…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir app…"
+          }
+        }
+      }
+    },
+    "Put Back Last Removal": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devolver la última eliminación"
+          }
+        }
+      }
+    },
+    "Go": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir"
+          }
+        }
+      }
+    },
+    "Section": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sección"
+          }
+        }
+      }
+    },
+    "Only the ticked items move. You can put them back until you empty the Trash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se mueven los elementos marcados. Puedes devolverlos hasta que vacíes la Papelera."
+          }
+        }
+      }
+    },
+    "Quit %@ first?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cerrar %@ primero?"
+          }
+        }
+      }
+    },
+    "the app": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la app"
+          }
+        }
+      }
+    },
+    "Quit": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Save your work. Banish asks it to quit and never forces it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda tu trabajo. Banish le pide que se cierre y nunca lo fuerza."
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar"
+          }
+        }
+      }
+    },
+    "Move to Trash?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Mover a la Papelera?"
+          }
+        }
+      }
+    },
+    "%@ · Move %@ (%@) to the Trash?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · ¿Mover %@ (%@) a la Papelera?"
+          }
+        }
+      }
+    },
+    "Full Disk Access": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceso a disco completo"
+          }
+        }
+      }
+    },
+    "Banish works without it. macOS may then hide or refuse some app data, such as sandbox containers, and the Trash. To allow it: open the settings below, press +, choose Banish, then quit and reopen Banish.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish funciona sin esto. Si no lo tienes, macOS puede ocultar o denegar algunos datos de apps, como contenedores en sandbox y la Papelera. Para permitirlo: abre los ajustes de abajo, pulsa +, elige Banish y luego cierra y vuelve a abrir Banish."
+          }
+        }
+      }
+    },
+    "Open Full Disk Access Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir ajustes de acceso a disco completo"
+          }
+        }
+      }
+    },
+    "Show Banish in Finder": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar Banish en Finder"
+          }
+        }
+      }
+    },
+    "Releases & Updates": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versiones y actualizaciones"
+          }
+        }
+      }
+    },
+    "Updates are installed by downloading the next release; Banish does not update itself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las actualizaciones se instalan descargando la siguiente versión; Banish no se actualiza solo."
+          }
+        }
+      }
+    },
+    "Banish %@. Free and open source. No accounts, tracking or network access. Nothing is permanently deleted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish %@. Gratis y de código abierto. Sin cuentas, rastreo ni acceso a la red. Nada se borra de forma permanente."
+          }
+        }
+      }
+    },
+    "This item is no longer in the Trash (it may have been emptied).": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este elemento ya no está en la Papelera (puede que se haya vaciado)."
+          }
+        }
+      }
+    },
+    "The app list could not be refreshed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo actualizar la lista de apps."
+          }
+        }
+      }
+    },
+    "%@ is part of macOS or is Banish itself, so it can't be removed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ forma parte de macOS o es Banish mismo, así que no se puede eliminar."
+          }
+        }
+      }
+    },
+    "Banish removes apps that are in the Applications folder. Move “%@” there, then press ⌘R.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish elimina apps que están en la carpeta Aplicaciones. Mueve «%@» ahí y pulsa ⌘R."
+          }
+        }
+      }
+    },
+    "Show Files": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar archivos"
+          }
+        }
+      }
+    },
+    "%@ is still running. Quit it (it may live in the menu bar), then try again. Nothing was moved.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sigue en ejecución. Ciérrala (puede estar en la barra de menús) e inténtalo de nuevo. No se movió nada."
+          }
+        }
+      }
+    },
+    "Banish could not read its history, so it will not move anything. %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish no pudo leer su historial, así que no moverá nada. %@"
+          }
+        }
+      }
+    },
+    "Removal history could not be read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo leer el historial de eliminaciones."
+          }
+        }
+      }
+    },
+    "Can be removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se puede eliminar"
+          }
+        }
+      }
+    },
+    "Your choice": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tú decides"
+          }
+        }
+      }
+    },
+    "Kept — Banish will not move it": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservado: Banish no lo moverá"
+          }
+        }
+      }
+    },
+    "Banish will not move this item. It is listed so you can see what was found and why it stays.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish no moverá este elemento. Aparece en la lista para que veas qué se encontró y por qué se queda."
+          }
+        }
+      }
+    },
+    "Ticked for you: it matched exactly and the app rebuilds it. Untick it if you want to keep it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcado por ti: coincidió exactamente y la app lo vuelve a crear. Desmárcalo si quieres conservarlo."
+          }
+        }
+      }
+    },
+    "Not ticked by default. Tick it if you want it gone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No está marcado por defecto. Márcalo si quieres quitarlo."
+          }
+        }
+      }
+    },
+    "Not ticked. It may hold your settings or data, so Banish leaves the choice to you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No está marcado. Puede contener tus ajustes o datos, así que Banish te deja elegir."
+          }
+        }
+      }
+    },
+    "App scan": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis de apps"
+          }
+        }
+      }
+    },
+    "Leftovers scan": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis de restos"
+          }
+        }
+      }
+    },
+    "Storage explorer (0.1 history)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorador de almacenamiento (historial 0.1)"
+          }
+        }
+      }
+    },
+    "Junk scan (0.1 history)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis de basura (historial 0.1)"
+          }
+        }
+      }
+    },
+    "What happens": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué ocurre"
+          }
+        }
+      }
+    },
+    "Why it matched": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por qué coincidió"
+          }
+        }
+      }
+    },
+    "Facts": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos"
+          }
+        }
+      }
+    },
+    "Eligibility": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elegibilidad"
+          }
+        }
+      }
+    },
+    "Confidence": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confianza"
+          }
+        }
+      }
+    },
+    "Matched for": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coincide con"
+          }
+        }
+      }
+    },
+    "App": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        }
+      }
+    },
+    "Found by": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontrado por"
+          }
+        }
+      }
+    },
+    "Path": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta"
+          }
+        }
+      }
+    },
+    "Checked before moving": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobado antes de mover"
+          }
+        }
+      }
+    },
+    "Banish pins this exact object (inode %lld%@) and checks it again right before anything moves. If the item was replaced or changed since the scan, it is left alone. Items only ever go to the Trash, never deleted.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish fija este objeto exacto (inodo %lld%@) y lo comprueba otra vez justo antes de mover nada. Si el elemento se sustituyó o cambió desde el análisis, no se toca. Los elementos solo van a la Papelera, nunca se borran."
+          }
+        }
+      }
+    },
+    ", created %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", creado el %@"
+          }
+        }
+      }
+    },
+    "development build": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compilación de desarrollo"
+          }
+        }
+      }
+    },
+    "Some files may be missing from this list.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puede que falten algunos archivos de esta lista."
+          }
+        }
+      }
+    },
+    "%@ · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "Storage": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almacenamiento"
+          }
+        }
+      }
+    },
+    "Notify when a removal finishes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avisar cuando termine una eliminación"
+          }
+        }
+      }
+    },
+    "%@ · developer": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · desarrollador"
+          }
+        }
+      }
+    },
+    "%@ · %lld · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld · %@"
+          }
+        }
+      }
+    },
+    "Search storage": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en almacenamiento"
+          }
+        }
+      }
+    },
+    "Scan": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizar"
+          }
+        }
+      }
+    },
+    "Nothing to measure": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada que medir"
+          }
+        }
+      }
+    },
+    "No folders were found in the Library folders Banish is allowed to read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron carpetas en las carpetas de Biblioteca que Banish tiene permitido leer."
+          }
+        }
+      }
+    },
+    "No folder matches “%@”.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna carpeta coincide con «%@»."
+          }
+        }
+      }
+    },
+    "Could not measure storage": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo medir el almacenamiento"
+          }
+        }
+      }
+    },
+    "The Library folders could not be read this time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta vez no se pudieron leer las carpetas de Biblioteca."
+          }
+        }
+      }
+    },
+    "Measuring Library folders…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Midiendo las carpetas de Biblioteca…"
+          }
+        }
+      }
+    },
+    "1 folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 carpeta"
+          }
+        }
+      }
+    },
+    "%lld folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld carpetas"
+          }
+        }
+      }
+    },
+    "%@ · %@ in approved Library folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ en carpetas de Biblioteca aprobadas"
+          }
+        }
+      }
+    },
+    "Read-only: nothing here can be removed from this view — use Apps or Leftovers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lectura: aquí no se puede eliminar nada; usa Apps o Restos."
+          }
+        }
+      }
+    },
+    "Open Banish": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Banish"
+          }
+        }
+      }
+    },
+    "Quit Banish": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar Banish"
+          }
+        }
+      }
+    },
+    "1 app": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 app"
+          }
+        }
+      }
+    },
+    "%lld apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld apps"
+          }
+        }
+      }
+    },
+    "%@ tracked": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ rastreados"
+          }
+        }
+      }
+    },
+    "1 leftover": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 resto"
+          }
+        }
+      }
+    },
+    "%lld leftovers": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld restos"
+          }
+        }
+      }
+    },
+    "Last removal: %@ · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Última eliminación: %@ · %@"
+          }
+        }
+      }
+    },
+    "⌘O Open App · ⌘F Search · ⌘1/2/3/4 Apps, Leftovers, History, Storage": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘O Abrir app · ⌘F Buscar · ⌘1/2/3/4 Apps, Restos, Historial, Almacenamiento"
+          }
+        }
+      }
+    },
+    "Group by": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrupar por"
+          }
+        }
+      }
+    },
+    "Bundle ID": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID de paquete"
+          }
+        }
+      }
+    },
+    "Developer": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desarrollador"
+          }
+        }
+      }
+    },
+    "Group: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupo: %@"
+          }
+        }
+      }
+    },
+    "Group leftovers by bundle ID or by developer": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agrupar restos por ID de paquete o por desarrollador"
+          }
+        }
+      }
+    },
+    "Largest first": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más grandes primero"
+          }
+        }
+      }
+    },
+    "Sort: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orden: %@"
+          }
+        }
+      }
+    },
+    "Sort old removal groups and their items": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar los grupos de eliminaciones antiguas y sus elementos"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

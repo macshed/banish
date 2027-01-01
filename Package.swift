@@ -62,7 +62,8 @@ let package = Package(
         ),
         .executableTarget(
             name: "Banish",
-            dependencies: ["BanishCore"]
+            dependencies: ["BanishCore"],
+            resources: [.process("Resources")]
         ),
         .executableTarget(
             name: "BanishCLI",
