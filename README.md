@@ -32,7 +32,8 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 - **Tells you what it cannot do**: system extensions, a vendor's own uninstaller, package receipts
   and items in `/Library` that need an administrator are listed as notes and left alone.
 - **Finds leftovers** of apps that are already gone. Nothing there is ticked for you. Search
-  them, and reveal kept items when you want to see what was left alone and why.
+  them, group them by bundle ID or developer, sort by largest or name, and reveal kept items
+  when you want to see what was left alone and why.
 - **Read-only Storage overview**: see how much space each top-level folder takes in the approved
   Library and application folders, grouped by category, sortable and searchable. Nothing can be
   removed from this view: use Apps or Leftovers for that.

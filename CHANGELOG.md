@@ -21,7 +21,8 @@
   moves, what stays, Put Back, and the shortcuts. Settings links to the Releases page.
 - History totals (removals, items in Trash, bytes) and a Show in Trash button per item.
 - Leftovers search, and kept (not removable) items are hidden behind a "Show kept" toggle when
-  removable leftovers exist.
+  removable leftovers exist. Leftovers can be grouped by bundle ID or developer and sorted
+  largest-first or by name.
 - `history.backup.json` is kept next to the history file; a damaged history is restored from it
   instead of starting empty.
 - `./Scripts/build-app.sh` also copies `dist/banish-cli` and builds `dist/Banish-<version>.dmg`

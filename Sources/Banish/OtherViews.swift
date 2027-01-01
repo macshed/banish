@@ -10,6 +10,28 @@ struct LeftoversView: View {
                 TextField("Search leftovers", text: $model.leftoverSearch)
                     .textFieldStyle(.roundedBorder)
                     .frame(maxWidth: 240)
+                Menu {
+                    Picker("Group by", selection: $model.leftoverGrouping) {
+                        ForEach(LeftoverGrouping.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                } label: {
+                    Label("Group: \(model.leftoverGrouping.rawValue)",
+                          systemImage: "square.stack.3d.up")
+                }
+                .menuStyle(.borderlessButton)
+                .fixedSize()
+                .help("Group leftovers by bundle ID or by developer")
+                Menu {
+                    Picker("Sort by", selection: $model.leftoverSort) {
+                        ForEach(LeftoverSort.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                } label: {
+                    Label("Sort: \(model.leftoverSort.rawValue)",
+                          systemImage: "arrow.up.arrow.down")
+                }
+                .menuStyle(.borderlessButton)
+                .fixedSize()
+                .help("Sort old removal groups and their items")
                 if model.keptLeftoverCount > 0 {
                     Toggle("Show kept (\(model.keptLeftoverCount))", isOn: $model.showKeptLeftovers)
                         .help("Items Banish will not remove: used by another app, unowned, or not attributed by history.")
@@ -44,13 +66,12 @@ struct LeftoversView: View {
                         }
                     }
                 } else {
-                    let groups = Dictionary(grouping: visible, by: \.bundleID)
-                        .sorted { rank($0.value) > rank($1.value) }
+                    let sections = model.leftoverSections
                     List {
                         ForEach(result.warnings, id: \.self) { Banner(text: $0) }
-                        ForEach(groups, id: \.key) { id, items in
-                            Section("\(id) · \(formattedBytes(items.compactMap(\.bytes).reduce(0, +)))") {
-                                ForEach(items) {
+                        ForEach(sections) { section in
+                            Section(model.leftoverSectionTitle(section)) {
+                                ForEach(section.items) {
                                     CandidateRow(item: $0, selection: $model.leftoverIDs, title: $0.category.rawValue)
                                 }
                             }
@@ -70,10 +91,6 @@ struct LeftoversView: View {
         }
     }
 
-    /// Removable groups first, biggest first.
-    private func rank(_ items: [Candidate]) -> (Int, Int64) {
-        (items.contains { $0.eligibility == .manual } ? 1 : 0, items.compactMap(\.bytes).reduce(0, +))
-    }
 }
 
 struct HistoryView: View {

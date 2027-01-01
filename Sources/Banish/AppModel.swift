@@ -63,6 +63,8 @@ final class AppModel: ObservableObject {
     @Published var scanningLeftovers = false
     @Published var leftoverSearch = ""
     @Published var showKeptLeftovers = false
+    @Published var leftoverGrouping: LeftoverGrouping = .bundleID
+    @Published var leftoverSort: LeftoverSort = .largest
 
     /// nil until the first storage scan.
     @Published var storage: [StorageGroup]?
@@ -87,6 +89,7 @@ final class AppModel: ObservableObject {
 
     let policy: PathPolicy
     private let operations: OperationCoordinator
+    private let notifier: RemovalNotifying
     private var scanTask: Task<Void, Never>?
     private var sizeTask: Task<Void, Never>?
     private var loadTask: Task<Void, Never>?
@@ -94,9 +97,10 @@ final class AppModel: ObservableObject {
     private var storageTask: Task<Void, Never>?
     private var started = false
 
-    init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil) {
+    init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil, notifier: RemovalNotifying? = nil) {
         self.policy = policy
         self.operations = operations ?? OperationCoordinator(policy: policy, isKnownApp: Self.isKnownApp)
+        self.notifier = notifier ?? (Bundle.main.bundleIdentifier == nil ? NoopNotifier() : UserNotificationPoster())
     }
 
     private nonisolated static let isKnownApp: @Sendable (String) -> Bool = { id in
@@ -173,6 +177,16 @@ final class AppModel: ObservableObject {
                     : left.name.localizedCaseInsensitiveCompare(right.name) == .orderedAscending
             }
         }
+    }
+
+    var leftoverSections: [LeftoverSection] {
+        LeftoverOrganizer.sections(
+            visibleLeftovers(), grouping: leftoverGrouping, sort: leftoverSort)
+    }
+
+    func leftoverSectionTitle(_ section: LeftoverSection) -> String {
+        let name = leftoverGrouping == .developer ? "\(section.title) · developer" : section.title
+        return "\(name) · \(section.items.count) · \(formattedBytes(section.bytes))"
     }
 
     var movedTotal: Int {
@@ -410,11 +424,15 @@ final class AppModel: ObservableObject {
                 message = error.localizedDescription
             }
             busy = false
-            if done != nil {
+            if let done {
                 if let app = request.app, selectedPath == app.url.path { selectedPath = nil }
                 lastRemoval = done
                 leftoverIDs = []
                 leftoverSearch = ""
+                if let notice = RemovalNoticeBuilder.make(
+                    appName: request.app?.name, movedCount: done.movedCount, movedBytes: done.movedBytes) {
+                    notifier.postRemoval(notice)
+                }
             }
             reload()
         }
@@ -464,6 +482,11 @@ final class AppModel: ObservableObject {
             editor.undoManager?.undo()
             return
         }
+        putBackLast()
+    }
+
+    /// Puts back the most recent removal without the text-editing check, for the menu bar.
+    func putBackLast() {
         if let entry = history.first(where: { $0.movedCount > 0 }) { putBack(entry.id) }
     }
 
