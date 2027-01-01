@@ -13,15 +13,19 @@ public struct CleanupScanResult: Sendable {
 /// Files in `~/Library` whose identifier matches no app on this Mac. Never preselected.
 public struct OrphanScanner: Sendable {
     public let policy: PathPolicy
+    private let includeHidden: Bool
     private let isKnownApp: @Sendable (String) -> Bool
 
     /// `isKnownApp` catches apps installed outside the Applications folders
-    /// (the app passes a Launch Services lookup).
+    /// (the app passes a Launch Services lookup). `includeHidden` lists dot-named
+    /// items as kept (blocked) candidates for the read-only CLI; the app never sets it.
     public init(
         policy: PathPolicy = PathPolicy(),
+        includeHidden: Bool = false,
         isKnownApp: @escaping @Sendable (String) -> Bool = { _ in false }
     ) {
         self.policy = policy
+        self.includeHidden = includeHidden
         self.isKnownApp = isKnownApp
     }
 
@@ -71,7 +75,8 @@ public struct OrphanScanner: Sendable {
                 root = try FileSafety.identity(folder)
                 guard root.directory else { continue }
                 urls = try FileManager.default.contentsOfDirectory(
-                    at: folder, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]
+                    at: folder, includingPropertiesForKeys: nil,
+                    options: includeHidden ? [] : [.skipsHiddenFiles]
                 )
             } catch let error as POSIXError where error.code == .ENOENT {
                 continue
@@ -83,6 +88,20 @@ public struct OrphanScanner: Sendable {
             for url in urls {
                 guard !Task.isCancelled else { break scanRoots }
                 var token = url.lastPathComponent
+                if token.hasPrefix(".") {
+                    // Hidden items stay protected; --include-hidden only lists them as kept.
+                    guard includeHidden, token.count > 1, token != "..",
+                          let identity = try? FileSafety.identity(url),
+                          identity.device == root.device,
+                          seen.insert(url.path).inserted else { continue }
+                    picked.append(Picked(
+                        url: url, category: category, token: token,
+                        confidence: .review, eligibility: .blocked,
+                        reason: "Hidden item. Banish always keeps hidden files.",
+                        identity: identity, root: root
+                    ))
+                    continue
+                }
                 guard !PathPolicy.isProtectedName(token) else { continue }
 
                 if category == .preferences {

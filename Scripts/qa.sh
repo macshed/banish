@@ -75,6 +75,49 @@ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d
 "$CLI" history --json > "$WORK/history.json"
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert isinstance(d,(list,dict)); print("history --json: ok")' "$WORK/history.json"
 
+"$CLI" version --json > "$WORK/version.json"
+python3 - "$WORK/version.json" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1]))
+assert isinstance(data, dict) and isinstance(data.get("version"), str) and data["version"], "version --json"
+print("version --json: " + data["version"])
+PY
+
+# doctor exits 0 normally, or 1 when history is damaged without a backup; either way it prints JSON.
+set +e
+"$CLI" doctor --json > "$WORK/doctor.json"
+DOCTOR_RC=$?
+set -e
+[ "$DOCTOR_RC" -eq 0 ] || [ "$DOCTOR_RC" -eq 1 ] || fail "doctor --json exited with $DOCTOR_RC"
+python3 - "$WORK/doctor.json" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1]))
+for key in ("version", "macOS", "appBundle", "fullDiskAccess", "history", "leftovers", "sizeCache", "problems"):
+    assert key in data, f"doctor --json missing {key}"
+print("doctor --json: ok (" + data["macOS"] + ")")
+PY
+
+set +e
+"$CLI" doctor > "$WORK/doctor.txt"
+DOCTOR_HUMAN_RC=$?
+set -e
+[ "$DOCTOR_HUMAN_RC" -eq 0 ] || [ "$DOCTOR_HUMAN_RC" -eq 1 ] || fail "doctor exited with $DOCTOR_HUMAN_RC"
+[ -s "$WORK/doctor.txt" ] || fail "doctor printed nothing"
+for shell in zsh bash fish; do
+    "$CLI" completions "$shell" > "$WORK/completion.$shell"
+    [ -s "$WORK/completion.$shell" ] || fail "completions $shell is empty"
+done
+if command -v zsh >/dev/null 2>&1; then
+    zsh -n "$WORK/completion.zsh" || fail "zsh completion has a syntax error"
+fi
+if command -v bash >/dev/null 2>&1; then
+    bash -n "$WORK/completion.bash" || fail "bash completion has a syntax error"
+fi
+if command -v fish >/dev/null 2>&1; then
+    fish -n "$WORK/completion.fish" || fail "fish completion has a syntax error"
+fi
+echo "completions: zsh, bash, fish non-empty"
+
 SCAN_APP="$(python3 - "$WORK/list.json" <<'PY'
 import json, sys
 apps = json.load(open(sys.argv[1]))
