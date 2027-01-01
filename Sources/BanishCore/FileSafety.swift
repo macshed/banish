@@ -32,6 +32,10 @@ public enum FileSafety {
             )
         }
 
+        return try makeIdentity(info)
+    }
+
+    static func makeIdentity(_ info: stat) throws -> FileIdentity {
         let type = info.st_mode & mode_t(S_IFMT)
 
         guard type == mode_t(S_IFREG) ||
@@ -56,6 +60,81 @@ public enum FileSafety {
             modifiedNanos: Int64(info.st_mtimespec.tv_nsec),
             directory: type == mode_t(S_IFDIR)
         )
+    }
+
+    /// Opens `url` without reading it (so unreadable files can still be removed),
+    /// pins the object behind an open descriptor and returns it with an
+    /// inode-addressed path. The descriptor keeps the object alive and describes
+    /// the one thing Banish is allowed to move; the path may be swapped freely.
+    public static func pin(_ url: URL) throws -> Pinned {
+        guard isCanonicalPath(url) else {
+            throw BanishError.unsafe("Invalid filesystem path.")
+        }
+
+        let fd = url.withUnsafeFileSystemRepresentation { path -> Int32 in
+            guard let path else { return -1 }
+            return open(path, O_EVTONLY | O_NOFOLLOW | O_CLOEXEC)
+        }
+
+        guard fd >= 0 else {
+            let code = errno
+            if code == ELOOP {
+                throw BanishError.unsafe("Symbolic links and special files are not eligible.")
+            }
+            throw POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO)
+        }
+
+        var info = stat()
+        guard fstat(fd, &info) == 0 else {
+            let code = errno
+            close(fd)
+            throw POSIXError(POSIXErrorCode(rawValue: code) ?? .EIO)
+        }
+
+        let identity: FileIdentity
+        do {
+            identity = try makeIdentity(info)
+        } catch {
+            close(fd)
+            throw error
+        }
+
+        // volfs names the inode itself, so a move through it cannot be redirected
+        // by swapping the directory entry.
+        let inodePath = "/.vol/\(identity.device)/\(identity.inode)"
+        var check = stat()
+        guard inodePath.withCString({ Darwin.lstat($0, &check) }) == 0,
+              check.st_dev == info.st_dev,
+              check.st_ino == info.st_ino else {
+            close(fd)
+            throw BanishError.unavailable(
+                "This volume can't address items by inode, so this item was left alone."
+            )
+        }
+
+        return Pinned(fd: fd, identity: identity, inodePath: inodePath)
+    }
+
+    /// Where the object at `url` (a pinned `/.vol` path or an ordinary path) is linked now.
+    public static func linkedPath(of url: URL) -> URL? {
+        guard url.isFileURL else { return nil }
+
+        let fd = url.withUnsafeFileSystemRepresentation { path -> Int32 in
+            guard let path else { return -1 }
+            return open(path, O_EVTONLY | O_NOFOLLOW | O_CLOEXEC)
+        }
+
+        guard fd >= 0 else { return nil }
+        defer { close(fd) }
+
+        guard let path = path(of: fd) else { return nil }
+        return URL(fileURLWithPath: path)
+    }
+
+    static func path(of fd: Int32) -> String? {
+        var buffer = [CChar](repeating: 0, count: Int(PATH_MAX) + 1)
+        guard fcntl(fd, F_GETPATH, &buffer) != -1 else { return nil }
+        return String(cString: buffer)
     }
 
     public static func verifyAncestors(
@@ -103,6 +182,35 @@ public enum FileSafety {
                 "Unable to verify that the destination is vacant."
             )
         }
+    }
+}
+
+/// One filesystem object held by an open descriptor. Banish validates and moves
+/// this object, never whatever happens to sit at its path later.
+public final class Pinned: @unchecked Sendable {
+    public let identity: FileIdentity
+    /// `/.vol/<device>/<inode>`: moving this moves the pinned object itself.
+    public let inodePath: String
+    private let fd: Int32
+
+    init(fd: Int32, identity: FileIdentity, inodePath: String) {
+        self.fd = fd
+        self.identity = identity
+        self.inodePath = inodePath
+    }
+
+    deinit { close(fd) }
+
+    public var inodeURL: URL { URL(fileURLWithPath: inodePath) }
+
+    /// The path the pinned object is linked at right now.
+    public var currentPath: String? { FileSafety.path(of: fd) }
+
+    /// True while the pinned object is still exactly what is linked at `url`.
+    public func isStill(at url: URL) -> Bool {
+        guard currentPath == url.path,
+              let current = try? FileSafety.identity(url) else { return false }
+        return current == identity
     }
 }
 
@@ -235,7 +343,10 @@ public struct PathPolicy: Sendable {
         throw BanishError.unsafe("Outside the approved Library folders.")
     }
 
-    public func validate(_ candidate: Candidate) throws {
+    /// Checks the candidate and returns the object pinned by an open descriptor.
+    /// The move must use the returned object, not the path, so a swap between the
+    /// check and the move cannot redirect it.
+    public func validate(_ candidate: Candidate) throws -> Pinned {
         guard candidate.eligibility != .blocked else {
             throw BanishError.unsafe("This candidate is blocked.")
         }
@@ -246,22 +357,28 @@ public struct PathPolicy: Sendable {
 
         let root = try authorizedRoot(for: candidate.url, category: candidate.category)
 
+        // Pin before validating: everything below describes the open object.
+        let pinned = try FileSafety.pin(candidate.url)
+
         try FileSafety.verifyAncestors(of: candidate.url)
 
         let currentRoot = try FileSafety.identity(root)
-        let current = try FileSafety.identity(candidate.url)
 
         guard currentRoot.sameObject(as: candidate.rootIdentity),
-              current == candidate.identity,
-              current.device == currentRoot.device else {
+              pinned.identity == candidate.identity,
+              pinned.identity.device == currentRoot.device,
+              pinned.isStill(at: candidate.url) else {
             throw BanishError.changed
         }
 
         if candidate.category == .application {
-            guard current.directory,
-                  (try? AppDiscovery.metadata(at: candidate.url))?.id == candidate.bundleID else {
+            guard pinned.identity.directory,
+                  (try? AppDiscovery.metadata(at: candidate.url))?.id == candidate.bundleID,
+                  pinned.isStill(at: candidate.url) else {
                 throw BanishError.changed
             }
         }
+
+        return pinned
     }
 }

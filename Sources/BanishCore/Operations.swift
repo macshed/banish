@@ -69,6 +69,13 @@ public actor OperationCoordinator {
     private var entries: [HistoryEntry] = []
     private var loaded = false
     private var busy = false
+    /// Test seam: runs after an item is pinned and checked, just before the move,
+    /// with the path the pinned object is linked at.
+    var beforeSystemMove: (@Sendable (String) -> Void)?
+
+    func setBeforeSystemMove(_ hook: (@Sendable (String) -> Void)?) {
+        beforeSystemMove = hook
+    }
 
     public init(
         policy: PathPolicy = PathPolicy(),
@@ -379,8 +386,9 @@ public actor OperationCoordinator {
             entries[0].items[index].message = message
         }
 
+        let pinned: Pinned
         do {
-            try policy.validate(candidate)
+            pinned = try policy.validate(candidate)
         } catch {
             return finish(.failed, error.localizedDescription)
         }
@@ -388,13 +396,17 @@ public actor OperationCoordinator {
         let label = candidate.category == .launchAgents ? agentLabel(candidate.url) : nil
         if let label { launchControl.unload(label: label) }
 
+        beforeSystemMove?(pinned.currentPath ?? "")
+
         let destination: URL
         do {
-            destination = try trashService.trash(candidate.url)
+            // The inode path names the pinned object, so a swap at the original
+            // path between the check and this move cannot trash something else.
+            destination = try trashService.trash(pinned.inodeURL)
         } catch {
             if label != nil { launchControl.load(plist: candidate.url) }
             return finish(
-                (try? FileSafety.identity(candidate.url)) == candidate.identity ? .failed : .unresolved,
+                pinned.isStill(at: candidate.url) ? .failed : .unresolved,
                 "macOS refused to move this (\(error.localizedDescription)) If it needs an administrator or Full Disk Access, drag it to the Trash in Finder."
             )
         }
@@ -480,10 +492,13 @@ public actor OperationCoordinator {
                 throw BanishError.unsafe("The recorded item is not in the expected Trash.")
             }
 
-            let current: FileIdentity
+            // Pin the item in the Trash before checking it: the rename below names
+            // this object by inode, so a swap at the Trash path cannot put back
+            // something else.
+            let pinned: Pinned
             do {
                 try FileSafety.verifyAncestors(of: trashed)
-                current = try FileSafety.identity(trashed)
+                pinned = try FileSafety.pin(trashed)
             } catch let error as POSIXError where error.code == .ENOENT {
                 throw BanishError.emptied
             } catch let error as POSIXError where error.code == .EPERM || error.code == .EACCES {
@@ -492,8 +507,9 @@ public actor OperationCoordinator {
                 )
             }
 
-            guard current.samePersisted(as: record.identity),
-                  current.device == currentRoot.device else {
+            guard pinned.identity.samePersisted(as: record.identity),
+                  pinned.identity.device == currentRoot.device,
+                  pinned.isStill(at: trashed) else {
                 throw BanishError.missing
             }
 
@@ -502,10 +518,13 @@ public actor OperationCoordinator {
             entries[entry].items[item].outcome = .restoring
             try save()
 
-            // Atomic, never overwrites; permissions and ownership travel with the item.
-            let result = trashed.withUnsafeFileSystemRepresentation { source in
+            beforeSystemMove?(pinned.currentPath ?? "")
+
+            // Atomic, never overwrites; the inode path moves the pinned object, and
+            // permissions and ownership travel with it.
+            let result = pinned.inodePath.withCString { source in
                 record.original.withUnsafeFileSystemRepresentation { target in
-                    guard let source, let target else { return Int32(-1) }
+                    guard let target else { return Int32(-1) }
                     return renamex_np(source, target, UInt32(RENAME_EXCL))
                 }
             }

@@ -72,18 +72,30 @@ private struct FakeTrash: TrashOperating {
     func folder(for original: URL) throws -> URL { root.appendingPathComponent("Trash") }
 
     func trash(_ url: URL) throws -> URL {
-        guard url.path.hasPrefix(root.path + "/") else {
-            Issue.record("Tried to trash a path outside the fixture: \(url.path)")
+        // Banish passes a pinned inode path; find where that object is linked now.
+        let source = FileSafety.linkedPath(of: url) ?? url
+        guard source.path.hasPrefix(root.path + "/") else {
+            Issue.record("Tried to trash a path outside the fixture: \(source.path)")
             throw BanishError.unsafe("outside fixture")
         }
-        if url.lastPathComponent == refuses { throw BanishError.unavailable("Not permitted.") }
-        var destination = try folder(for: url).appendingPathComponent(url.lastPathComponent)
+        if source.lastPathComponent == refuses { throw BanishError.unavailable("Not permitted.") }
+        var destination = try folder(for: source).appendingPathComponent(source.lastPathComponent)
         // Same collision behaviour as macOS: never overwrite.
         if FileManager.default.fileExists(atPath: destination.path) {
-            destination = try folder(for: url).appendingPathComponent(UUID().uuidString + url.lastPathComponent)
+            destination = try folder(for: source).appendingPathComponent(UUID().uuidString + source.lastPathComponent)
         }
+        // Moves the object the URL names: the pinned inode when Banish passes one.
         try FileManager.default.moveItem(at: url, to: destination)
         return destination
+    }
+}
+
+private final class Once: @unchecked Sendable {
+    private var done = false
+    func claim() -> Bool {
+        guard !done else { return false }
+        done = true
+        return true
     }
 }
 
@@ -450,6 +462,139 @@ struct RemovalTests {
 
         #expect(entry.items.first { $0.category == .preferences }?.outcome == .failed)
         #expect(f.exists("Library/Preferences/org.acme.a.plist"))
+    }
+
+    @Test("A pinned object is moved by inode, not by its path")
+    func pinnedByInode() throws {
+        let f = try Fixture(); defer { f.remove() }
+        let url = try f.write("Library/Caches/pinned/real", "real")
+        let pinned = try FileSafety.pin(url)
+        #expect(pinned.isStill(at: url))
+        #expect((try FileSafety.identity(url)) == pinned.identity)
+
+        let aside = f.url("Shadow/real")
+        try FileManager.default.createDirectory(
+            at: aside.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try FileManager.default.moveItem(at: url, to: aside)
+        try f.write("Library/Caches/pinned/real", "decoy")
+        #expect(!pinned.isStill(at: url))
+
+        let target = f.url("Library/Caches/target")
+        let result = pinned.inodePath.withCString { source in
+            target.withUnsafeFileSystemRepresentation { target -> Int32 in
+                guard let target else { return -1 }
+                return renamex_np(source, target, UInt32(RENAME_EXCL))
+            }
+        }
+        #expect(result == 0)
+        #expect(try String(contentsOf: target, encoding: .utf8) == "real")
+        #expect(try String(contentsOf: url, encoding: .utf8) == "decoy")
+        #expect(!f.exists("Shadow/real"))
+    }
+
+    @Test("A swap between check and move cannot trash the wrong object")
+    func trashSwapRace() async throws {
+        let (f, app, scan) = try await setUp(); defer { f.remove() }
+        let original = f.url("Library/Caches/org.acme.a")
+        let shadow = f.url("Shadow/org.acme.a")
+        try FileManager.default.createDirectory(
+            at: shadow.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let decoy = Data("decoy".utf8)
+        let once = Once()
+
+        let coordinator = f.coordinator()
+        await coordinator.setBeforeSystemMove { path in
+            guard path == original.path, once.claim() else { return }
+            // The scanned item leaves the path; a decoy takes its place.
+            try? FileManager.default.moveItem(at: original, to: shadow)
+            try? FileManager.default.createDirectory(at: original, withIntermediateDirectories: true)
+            try? decoy.write(to: original.appendingPathComponent("decoy"))
+        }
+
+        let entry = try await coordinator.execute(
+            app: app, candidates: scan.candidates,
+            selection: Set(scan.candidates.map(\.id)), isRunning: { false })
+
+        #expect(entry.items.allSatisfy { $0.outcome == .moved })
+        let trashed = try #require(entry.items.first { $0.category == .cache }?.trashed)
+        // The real cache went to the Trash; the decoy is still where it was put.
+        #expect(f.exists("Trash/org.acme.a/x"))
+        #expect(!f.exists("Trash/org.acme.a/decoy"))
+        #expect(f.exists("Library/Caches/org.acme.a/decoy"))
+        #expect(!f.exists("Library/Caches/org.acme.a/x"))
+        #expect(trashed.lastPathComponent == "org.acme.a")
+    }
+
+    @Test("A swap in the Trash between check and Put Back cannot restore the wrong object")
+    func putBackSwapRace() async throws {
+        let (f, app, scan) = try await setUp(); defer { f.remove() }
+        let coordinator = f.coordinator()
+        let entry = try await coordinator.execute(
+            app: app, candidates: scan.candidates,
+            selection: Set(scan.candidates.map(\.id)), isRunning: { false })
+        let item = try #require(entry.items.first { $0.category == .cache })
+        let trashed = try #require(item.trashed)
+        let hidden = trashed.deletingLastPathComponent()
+            .appendingPathComponent("hidden-" + trashed.lastPathComponent)
+        let decoy = Data("decoy".utf8)
+        let once = Once()
+
+        await coordinator.setBeforeSystemMove { path in
+            guard path == trashed.path, once.claim() else { return }
+            // The real Trash item is moved aside; a decoy takes its recorded path.
+            try? FileManager.default.moveItem(at: trashed, to: hidden)
+            try? FileManager.default.createDirectory(at: trashed, withIntermediateDirectories: true)
+            try? decoy.write(to: trashed.appendingPathComponent("decoy"))
+        }
+
+        #expect(try await coordinator.putBackAll(entryID: entry.id).isEmpty)
+
+        // The pinned object came back; the decoy stayed in the Trash.
+        #expect(f.exists("Library/Caches/org.acme.a/x"))
+        #expect(!f.exists("Library/Caches/org.acme.a/decoy"))
+        #expect(f.exists("Trash/org.acme.a/decoy"))
+        #expect(!f.exists("Trash/hidden-org.acme.a"))
+    }
+
+    @Test("Put Back refuses a Trash item swapped in before the check")
+    func putBackRefusesSwappedItem() async throws {
+        let (f, app, scan) = try await setUp(); defer { f.remove() }
+        let coordinator = f.coordinator()
+        let entry = try await coordinator.execute(
+            app: app, candidates: scan.candidates,
+            selection: Set(scan.candidates.map(\.id)), isRunning: { false })
+        let item = try #require(entry.items.first { $0.category == .cache })
+        let trashed = try #require(item.trashed)
+        let hidden = trashed.deletingLastPathComponent()
+            .appendingPathComponent("hidden-" + trashed.lastPathComponent)
+
+        try FileManager.default.moveItem(at: trashed, to: hidden)
+        try f.write("Trash/org.acme.a/decoy", "decoy")
+
+        await #expect(throws: BanishError.self) {
+            try await coordinator.putBack(entryID: entry.id, itemID: item.id)
+        }
+        #expect(!f.exists("Library/Caches/org.acme.a"))
+        #expect(f.exists("Trash/hidden-org.acme.a/x"))
+        #expect(f.exists("Trash/org.acme.a/decoy"))
+    }
+
+    @Test("Put Back in the inode path still never overwrites an occupied destination")
+    func putBackPinnedNoOverwrite() async throws {
+        let (f, app, scan) = try await setUp(); defer { f.remove() }
+        let coordinator = f.coordinator()
+        let entry = try await coordinator.execute(
+            app: app, candidates: scan.candidates,
+            selection: Set(scan.candidates.map(\.id)), isRunning: { false })
+        try f.write("Library/Caches/org.acme.a/newer", "newer")
+
+        await #expect(throws: BanishError.self) {
+            try await coordinator.putBack(
+                entryID: entry.id,
+                itemID: try #require(entry.items.first { $0.category == .cache }?.id))
+        }
+        #expect(try String(contentsOf: f.url("Library/Caches/org.acme.a/newer"), encoding: .utf8) == "newer")
+        #expect(f.exists("Trash/org.acme.a/x"))
     }
 }
 
