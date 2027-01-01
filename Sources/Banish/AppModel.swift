@@ -161,6 +161,8 @@ final class AppModel: ObservableObject {
     @Published var cacheError: String?
     @Published var cacheConfirming = false
     @Published var cacheResult: HistoryEntry?
+    /// App whose custom-rules sheet is open.
+    @Published var customRulesApp: InstalledApp?
 
     // Reset of a kept app, scanned on demand in a sheet.
     @Published var resetApp: InstalledApp?
@@ -726,6 +728,12 @@ final class AppModel: ObservableObject {
                 if !Task.isCancelled { scanError = error.localizedDescription }
             }
         }
+    }
+
+    /// Custom rules changed: rescan the app on screen so new suggestions appear.
+    func reloadAfterCustomRuleChange() {
+        guard !busy, !quitting, selectedApp != nil else { return }
+        inspect()
     }
 
     /// An app opened from the panel or dropped on the window.

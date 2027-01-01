@@ -192,7 +192,8 @@ struct MatchingTests {
             "A.app": ["TEAM.mine", "TEAM.shared"], "B.app": ["TEAM.shared"]
         ])
         let found = Dictionary(uniqueKeysWithValues: result.candidates.map { ($0.url.lastPathComponent, $0.eligibility) })
-        #expect(found["TEAM.mine"] == .manual)
+        // Signed group containers are protected data now: found, but never removable.
+        #expect(found["TEAM.mine"] == .blocked)
         #expect(found["TEAM.shared"] == .blocked)
         #expect(found["TEAM.unrelated"] == nil)
     }
@@ -243,7 +244,9 @@ struct MatchingTests {
             "G.app": ["TEAM.mine", "TEAM.unreadable", "TEAM.spoofed"]
         ])
         let found = Dictionary(uniqueKeysWithValues: result.candidates.map { ($0.url.lastPathComponent, $0) })
-        #expect(found["TEAM.mine"]?.eligibility == .manual)
+        // Metadata names the owner, but group containers are protected data now.
+        #expect(found["TEAM.mine"]?.eligibility == .blocked)
+        #expect(found["TEAM.mine"]?.reason == DataProtection.protectedDataReason)
         #expect(found["TEAM.unreadable"]?.eligibility == .blocked)
         #expect(found["TEAM.unreadable"]?.reason.contains("verify") == true)
         #expect(found["TEAM.spoofed"]?.eligibility == .blocked)

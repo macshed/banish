@@ -492,6 +492,10 @@ struct AppDetail: View {
                             .help("Move only caches and logs named exactly for this app to the Trash, leaving the app installed")
                         exportMenu(scan: scan)
                             .controlSize(.small)
+                        Button("Custom Rules…") { model.customRulesApp = app }
+                            .controlSize(.small)
+                            .disabled(model.busy || model.quitting)
+                            .help("Add your own unticked suggestions for this app, inside the approved Library folders")
                         Menu("Select") {
                             Button("Only certain files") {
                                 model.selectedIDs = Set(scan.candidates.filter(\.preselected).map(\.id))

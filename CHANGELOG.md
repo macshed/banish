@@ -105,6 +105,27 @@
 - Trash watcher: an app moved to the Trash in Finder is noticed and offered a leftovers check
   (nothing preselected; Banish's own moves are ignored). Without Full Disk Access the Trash
   cannot be listed, so the watcher stays quiet.
+- App profile knowledge base (`BanishCore/AppProfiles.swift`): data-only notes for well-known
+  families (Microsoft Office, Adobe Creative Cloud, Chromium/Firefox browsers, Electron apps,
+  JetBrains, Xcode, Docker/OrbStack/Parallels/VMware, game launchers, VPN/antivirus/audio/driver
+  families) shown as banners on the app. A few profiles also hint at their top-level data folder
+  inside Application Support or Caches (for example `Google` for Chrome, `Adobe`, `JetBrains`,
+  `Code`, `Cursor`, `Slack`, `Discord`) — always unticked, `.manual`/`.likely`, never replacing an
+  existing or blocked match.
+- Protected data classes (`BanishCore/DataProtection.swift`): Documents/Desktop/Downloads, iCloud
+  Drive, `Library/Developer`, `Library/Group Containers`, `Library/CloudStorage`, Steam
+  `steamapps`, Unity, Parallels, Docker's container, and AI model folders (`.ollama`, `.lmstudio`,
+  `jan`, `.cache`, `.orbstack`) are never removable. The app scan blocks any Library candidate
+  inside or containing one of them, and any folder holding `.git`, `.env`, `id_rsa`, `*.p12`,
+  `*.mobileprovision` or `*.key`, with the reason "Protected data: licenses, profiles, models,
+  VMs or game saves stay."
+- Custom cleanup rules (`BanishCore/CustomRules.swift`, **Custom Rules…** in the app header):
+  plain relative paths inside the approved Library folders stored in
+  `~/Library/Application Support/Banish/rules.json` (0600, atomic). Rules only add unticked
+  manual suggestions for their exact bundle ID, never override a blocked or existing candidate,
+  cannot claim another installed app's folder, and are validated through `PathPolicy` (no
+  absolute paths, `~`, `..`, globs, symlinks or scripts). Export/import as JSON with validation
+  (500 rules, 100 paths per rule).
 - Spotlight metadata inventory of apps outside `/Applications` and `~/Applications`: their
   bundle IDs are known to Leftovers (and its removal recheck) so their data is never offered as
   a leftover. The Apps footer shows how many were found; nothing is removed from there.

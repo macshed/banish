@@ -456,7 +456,7 @@ struct ProtectedContentTests {
             $0.url.path == f.url("Library/Application Support/org.acme.repo").path
         })
         #expect(support.eligibility == .blocked)
-        #expect(support.reason == "Contains protected files (.git, keys or credentials), so it stays.")
+        #expect(support.reason == DataProtection.protectedDataReason)
         #expect(!support.preselected)
         // The app bundle itself is untouched by the content check.
         let repoApp = try #require(repoResult.candidates.first { $0.category == .application })
@@ -468,7 +468,7 @@ struct ProtectedContentTests {
             $0.url.path == f.url("Library/Caches/org.acme.keyed").path
         })
         #expect(cache.eligibility == .blocked)
-        #expect(cache.reason.contains("protected files"))
+        #expect(cache.reason == DataProtection.protectedDataReason)
 
         let plain = try #require(all.first { $0.bundleID == "org.acme.plain" })
         let plainResult = try await scanner.scan(plain, inventory: all)
