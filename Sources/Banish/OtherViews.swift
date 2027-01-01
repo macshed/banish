@@ -10,13 +10,18 @@ struct LeftoversView: View {
                 Text("Files whose app is no longer on this Mac. Nothing is ticked for you.")
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("Scan Again") { model.loadLeftovers() }
-                    .disabled(model.scanningLeftovers || model.busy)
+                Button("Scan Again") {
+                    if model.lastRemoval?.items.first?.source == .orphan { model.lastRemoval = nil }
+                    model.refresh()
+                }
+                .disabled(model.scanningLeftovers || model.busy || model.quitting)
             }
             .padding(14)
             Divider()
 
-            if model.scanningLeftovers || model.leftovers == nil {
+            if let done = model.lastRemoval, done.items.first?.source == .orphan {
+                RemovalResult(entry: done)
+            } else if model.scanningLeftovers || model.leftovers == nil {
                 ProgressView("Looking for leftovers…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let result = model.leftovers, !result.candidates.isEmpty {

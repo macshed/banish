@@ -16,6 +16,11 @@ enum AppSort: String, CaseIterable, Identifiable {
     var id: Self { self }
 }
 
+struct RemovalRequest {
+    let app: InstalledApp?
+    let plan: [Candidate]
+}
+
 @MainActor
 final class AppModel: ObservableObject {
     @Published var tab: Tab = .apps { didSet { if tab == .leftovers, leftovers == nil { loadLeftovers() } } }
@@ -25,8 +30,15 @@ final class AppModel: ObservableObject {
     @Published var loading = false
     @Published var inventoryWarnings: [String] = []
 
-    @Published var selectedPath: String? { didSet { if oldValue != selectedPath { inspect() } } }
+    @Published var selectedPath: String? {
+        didSet {
+            guard oldValue != selectedPath else { return }
+            if selectedPath != nil, lastRemoval?.items.first?.source != .orphan { lastRemoval = nil }
+            inspect()
+        }
+    }
     @Published var scan: ScanResult?
+    @Published private(set) var scanError: String?
     @Published var selectedIDs = Set<String>()
 
     /// nil until the first leftovers scan.
@@ -40,6 +52,8 @@ final class AppModel: ObservableObject {
     @Published var running = Set<String>()
     @Published var confirming = false
     @Published var quitPrompt = false
+    @Published private(set) var quitting = false
+    @Published private(set) var removalRequest: RemovalRequest?
     @Published var message: String?
 
     let policy: PathPolicy
@@ -47,10 +61,17 @@ final class AppModel: ObservableObject {
     private var scanTask: Task<Void, Never>?
     private var sizeTask: Task<Void, Never>?
     private var loadTask: Task<Void, Never>?
+    private var leftoversTask: Task<Void, Never>?
+    private var started = false
 
     init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil) {
         self.policy = policy
-        self.operations = operations ?? OperationCoordinator(policy: policy)
+        self.operations = operations ?? OperationCoordinator(policy: policy, isKnownApp: Self.isKnownApp)
+    }
+
+    private nonisolated static func isKnownApp(_ id: String) -> Bool {
+        guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) else { return false }
+        return !url.pathComponents.contains(".Trash") && !url.pathComponents.contains(".Trashes")
     }
 
     // MARK: - Derived
@@ -91,6 +112,8 @@ final class AppModel: ObservableObject {
     // MARK: - Loading
 
     func start() {
+        guard !started else { return }
+        started = true
         updateRunning()
         let center = NSWorkspace.shared.notificationCenter
         for name in [NSWorkspace.didLaunchApplicationNotification, NSWorkspace.didTerminateApplicationNotification] {
@@ -108,22 +131,29 @@ final class AppModel: ObservableObject {
 
     /// Lists apps at once, then fills in sizes a few at a time.
     func refresh() {
-        guard !busy else { return }
+        guard !busy, !quitting else { return }
         loading = true
         loadTask?.cancel()
         sizeTask?.cancel()
         let policy = policy
 
         loadTask = Task {
+            let work = Task.detached(priority: .userInitiated) {
+                try AppDiscovery(policy: policy).load()
+            }
             do {
-                let result = try await Task.detached(priority: .userInitiated) {
-                    try AppDiscovery(policy: policy).load()
-                }.value
+                let result = try await withTaskCancellationHandler {
+                    try await work.value
+                } onCancel: {
+                    work.cancel()
+                }
                 guard !Task.isCancelled else { return }
-                let old = Dictionary(apps.map { ($0.url.path, $0.bytes) }, uniquingKeysWith: { a, _ in a })
+                let old = Dictionary(apps.map { ($0.url.path, $0) }, uniquingKeysWith: { a, _ in a })
                 apps = result.apps.map {
                     var app = $0
-                    app.bytes = old[app.url.path] ?? nil
+                    if let previous = old[app.url.path], previous.identity == app.identity {
+                        app.bytes = previous.bytes
+                    }
                     return app
                 }
                 inventoryWarnings = result.warnings
@@ -131,10 +161,13 @@ final class AppModel: ObservableObject {
                 if selectedApp == nil { selectedPath = nil } else { inspect() }
                 measureSizes()
             } catch {
+                guard !Task.isCancelled else { return }
                 message = error.localizedDescription
+                inventoryWarnings = ["The app list could not be refreshed."]
             }
             loading = false
         }
+        if tab == .leftovers || leftovers != nil || scanningLeftovers { loadLeftovers() }
     }
 
     private func measureSizes() {
@@ -155,8 +188,8 @@ final class AppModel: ObservableObject {
     func inspect() {
         scanTask?.cancel()
         scan = nil
+        scanError = nil
         selectedIDs = []
-        lastRemoval = selectedPath == nil ? lastRemoval : nil
         guard let app = selectedApp else { return }
         let policy = policy
         let inventory = apps
@@ -176,7 +209,7 @@ final class AppModel: ObservableObject {
                 selectedIDs = Set(result.candidates.filter(\.preselected).map(\.id))
             } catch is CancellationError {
             } catch {
-                if !Task.isCancelled { message = error.localizedDescription }
+                if !Task.isCancelled { scanError = error.localizedDescription }
             }
         }
     }
@@ -217,23 +250,31 @@ final class AppModel: ObservableObject {
     }
 
     func requestRemoval() {
-        guard !busy else { return }
+        guard !busy, !quitting, !loading, !confirming, !quitPrompt else { return }
         if tab == .leftovers {
-            if !leftoverPlan.isEmpty { confirming = true }
-        } else if tab == .apps, let app = selectedApp, !plan.isEmpty {
+            let plan = leftoverPlan
+            guard !scanningLeftovers, !plan.isEmpty else { return }
+            removalRequest = RemovalRequest(app: nil, plan: plan)
+            confirming = true
+        } else if tab == .apps, let app = selectedApp {
+            let plan = plan
+            guard !plan.isEmpty else { return }
+            removalRequest = RemovalRequest(app: app, plan: plan)
             updateRunning()
             if isRunning(app) { quitPrompt = true } else { confirming = true }
         }
     }
 
-    func quitSelected() {
-        guard let app = selectedApp else { return }
+    func quitSelected(_ request: RemovalRequest) {
+        guard let app = request.app, !busy, !quitting else { return }
+        quitting = true
         let ids = app.helperIDs.union([app.bundleID])
         for running in NSWorkspace.shared.runningApplications
         where ids.contains(running.bundleIdentifier ?? "") {
             running.terminate()
         }
         Task {
+            defer { quitting = false }
             for _ in 0..<30 {
                 updateRunning()
                 if !isRunning(app) {
@@ -246,31 +287,28 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func remove() {
-        if tab == .leftovers {
-            let plan = leftoverPlan
-            perform {
-                try await self.operations.executeCleanup(
-                    title: "Leftovers", candidates: plan, selection: Set(plan.map(\.id)))
+    func remove(_ request: RemovalRequest) {
+        guard !busy, !quitting else { return }
+        let selection = Set(request.plan.map(\.id))
+        perform(request) {
+            guard let app = request.app else {
+                return try await self.operations.executeCleanup(
+                    title: "Leftovers", candidates: request.plan, selection: selection)
             }
-        } else if let app = selectedApp, let scan {
-            let selection = selectedIDs
             let ids = app.helperIDs.union([app.bundleID])
-            perform {
-                try await self.operations.execute(
-                    app: app, candidates: scan.candidates, selection: selection,
-                    isRunning: {
-                        await MainActor.run {
-                            NSWorkspace.shared.runningApplications.contains {
-                                !$0.isTerminated && ids.contains($0.bundleIdentifier ?? "")
-                            }
+            return try await self.operations.execute(
+                app: app, candidates: request.plan, selection: selection,
+                isRunning: {
+                    await MainActor.run {
+                        NSWorkspace.shared.runningApplications.contains {
+                            !$0.isTerminated && ids.contains($0.bundleIdentifier ?? "")
                         }
-                    })
-            }
+                    }
+                })
         }
     }
 
-    private func perform(_ work: @escaping () async throws -> HistoryEntry) {
+    private func perform(_ request: RemovalRequest, work: @escaping () async throws -> HistoryEntry) {
         busy = true
         Task {
             var done: HistoryEntry?
@@ -281,7 +319,7 @@ final class AppModel: ObservableObject {
             }
             busy = false
             if done != nil {
-                if tab == .apps { selectedPath = nil }
+                if let app = request.app, selectedPath == app.url.path { selectedPath = nil }
                 lastRemoval = done
                 leftoverIDs = []
             }
@@ -292,7 +330,6 @@ final class AppModel: ObservableObject {
     private func reload() {
         loadHistory()
         refresh()
-        if leftovers != nil { loadLeftovers() }
     }
 
     // MARK: - Put back
@@ -308,7 +345,7 @@ final class AppModel: ObservableObject {
     }
 
     func putBack(_ entry: UUID, item: UUID? = nil) {
-        guard !busy else { return }
+        guard !busy, !quitting else { return }
         busy = true
         Task {
             do {
@@ -339,35 +376,42 @@ final class AppModel: ObservableObject {
 
     // MARK: - Leftovers
 
-    func loadLeftovers() {
-        guard !scanningLeftovers else { return }
+    private func loadLeftovers() {
+        guard !busy else { return }
+        leftoversTask?.cancel()
         scanningLeftovers = true
         leftoverIDs = []
         let pending = loadTask
         let policy = policy
 
-        Task {
+        leftoversTask = Task {
             await pending?.value
+            guard !Task.isCancelled else { return }
 
-            // An unreadable history must not look like an empty one.
-            let records = (try? await operations.history()) ?? []
+            let records = try? await operations.history()
+            guard !Task.isCancelled else { return }
             var removed: [String: String] = [:]
-            for entry in records {
+            for entry in records ?? [] {
                 for item in entry.items
-                where (item.source ?? .uninstaller) == .uninstaller && item.outcome == .moved {
+                where item.category == .application && item.outcome == .moved {
                     removed[item.bundleID] = removed[item.bundleID] ?? entry.appName
                 }
             }
             let installed = Set(apps.flatMap { [$0.bundleID] + $0.helperIDs })
-            let complete = inventoryWarnings.isEmpty && !apps.isEmpty
+            let complete = inventoryWarnings.isEmpty && records != nil
 
-            leftovers = await Task.detached(priority: .userInitiated) {
-                await OrphanScanner(policy: policy) { id in
-                    NSWorkspace.shared.urlForApplication(withBundleIdentifier: id)
-                        .map { !$0.path.contains("/.Trash/") } ?? false
-                }
-                .scan(installedBundleIDs: installed, frozenBundleIDs: removed, inventoryComplete: complete)
-            }.value
+            let work = Task.detached(priority: .userInitiated) {
+                await OrphanScanner(policy: policy, isKnownApp: Self.isKnownApp)
+                    .scan(installedBundleIDs: installed, frozenBundleIDs: removed, inventoryComplete: complete)
+            }
+            let result = await withTaskCancellationHandler {
+                await work.value
+            } onCancel: {
+                work.cancel()
+            }
+            guard !Task.isCancelled else { return }
+            let historyWarning = records == nil ? ["Removal history could not be read."] : []
+            leftovers = CleanupScanResult(candidates: result.candidates, warnings: historyWarning + result.warnings)
             scanningLeftovers = false
         }
     }

@@ -157,12 +157,12 @@ struct RemoveBar: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            if model.busy { ProgressView().controlSize(.small) }
+            if model.busy || model.quitting { ProgressView().controlSize(.small) }
             Button("Move to Trash…") { model.requestRemoval() }
                 .buttonStyle(.borderedProminent)
                 .tint(.red)
                 .controlSize(.large)
-                .disabled(plan.isEmpty || model.busy)
+                .disabled(plan.isEmpty || model.busy || model.quitting || model.loading)
         }
         .padding(14)
         .background(.bar)

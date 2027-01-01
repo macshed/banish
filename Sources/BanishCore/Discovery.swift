@@ -224,6 +224,10 @@ public struct AppDiscovery: Sendable {
         for (root, system) in roots {
             do {
                 try FileSafety.verifyAncestors(of: root)
+                guard try FileSafety.identity(root).directory else {
+                    warnings.insert("Could not inspect \(root.lastPathComponent).")
+                    continue
+                }
                 try visit(root, system: system, depth: 0)
             } catch is CancellationError {
                 throw CancellationError()

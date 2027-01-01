@@ -64,6 +64,7 @@ public actor OperationCoordinator {
     private let trashService: any TrashOperating
     private let launchControl: any LaunchControlling
     private let historyURL: URL
+    private let isKnownApp: @Sendable (String) -> Bool
 
     private var entries: [HistoryEntry] = []
     private var loaded = false
@@ -73,13 +74,15 @@ public actor OperationCoordinator {
         policy: PathPolicy = PathPolicy(),
         trashService: any TrashOperating = SystemTrash(),
         launchControl: any LaunchControlling = SystemLaunchControl(),
-        historyURL: URL? = nil
+        historyURL: URL? = nil,
+        isKnownApp: @escaping @Sendable (String) -> Bool = { _ in false }
     ) {
         self.policy = policy
         self.trashService = trashService
         self.launchControl = launchControl
         self.historyURL = historyURL ??
             policy.library.appendingPathComponent("Application Support/Banish/history.json")
+        self.isKnownApp = isKnownApp
     }
 
     private func loadIfNeeded() throws {
@@ -113,11 +116,9 @@ public actor OperationCoordinator {
 
     /// Banish quit in the middle of a move: look at the disk to see where the item is.
     private func recover(_ item: inout HistoryItem) {
-        func matches(_ url: URL) -> Bool {
-            (try? FileSafety.identity(url))?.samePersisted(as: item.identity) == true
-        }
-
-        if matches(item.original) {
+        let identity = item.identity
+        if (try? FileSafety.verifyAncestors(of: item.original)) != nil,
+           (try? FileSafety.identity(item.original))?.samePersisted(as: identity) == true {
             item.outcome = item.outcome == .restoring ? .restored : .failed
             item.message = item.outcome == .restored
                 ? "Restored to the original location."
@@ -125,17 +126,40 @@ public actor OperationCoordinator {
             return
         }
 
-        let guess = item.trashed ?? (try? trashService.folder(for: item.original))?
-            .appendingPathComponent(item.original.lastPathComponent)
-
-        if let guess, matches(guess) {
-            item.trashed = guess
+        if let destination = recoverTrashLocation(for: item) {
+            item.trashed = destination
             item.outcome = .moved
             item.message = "Moved to Trash."
         } else {
             item.outcome = .unresolved
             item.message = "Banish quit during this move and cannot find the item. Look in the Trash."
         }
+    }
+
+    private func recoverTrashLocation(for item: HistoryItem) -> URL? {
+        guard let root = try? policy.authorizedRoot(for: item.original, category: item.category),
+              (try? FileSafety.verifyAncestors(of: item.original)) != nil,
+              let originalRoot = try? FileSafety.identity(root),
+              let folder = try? trashService.folder(for: item.original),
+              (try? FileSafety.verifyAncestors(of: folder)) != nil,
+              let trashRoot = try? FileSafety.identity(folder),
+              trashRoot.directory,
+              trashRoot.device == originalRoot.device else { return nil }
+
+        func matches(_ url: URL) -> Bool {
+            guard FileSafety.isCanonicalPath(url),
+                  url.deletingLastPathComponent().path == folder.path,
+                  let identity = try? FileSafety.identity(url) else { return false }
+            return identity.device == trashRoot.device && identity.samePersisted(as: item.identity)
+        }
+
+        let expected = item.trashed ?? folder.appendingPathComponent(item.original.lastPathComponent)
+        if matches(expected) { return expected }
+
+        // macOS can rename the item on a collision before Banish saves the new name.
+        let contents = try? FileManager.default.contentsOfDirectory(
+            at: folder, includingPropertiesForKeys: nil)
+        return contents?.first(where: matches)
     }
 
     private func save() throws {
@@ -289,6 +313,21 @@ public actor OperationCoordinator {
               plan.count == selection.count,
               plan.allSatisfy({ $0.source == .orphan && $0.eligibility == .manual }) else {
             throw BanishError.unsafe("The removal selection is invalid.")
+        }
+
+        let inventory = try AppDiscovery(policy: policy).load()
+        guard inventory.warnings.isEmpty else {
+            throw BanishError.unavailable("Some apps could not be inspected. Scan for leftovers again.")
+        }
+
+        let installed = Set(inventory.apps.flatMap { [$0.bundleID] + $0.helperIDs }.map { $0.lowercased() })
+        let vendors = Set(installed.map { PathPolicy.vendor(of: $0) })
+        guard plan.allSatisfy({
+            !OrphanScanner.isClaimed($0.bundleID, by: installed) &&
+            !isKnownApp($0.bundleID) &&
+            ($0.confidence != .review || !vendors.contains(PathPolicy.vendor(of: $0.bundleID)))
+        }) else {
+            throw BanishError.unavailable("An installed app may use one of these items. Scan for leftovers again.")
         }
 
         try record(title, plan)

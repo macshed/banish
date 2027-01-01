@@ -116,7 +116,9 @@ enum Render {
         await settle()
         try await shot("leftovers")
         model.tab = .apps
-        model.remove()
+        model.requestRemoval()
+        model.confirming = false
+        if let request = model.removalRequest { model.remove(request) }
         await settle()
         try await shot("removed")
         model.tab = .history
