@@ -9,6 +9,24 @@
             "state": "translated",
             "value": "%@ está en la Papelera"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist im Papierkorb"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est dans la corbeille"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ はゴミ箱にあります"
+          }
         }
       }
     },
@@ -19,6 +37,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ forma parte de macOS o es Banish mismo, así que no se puede eliminar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist Teil von macOS oder Banish selbst und kann daher nicht entfernt werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ fait partie de macOS ou est Banish lui-même, il ne peut donc pas être supprimé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ は macOS または Banish 自体の一部であるため、削除できません。"
           }
         }
       }
@@ -31,6 +67,24 @@
             "state": "translated",
             "value": "%@ sigue en ejecución. Ciérrala (puede estar en la barra de menús) e inténtalo de nuevo. No se movió nada."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ läuft noch. Beende es (es ist möglicherweise in der Menüleiste), und versuche es erneut. Es wurde nichts bewegt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ est toujours en cours d’exécution. Quittez-le (il réside peut-être dans la barre des menus), puis réessayez. Rien n’a été déplacé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ はまだ実行中です。終了してから（メニューバーに常駐している場合があります）もう一度お試しください。何も移動されていません。"
+          }
         }
       }
     },
@@ -41,6 +95,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ movidos. Puedes devolver los elementos hasta que vacíes la Papelera."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verschoben. Du kannst die Objekte zurücklegen, bis du den Papierkorb leerst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ déplacés. Vous pouvez restaurer les éléments tant que vous ne videz pas la corbeille."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を移動しました。ゴミ箱を空にするまで、項目を元に戻せます。"
           }
         }
       }
@@ -53,6 +125,24 @@
             "state": "translated",
             "value": "%@ rastreados"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ erfasst"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ suivis"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 件を追跡"
+          }
         }
       }
     },
@@ -60,6 +150,24 @@
       "extractionState": "manual",
       "localizations": {
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@"
@@ -75,6 +183,24 @@
             "state": "translated",
             "value": "%@ · %@ en carpetas de Biblioteca aprobadas"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ in freigegebenen Library-Ordnern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ dans les dossiers Library autorisés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@（許可された Library フォルダ内）"
+          }
         }
       }
     },
@@ -82,6 +208,24 @@
       "extractionState": "manual",
       "localizations": {
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ · %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ · %@"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@ · %@"
@@ -97,6 +241,24 @@
             "state": "translated",
             "value": "%@ · %lld de %lld en la Papelera · %@"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld von %lld im Papierkorb · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld sur %lld dans la corbeille · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld / %lld がゴミ箱内 · %@"
+          }
         }
       }
     },
@@ -104,6 +266,24 @@
       "extractionState": "manual",
       "localizations": {
         "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld · %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld · %@"
+          }
+        },
+        "ja": {
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %lld · %@"
@@ -119,6 +299,24 @@
             "state": "translated",
             "value": "%@ · ¿Mover %@ (%@) a la Papelera?"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ (%@) in den Papierkorb verschieben?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Placer %@ (%@) dans la corbeille ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@（%@）をゴミ箱に移動しますか？"
+          }
         }
       }
     },
@@ -129,6 +327,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · desarrollador"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Entwickler"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · développeur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · 開発元"
           }
         }
       }
@@ -141,6 +357,24 @@
             "state": "translated",
             "value": "%lld apps"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個のアプリ"
+          }
         }
       }
     },
@@ -151,6 +385,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld apps. Las apps propias de macOS están ocultas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Apps. Die eigenen Apps von macOS sind ausgeblendet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld apps. Les apps fournies avec macOS sont masquées."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個のアプリ。macOS 純正のアプリは表示されません。"
           }
         }
       }
@@ -163,6 +415,24 @@
             "state": "translated",
             "value": "%lld carpetas"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Ordner"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dossiers"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個のフォルダ"
+          }
         }
       }
     },
@@ -173,6 +443,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld elementos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Objekte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld éléments"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 項目"
           }
         }
       }
@@ -185,6 +473,24 @@
             "state": "translated",
             "value": "%lld elementos en la Papelera"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Objekte im Papierkorb"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld éléments dans la corbeille"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱内の %lld 項目"
+          }
         }
       }
     },
@@ -195,6 +501,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld elementos movidos a la Papelera"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Objekte in den Papierkorb verschoben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld éléments déplacés dans la corbeille"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 項目をゴミ箱に移動しました"
           }
         }
       }
@@ -207,6 +531,24 @@
             "state": "translated",
             "value": "%lld restos"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Reste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld résidus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件の残存ファイル"
+          }
         }
       }
     },
@@ -217,6 +559,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld más fuera de las carpetas de Aplicaciones son conocidas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld weitere außerhalb der Programme-Ordner sind bekannt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld autres en dehors des dossiers Applications sont connus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applications フォルダ以外に %lld 件あります。"
           }
         }
       }
@@ -229,6 +589,24 @@
             "state": "translated",
             "value": "%lld de %lld elementos movidos"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld von %lld Objekten verschoben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sur %lld éléments déplacés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld 項目を移動しました"
+          }
         }
       }
     },
@@ -239,6 +617,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld eliminaciones"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Entfernungen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld suppressions"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件の削除"
           }
         }
       }
@@ -251,6 +647,24 @@
             "state": "translated",
             "value": ", creado el %@"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", erstellt am %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", créé le %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "、作成日 %@"
+          }
         }
       }
     },
@@ -261,6 +675,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 app"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 App"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 個のアプリ"
           }
         }
       }
@@ -273,6 +705,24 @@
             "state": "translated",
             "value": "1 carpeta"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Ordner"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 dossier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 個のフォルダ"
+          }
         }
       }
     },
@@ -283,6 +733,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 elemento"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Objekt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 élément"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 項目"
           }
         }
       }
@@ -295,6 +763,24 @@
             "state": "translated",
             "value": "1 elemento en la Papelera"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Objekt im Papierkorb"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 élément dans la corbeille"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱内の 1 項目"
+          }
         }
       }
     },
@@ -305,6 +791,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 elemento movido a la Papelera"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Objekt in den Papierkorb verschoben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 élément déplacé dans la corbeille"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 項目をゴミ箱に移動しました"
           }
         }
       }
@@ -317,6 +821,24 @@
             "state": "translated",
             "value": "1 resto"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Rest"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 résidu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 件の残存ファイル"
+          }
         }
       }
     },
@@ -327,6 +849,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 eliminación"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Entfernung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 suppression"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 件の削除"
           }
         }
       }
@@ -339,6 +879,24 @@
             "state": "translated",
             "value": "Todo lo que pueda contener tus datos (preferencias, datos de aplicación, contenedores, datos web) espera a que lo marques."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was deine Daten enthalten könnte (Einstellungen, Application Support, Container, Webdaten), wartet auf deinen Haken."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout ce qui peut contenir vos données (préférences, Application Support, conteneurs, données web) attend que vous le cochiez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データが含まれる可能性のあるもの（環境設定、Application Support、コンテナ、Web データ）は、チェックするまで待機します。"
+          }
         }
       }
     },
@@ -349,6 +907,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "App"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ"
           }
         }
       }
@@ -361,6 +937,24 @@
             "state": "translated",
             "value": "Análisis de apps"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Scan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse des apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリのスキャン"
+          }
         }
       }
     },
@@ -371,6 +965,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aplicación"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programm"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリケーション"
           }
         }
       }
@@ -383,6 +995,24 @@
             "state": "translated",
             "value": "Datos de aplicación"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application Support"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application Support"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Application Support"
+          }
         }
       }
     },
@@ -393,6 +1023,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apps"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ"
           }
         }
       }
@@ -405,6 +1053,24 @@
             "state": "translated",
             "value": "Las apps que forman parte de macOS y Banish mismo."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps, die Teil von macOS sind, und Banish selbst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les apps qui font partie de macOS et Banish lui-même."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS の一部であるアプリと Banish 自体です。"
+          }
         }
       }
     },
@@ -415,6 +1081,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Banish %@. Gratis y de código abierto. Sin cuentas, rastreo ni acceso a la red. Nada se borra de forma permanente."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish %@. Kostenlos und quelloffen. Keine Konten, kein Tracking, kein Netzwerkzugriff. Nichts wird endgültig gelöscht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish %@. Gratuit et libre. Aucun compte, aucun suivi, aucun accès réseau. Rien n’est supprimé définitivement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish %@。無料のオープンソースです。アカウント、トラッキング、ネットワークアクセスはありません。完全に削除されるものはありません。"
           }
         }
       }
@@ -427,6 +1111,24 @@
             "state": "translated",
             "value": "Banish puede buscar cachés, registros y preferencias que esa app dejó atrás. No se marca nada por ti."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish kann nach Caches, Protokollen und Einstellungen suchen, die diese App hinterlassen hat. Nichts wird für dich angehakt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish peut rechercher les caches, journaux et préférences laissés par cette app. Rien n’est coché à votre place."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish はそのアプリが残したキャッシュ、ログ、環境設定を探せます。自動的にチェックされる項目はありません。"
+          }
         }
       }
     },
@@ -437,6 +1139,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Banish no pudo leer su historial, así que no moverá nada. %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish konnte seinen Verlauf nicht lesen und wird daher nichts bewegen. %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish n’a pas pu lire son historique, il ne déplacera donc rien. %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish は履歴を読み取れなかったため、何も移動しません。%@"
           }
         }
       }
@@ -449,6 +1169,24 @@
             "state": "translated",
             "value": "Banish fija este objeto exacto (inodo %lld%@) y lo comprueba otra vez justo antes de mover nada. Si el elemento se sustituyó o cambió desde el análisis, no se toca. Los elementos solo van a la Papelera, nunca se borran."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish fixiert genau dieses Objekt (Inode %lld%@) und prüft es direkt vor dem Verschieben erneut. Wurde das Objekt seit dem Scan ersetzt oder verändert, bleibt es unangetastet. Objekte kommen immer nur in den Papierkorb und werden nie gelöscht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish fixe cet objet exact (inode %lld%@) et le vérifie à nouveau juste avant tout déplacement. Si l’élément a été remplacé ou modifié depuis l’analyse, il n’y touche pas. Les éléments vont uniquement dans la corbeille et ne sont jamais supprimés."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish はこのオブジェクトを固定（inode %lld%@）し、移動の直前に再確認します。スキャン後に置き換えられたり変更されたりした項目はそのままにします。項目はゴミ箱に移動されるだけで、削除されることはありません。"
+          }
         }
       }
     },
@@ -459,6 +1197,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Banish elimina apps que están en la carpeta Aplicaciones. Mueve «%@» ahí y pulsa ⌘R."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish entfernt Apps, die im Ordner Programme liegen. Verschiebe „%@“ dorthin und drücke dann ⌘R."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish supprime les apps situées dans le dossier Applications. Déplacez « %@ » dans ce dossier, puis appuyez sur ⌘R."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish は Applications フォルダにあるアプリを削除します。「%@」をそこへ移動してから ⌘R を押してください。"
           }
         }
       }
@@ -471,6 +1227,24 @@
             "state": "translated",
             "value": "Banish no moverá este elemento. Aparece en la lista para que veas qué se encontró y por qué se queda."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish wird dieses Objekt nicht bewegen. Es ist aufgeführt, damit du siehst, was gefunden wurde und warum es bleibt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish ne déplacera pas cet élément. Il est listé pour que vous voyiez ce qui a été trouvé et pourquoi il reste."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish はこの項目を移動しません。見つかったものと残す理由を確認できるように表示しています。"
+          }
         }
       }
     },
@@ -481,6 +1255,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Banish funciona sin esto. Si no lo tienes, macOS puede ocultar o denegar algunos datos de apps, como contenedores en sandbox y la Papelera. Para permitirlo: abre los ajustes de abajo, pulsa +, elige Banish y luego cierra y vuelve a abrir Banish."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish funktioniert auch ohne. macOS kann dann einige App-Daten wie Sandbox-Container und den Papierkorb ausblenden oder verweigern. So erlaubst du es: Öffne die Einstellungen unten, klicke auf +, wähle Banish, beende Banish und öffne es erneut."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish fonctionne sans. macOS peut alors masquer ou refuser certaines données d’apps, comme les conteneurs sandbox, et la corbeille. Pour l’autoriser : ouvrez les réglages ci-dessous, cliquez sur +, choisissez Banish, puis quittez et rouvrez Banish."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish はこれなしでも動作します。ただし macOS がサンドボックスコンテナやゴミ箱など一部のアプリデータを非表示にしたり拒否したりすることがあります。許可するには、下の設定を開いて + を押し、Banish を選択してから、Banish を終了して再度開いてください。"
           }
         }
       }
@@ -493,6 +1285,24 @@
             "state": "translated",
             "value": "ID de paquete"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundle-ID"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID de bundle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バンドル ID"
+          }
         }
       }
     },
@@ -503,6 +1313,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cachés"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュ"
           }
         }
       }
@@ -515,6 +1343,24 @@
             "state": "translated",
             "value": "Limpieza de cachés y registros"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches & Protokolle bereinigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nettoyage des caches et journaux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュとログのクリーンアップ"
+          }
         }
       }
     },
@@ -525,6 +1371,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Se puede eliminar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kann entfernt werden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peut être supprimé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除可能"
           }
         }
       }
@@ -537,6 +1401,24 @@
             "state": "translated",
             "value": "Cancelar"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャンセル"
+          }
         }
       }
     },
@@ -547,6 +1429,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seguro"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certain"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確実"
           }
         }
       }
@@ -559,6 +1459,24 @@
             "state": "translated",
             "value": "¿Cambias de opinión? Devolver (⌘Z) restaura los elementos hasta que vacíes la Papelera."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anders entschieden? Zurücklegen (⌘Z) stellt Objekte wieder her, bis du den Papierkorb leerst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous changez d’avis ? Restaurer (⌘Z) rétablit les éléments tant que vous ne videz pas la corbeille."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気が変わりましたか？「元に戻す」（⌘Z）で、ゴミ箱を空にするまで項目を復元できます。"
+          }
         }
       }
     },
@@ -569,6 +1487,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ver restos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste prüfen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier les résidus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイルを確認"
           }
         }
       }
@@ -581,6 +1517,24 @@
             "state": "translated",
             "value": "Comprobado antes de mover"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor dem Verschieben geprüft"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifié avant déplacement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動前に確認済み"
+          }
         }
       }
     },
@@ -591,6 +1545,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elige apps para eliminar juntas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps zum gemeinsamen Entfernen auswählen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir des apps à supprimer ensemble"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まとめて削除するアプリを選択"
           }
         }
       }
@@ -603,6 +1575,24 @@
             "state": "translated",
             "value": "Elige varias apps para eliminarlas juntas"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle mehrere Apps aus, um sie gemeinsam zu entfernen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez plusieurs apps à supprimer ensemble"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "複数のアプリを選んでまとめて削除"
+          }
         }
       }
     },
@@ -613,6 +1603,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Borrar cachés y registros…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches & Protokolle löschen…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer les caches et journaux…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュとログを消去…"
           }
         }
       }
@@ -625,6 +1633,24 @@
             "state": "translated",
             "value": "Haz clic en las apps a la izquierda (⌘-clic o Mayús-clic para más). Banish inspecciona cada una y luego mueve solo los archivos seguros de cada app de una vez. Todo va a la Papelera y se puede restaurar."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke links auf Apps (⌘-Klick oder Umschalt-Klick für mehrere). Banish untersucht jede und verschiebt dann in einem Durchgang nur die sicheren Dateien jeder App. Alles kommt weiterhin in den Papierkorb und kann zurückgelegt werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur des apps à gauche (⌘-clic ou Maj-clic pour en sélectionner plusieurs). Banish inspecte chacune, puis déplace en une seule passe uniquement les fichiers certains de chaque app. Tout va toujours dans la corbeille et peut être restauré."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左側でアプリをクリックします（複数選ぶには ⌘ クリックまたは Shift クリック）。Banish は各アプリを検査し、確実なファイルだけをまとめて移動します。移動先は引き続きゴミ箱で、元に戻せます。"
+          }
         }
       }
     },
@@ -635,6 +1661,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haz clic en varias apps para elegirlas."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf Apps, um mehrere auszuwählen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez sur des apps pour en sélectionner plusieurs."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリをクリックして複数選択できます。"
           }
         }
       }
@@ -647,6 +1691,24 @@
             "state": "translated",
             "value": "Cerrar"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閉じる"
+          }
         }
       }
     },
@@ -657,6 +1719,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Confianza"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicherheit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confiance"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "信頼度"
           }
         }
       }
@@ -669,6 +1749,24 @@
             "state": "translated",
             "value": "Contenedores"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Container"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conteneurs"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コンテナ"
+          }
         }
       }
     },
@@ -679,6 +1777,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo medir el almacenamiento"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher konnte nicht gemessen werden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de mesurer le stockage"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージを測定できませんでした"
           }
         }
       }
@@ -691,6 +1807,24 @@
             "state": "translated",
             "value": "No se pudo inspeccionar %@"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ konnte nicht untersucht werden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’inspecter %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を検査できませんでした"
+          }
         }
       }
     },
@@ -701,6 +1835,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudieron inspeccionar las cachés y los registros"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches und Protokolle konnten nicht untersucht werden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible d’inspecter les caches et journaux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュとログを検査できませんでした"
           }
         }
       }
@@ -713,6 +1865,24 @@
             "state": "translated",
             "value": "Desarrollador"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwickler"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Développeur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発元"
+          }
         }
       }
     },
@@ -723,6 +1893,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hecho"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
           }
         }
       }
@@ -735,6 +1923,24 @@
             "state": "translated",
             "value": "Elegibilidad"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zulässigkeit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éligibilité"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "対象"
+          }
         }
       }
     },
@@ -745,6 +1951,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cada archivo muestra por qué coincidió y cuánta seguridad tiene Banish."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Datei zeigt, warum sie passt und wie sicher sich Banish ist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque fichier indique pourquoi il correspond et à quel point Banish est sûr."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各ファイルについて、一致した理由と Banish の確信度が表示されます。"
           }
         }
       }
@@ -757,6 +1981,24 @@
             "state": "translated",
             "value": "Todo lo que se puede eliminar"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles, was entfernt werden kann"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout ce qui peut être supprimé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除できるものすべて"
+          }
         }
       }
     },
@@ -767,6 +2009,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coincidencia exacta"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exakte Übereinstimmung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspondance exacte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完全一致"
           }
         }
       }
@@ -779,6 +2039,24 @@
             "state": "translated",
             "value": "Explicar %@"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ erklären"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expliquer %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ の説明"
+          }
         }
       }
     },
@@ -789,6 +2067,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Explicar este elemento"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Objekt erklären"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expliquer cet élément"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この項目の説明"
           }
         }
       }
@@ -801,6 +2097,24 @@
             "state": "translated",
             "value": "Datos"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fakten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informations"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "情報"
+          }
         }
       }
     },
@@ -811,6 +2125,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Datos leídos del paquete de la app y de su firma de código"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fakten aus dem App-Bundle und seiner Codesignatur"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informations lues dans le bundle de l’app et sa signature de code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリバンドルとコード署名から読み取った情報"
           }
         }
       }
@@ -823,6 +2155,24 @@
             "state": "translated",
             "value": "Archivos reclamados por otra app instalada, datos usados por una segunda copia de la app y cualquier cosa en Documentos/Escritorio/Descargas/Llaveros."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien, die eine andere installierte App beansprucht, Daten einer zweiten Kopie der App und Schreibzugriff in Dokumente/Schreibtisch/Downloads/Schlüsselbunde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers revendiqués par une autre app installée, données utilisées par une seconde copie de l’app, écriture dans Documents/Bureau/Téléchargements/Trousseaux."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のインストール済みアプリが使用するファイル、アプリの2つ目のコピーが使うデータ、書類/デスクトップ/ダウンロード/キーチェーンへの書き込み。"
+          }
         }
       }
     },
@@ -833,6 +2183,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archivos cuya app ya no existe y que el propio historial de Banish registró como eliminados. Nada se marca automáticamente."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien, deren App nicht mehr existiert und die Banishs eigener Verlauf als entfernt vermerkt hat. Nichts wird für dich angehakt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers dont l’app n’existe plus et dont l’historique de Banish a enregistré la suppression. Rien n’est coché à votre place."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリが存在しなくなり、Banish 自体の履歴に削除が記録されているファイルです。自動的にチェックされる項目はありません。"
           }
         }
       }
@@ -845,6 +2213,24 @@
             "state": "translated",
             "value": "Buscar"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検索"
+          }
         }
       }
     },
@@ -855,6 +2241,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscando los archivos de %@…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien von %@ werden gesucht…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des fichiers de %@…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のファイルを検索中…"
           }
         }
       }
@@ -867,6 +2271,24 @@
             "state": "translated",
             "value": "Encontrado por"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefunden durch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouvé par"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検出方法"
+          }
         }
       }
     },
@@ -877,6 +2299,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Acceso a disco completo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattenvollzugriff"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès complet au disque"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フルディスクアクセス"
           }
         }
       }
@@ -889,6 +2329,24 @@
             "state": "translated",
             "value": "Acceso a disco completo…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattenvollzugriff…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès complet au disque…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フルディスクアクセス…"
+          }
         }
       }
     },
@@ -899,6 +2357,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Empezar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loslegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "はじめる"
           }
         }
       }
@@ -911,6 +2387,24 @@
             "state": "translated",
             "value": "Ir"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aller"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動"
+          }
         }
       }
     },
@@ -921,6 +2415,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Va a la Papelera y queda en el Historial, así que puedes restaurarlo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommt in den Papierkorb und bleibt im Verlauf, sodass du es zurücklegen kannst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Va dans la corbeille et reste dans l’historique, pour que vous puissiez le restaurer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱に移動し、履歴に残るので元に戻せます。"
           }
         }
       }
@@ -933,6 +2445,24 @@
             "state": "translated",
             "value": "Va a la Papelera. Puedes recuperarlo."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommt in den Papierkorb. Du kannst es zurücklegen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Va dans la corbeille. Vous pouvez le restaurer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱に移動します。元に戻せます。"
+          }
         }
       }
     },
@@ -943,6 +2473,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contenedores de grupo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppen-Container"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conteneurs de groupe"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グループコンテナ"
           }
         }
       }
@@ -955,6 +2503,24 @@
             "state": "translated",
             "value": "Agrupar por"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppieren nach"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grouper par"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グループ化"
+          }
         }
       }
     },
@@ -965,6 +2531,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agrupar restos por ID de paquete o por desarrollador"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste nach Bundle-ID oder Entwickler gruppieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grouper les résidus par ID de bundle ou par développeur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイルをバンドル ID または開発元でグループ化"
           }
         }
       }
@@ -977,6 +2561,24 @@
             "state": "translated",
             "value": "Grupo: %@"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groupe : %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グループ: %@"
+          }
         }
       }
     },
@@ -987,6 +2589,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alta"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Élevée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高"
           }
         }
       }
@@ -999,6 +2619,24 @@
             "state": "translated",
             "value": "Historial"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlauf"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴"
+          }
         }
       }
     },
@@ -1009,6 +2647,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "El historial se escribe antes de mover nada. Devolver restaura los elementos a su ruta original y nunca sobrescribe algo que ya esté ahí."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Verlauf wird geschrieben, bevor etwas bewegt wird. Zurücklegen stellt Objekte an ihrem ursprünglichen Ort wieder her und überschreibt nie etwas, das dort bereits liegt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’historique est écrit avant tout déplacement. Restaurer remet les éléments à leur emplacement d’origine et n’écrase jamais ce qui s’y trouve déjà."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "履歴は何かを移動する前に書き込まれます。「元に戻す」は項目を元の場所に復元し、既にそこにあるものを上書きしません。"
           }
         }
       }
@@ -1021,6 +2677,24 @@
             "state": "translated",
             "value": "Cómo decide Banish"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie Banish entscheidet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment Banish décide"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish の判断基準"
+          }
         }
       }
     },
@@ -1031,6 +2705,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Si no se puede inspeccionar una app, la eliminación de restos se desactiva hasta que la lista esté completa."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn eine App nicht untersucht werden kann, bleibt das Entfernen von Resten deaktiviert, bis die Liste vollständig ist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si une app ne peut pas être inspectée, la suppression des résidus reste désactivée jusqu’à ce que la liste soit complète."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを検査できない場合、リストが完成するまで残存ファイルの削除は無効のままです。"
           }
         }
       }
@@ -1043,6 +2735,24 @@
             "state": "translated",
             "value": "Inspeccionando las apps seleccionadas…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewählte Apps werden untersucht…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspection des apps sélectionnées…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したアプリを検査中…"
+          }
         }
       }
     },
@@ -1053,6 +2763,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inspeccionando…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird untersucht…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspection…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "検査中…"
           }
         }
       }
@@ -1065,6 +2793,24 @@
             "state": "translated",
             "value": "Elementos que Banish no eliminará: los usa otra app, no tienen dueño o el historial no los atribuye."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekte, die Banish nicht entfernt: von einer anderen App verwendet, ohne Besitzer oder nicht durch den Verlauf zugeordnet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments que Banish ne supprimera pas : utilisés par une autre app, sans propriétaire ou non attribués par l’historique."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish が削除しない項目：別のアプリが使用している、所有者がない、または履歴で特定できないもの。"
+          }
         }
       }
     },
@@ -1075,6 +2821,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Análisis de basura (historial 0.1)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Junk-Scan (Verlauf 0.1)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse des indésirables (historique 0.1)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジャンクのスキャン（0.1 の履歴）"
           }
         }
       }
@@ -1087,6 +2851,24 @@
             "state": "translated",
             "value": "Conservado"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behalten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持"
+          }
         }
       }
     },
@@ -1097,6 +2879,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conservado: Banish no lo moverá"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behalten — Banish wird es nicht bewegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservé — Banish ne le déplacera pas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持 — Banish は移動しません"
           }
         }
       }
@@ -1109,6 +2909,24 @@
             "state": "translated",
             "value": "Más grandes primero"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größte zuerst"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus grands d’abord"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サイズの大きい順"
+          }
         }
       }
     },
@@ -1119,6 +2937,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Última eliminación: %@ · %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Entfernung: %@ · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière suppression : %@ · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後の削除: %@ · %@"
           }
         }
       }
@@ -1131,6 +2967,24 @@
             "state": "translated",
             "value": "Agentes de inicio"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch Agents"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agents de lancement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch Agents"
+          }
         }
       }
     },
@@ -1141,6 +2995,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Résidus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイル"
           }
         }
       }
@@ -1153,6 +3025,24 @@
             "state": "translated",
             "value": "Análisis de restos"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste-Scan"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse des résidus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイルのスキャン"
+          }
         }
       }
     },
@@ -1163,6 +3053,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Probable"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wahrscheinlich"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probable"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能性が高い"
           }
         }
       }
@@ -1175,6 +3083,24 @@
             "state": "translated",
             "value": "Registros"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protokolle"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journaux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログ"
+          }
         }
       }
     },
@@ -1185,6 +3111,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Más tiempo sin usar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Am längsten ungenutzt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inutilisés depuis le plus longtemps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未使用期間が長い順"
           }
         }
       }
@@ -1197,6 +3141,24 @@
             "state": "translated",
             "value": "Buscando apps…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps werden gesucht…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche d’apps…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを検索中…"
+          }
         }
       }
     },
@@ -1207,6 +3169,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscando cachés y registros…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches und Protokolle werden gesucht…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des caches et journaux…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュとログを検索中…"
           }
         }
       }
@@ -1219,6 +3199,24 @@
             "state": "translated",
             "value": "Buscando restos…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste werden gesucht…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche des résidus…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイルを検索中…"
+          }
         }
       }
     },
@@ -1229,6 +3227,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coincide con"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passt wegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspond à"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一致の理由"
           }
         }
       }
@@ -1241,6 +3257,24 @@
             "state": "translated",
             "value": "Midiendo las carpetas de Biblioteca…"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library-Ordner werden gemessen…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesure des dossiers Library…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library フォルダを測定中…"
+          }
         }
       }
     },
@@ -1251,6 +3285,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mover a la Papelera"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Papierkorb verschieben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la corbeille"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱に移動"
           }
         }
       }
@@ -1263,6 +3315,24 @@
             "state": "translated",
             "value": "¿Mover a la Papelera?"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Papierkorb verschieben?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la corbeille ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱に移動しますか？"
+          }
         }
       }
     },
@@ -1273,6 +3343,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mover a la Papelera…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Papierkorb verschieben…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placer dans la corbeille…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱に移動…"
           }
         }
       }
@@ -1285,6 +3373,24 @@
             "state": "translated",
             "value": "Nombre"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前"
+          }
         }
       }
     },
@@ -1295,6 +3401,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nunca se tocan: las apps de macOS, Documentos/Escritorio/Descargas, contenedores compartidos ni enlaces simbólicos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie angefasst: die eigenen Apps von macOS, Dokumente/Schreibtisch/Downloads, gemeinsame Container, Symlinks."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jamais touchés : les apps fournies avec macOS, Documents/Bureau/Téléchargements, les conteneurs partagés, les liens symboliques."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一切触れないもの：macOS 純正のアプリ、書類/デスクトップ/ダウンロード、共有コンテナ、シンボリックリンク。"
           }
         }
       }
@@ -1307,6 +3431,24 @@
             "state": "translated",
             "value": "Sin cuenta, sin rastreo y sin acceso a la red."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Konto, kein Tracking, kein Netzwerkzugriff."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun compte, aucun suivi, aucun accès réseau."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アカウント不要、トラッキングなし、ネットワークアクセスなし。"
+          }
         }
       }
     },
@@ -1317,6 +3459,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ninguna app coincide con «%@»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine App passt zu „%@“."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune app ne correspond à « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」に一致するアプリはありません。"
           }
         }
       }
@@ -1329,6 +3489,24 @@
             "state": "translated",
             "value": "No se encontraron cachés, registros, preferencias ni estado guardado de ninguna app ausente."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Caches, Protokolle, Einstellungen oder gespeicherten Zustände einer fehlenden App gefunden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun cache, journal, préférence ou état enregistré d’une app absente n’a été trouvé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存在しないアプリのキャッシュ、ログ、環境設定、保存済みの状態は見つかりませんでした。"
+          }
         }
       }
     },
@@ -1339,6 +3517,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ninguna carpeta coincide con «%@»."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Ordner passt zu „%@“."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun dossier ne correspond à « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」に一致するフォルダはありません。"
           }
         }
       }
@@ -1351,6 +3547,24 @@
             "state": "translated",
             "value": "No se encontraron carpetas en las carpetas de Biblioteca que Banish tiene permitido leer."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Library-Ordnern, die Banish lesen darf, wurden keine Ordner gefunden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun dossier n’a été trouvé dans les dossiers Library que Banish est autorisé à lire."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish が読み取りを許可されている Library フォルダ内に、フォルダは見つかりませんでした。"
+          }
         }
       }
     },
@@ -1361,6 +3575,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se encontraron restos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Reste gefunden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résidu trouvé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイルは見つかりませんでした"
           }
         }
       }
@@ -1373,6 +3605,24 @@
             "state": "translated",
             "value": "Ningún resto coincide con «%@»."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Reste passen zu „%@“."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résidu ne correspond à « %@ »."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」に一致する残存ファイルはありません。"
+          }
         }
       }
     },
@@ -1383,6 +3633,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se encontraron más archivos en tu Biblioteca."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In deiner Library wurden keine weiteren Dateien gefunden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun autre fichier n’a été trouvé dans votre Library."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library 内に他のファイルは見つかりませんでした。"
           }
         }
       }
@@ -1395,6 +3663,24 @@
             "state": "translated",
             "value": "No se encontraron apps que se puedan eliminar."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine entfernbaren Apps gefunden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune app supprimable trouvée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除できるアプリは見つかりませんでした。"
+          }
         }
       }
     },
@@ -1405,6 +3691,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ningún resto eliminable coincide. Activa «Mostrar conservados» para ver qué dejó Banish y por qué."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine entfernbaren Reste passen. Aktiviere „Behaltene anzeigen“, um zu sehen, was Banish unangetastet gelassen hat und warum."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun résidu supprimable ne correspond. Activez « Afficher les conservés » pour voir ce que Banish a laissé et pourquoi."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一致する削除可能な残存ファイルはありません。「保持項目を表示」をオンにすると、Banish が残したものと理由を確認できます。"
           }
         }
       }
@@ -1417,6 +3721,24 @@
             "state": "translated",
             "value": "Ahora no"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht jetzt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas maintenant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "後で"
+          }
         }
       }
     },
@@ -1427,6 +3749,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sin firma"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht signiert"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non signé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名なし"
           }
         }
       }
@@ -1439,6 +3779,24 @@
             "state": "translated",
             "value": "No está marcado por defecto. Márcalo si quieres quitarlo."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardmäßig nicht angehakt. Hake es an, wenn es weg soll."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non coché par défaut. Cochez-le si vous voulez le supprimer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "既定ではチェックされていません。削除したい場合はチェックしてください。"
+          }
         }
       }
     },
@@ -1449,6 +3807,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "No está marcado. Puede contener tus ajustes o datos, así que Banish te deja elegir."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht angehakt. Es könnte deine Einstellungen oder Daten enthalten, daher überlässt Banish dir die Wahl."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non coché. Il peut contenir vos réglages ou données, Banish vous laisse donc le choix."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェックされていません。設定やデータが含まれている可能性があるため、選択はあなたに委ねられています。"
           }
         }
       }
@@ -1461,6 +3837,24 @@
             "state": "translated",
             "value": "Nada"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "なし"
+          }
         }
       }
     },
@@ -1471,6 +3865,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nada seguro que mover"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts Sicheres zu bewegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien de certain à déplacer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動できる確実な項目はありません"
           }
         }
       }
@@ -1483,6 +3895,24 @@
             "state": "translated",
             "value": "Sin coincidencias"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts passt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune correspondance"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一致するものがありません"
+          }
         }
       }
     },
@@ -1493,6 +3923,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todavía no se ha eliminado nada"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts entfernt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien de supprimé pour l’instant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ何も削除されていません"
           }
         }
       }
@@ -1505,6 +3953,24 @@
             "state": "translated",
             "value": "Nada marcado"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts angehakt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien de coché"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェックされた項目はありません"
+          }
         }
       }
     },
@@ -1515,6 +3981,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nada que borrar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts zu löschen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à effacer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "消去するものはありません"
           }
         }
       }
@@ -1527,6 +4011,24 @@
             "state": "translated",
             "value": "Nada que medir"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts zu messen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à mesurer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定するものはありません"
+          }
         }
       }
     },
@@ -1537,6 +4039,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nada que mover aún"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch nichts zu bewegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à déplacer pour l’instant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まだ移動するものはありません"
           }
         }
       }
@@ -1549,6 +4069,24 @@
             "state": "translated",
             "value": "No se movió nada. Revisa los resultados abajo."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurde nichts bewegt. Prüfe die Ergebnisse unten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien n’a été déplacé. Consultez les résultats ci-dessous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "何も移動されていません。下の結果を確認してください。"
+          }
         }
       }
     },
@@ -1559,6 +4097,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avisar cuando termine una eliminación"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Benachrichtigen, wenn eine Entfernung abgeschlossen ist"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifier à la fin d’une suppression"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除が完了したときに通知"
           }
         }
       }
@@ -1571,6 +4127,24 @@
             "state": "translated",
             "value": "Aceptar"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
         }
       }
     },
@@ -1581,6 +4155,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo cachés y registros con el identificador exacto de esta app o de sus propios ayudantes. No se marca nada por ti; la app sigue instalada."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Caches und Protokolle, die genau nach der Kennung dieser App oder ihren eigenen Helfern benannt sind. Nichts wird für dich angehakt; die App bleibt installiert."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniquement les caches et journaux nommés exactement pour l’identifiant de cette app ou ses propres assistants. Rien n’est coché à votre place ; l’app reste installée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリの識別子または独自のヘルパーに正確に対応する名前のキャッシュとログのみです。自動的にチェックされる項目はありません。アプリはインストールされたままです。"
           }
         }
       }
@@ -1593,6 +4185,24 @@
             "state": "translated",
             "value": "Solo archivos seguros"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur sichere Dateien"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniquement les fichiers certains"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確実なファイルのみ"
+          }
         }
       }
     },
@@ -1603,6 +4213,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo se mueven cada app y sus archivos seguros (cachés, registros y estado guardado con su identificador exacto). Un archivo compartido por dos apps seleccionadas se mueve una vez, y los datos usados por una copia duplicada se quedan. Los elementos que pueden contener tus datos no se incluyen aquí; abre una app para elegirlos uno a uno."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur jede App und ihre sicheren Dateien werden bewegt (Caches, Protokolle und gespeicherter Zustand, die genau nach ihr benannt sind). Eine Datei, die zwei ausgewählte Apps teilen, wird einmal bewegt, und Daten einer doppelten Kopie bleiben. Objekte, die deine Daten enthalten könnten, sind hier nicht enthalten; öffne eine App, um sie einzeln auszuwählen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seules chaque app et ses fichiers certains sont déplacés (caches, journaux et état enregistré nommés exactement pour elle). Un fichier partagé par deux apps sélectionnées est déplacé une fois, et les données utilisées par une copie en double restent. Les éléments pouvant contenir vos données ne sont pas inclus ici ; ouvrez une app pour les choisir un par un."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動されるのは各アプリとその確実なファイル（そのアプリに正確に対応する名前のキャッシュ、ログ、保存済みの状態）だけです。選択した2つのアプリで共有されるファイルは1回だけ移動され、重複コピーが使うデータは残ります。データが含まれる可能性のある項目はここには含まれません。個別に選ぶにはアプリを開いてください。"
           }
         }
       }
@@ -1615,6 +4243,24 @@
             "state": "translated",
             "value": "Solo los elementos que marques. Van a la Papelera mediante macOS; Banish nunca borra de forma permanente ni pide una contraseña de administrador."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur die Objekte, die du anhakt. Sie kommen über macOS in den Papierkorb; Banish löscht nie endgültig und fragt nie nach einem Administratorpasswort."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniquement les éléments que vous cochez. Ils vont dans la corbeille via macOS ; Banish ne supprime jamais définitivement et ne demande jamais de mot de passe administrateur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェックした項目のみです。macOS を通じてゴミ箱に移動します。Banish が完全に削除したり、管理者パスワードを使用したりすることはありません。"
+          }
         }
       }
     },
@@ -1625,6 +4271,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo se mueven los elementos marcados. Puedes devolverlos hasta que vacíes la Papelera."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur die angehakten Objekte werden bewegt. Du kannst sie zurücklegen, bis du den Papierkorb leerst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les éléments cochés sont déplacés. Vous pouvez les restaurer tant que vous ne videz pas la corbeille."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェックした項目だけが移動します。ゴミ箱を空にするまで元に戻せます。"
           }
         }
       }
@@ -1637,6 +4301,24 @@
             "state": "translated",
             "value": "Solo se mueve lo que marques, y va a la Papelera."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur was du anhakst, wird bewegt, und es kommt in den Papierkorb."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seul ce que vous cochez est déplacé, et cela va dans la corbeille."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "チェックしたものだけが移動し、ゴミ箱に入ります。"
+          }
         }
       }
     },
@@ -1647,6 +4329,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir app…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App öffnen…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir une app…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを開く…"
           }
         }
       }
@@ -1659,6 +4359,24 @@
             "state": "translated",
             "value": "Abrir app… (⌘O)"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App öffnen… (⌘O)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir une app… (⌘O)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを開く…（⌘O）"
+          }
         }
       }
     },
@@ -1669,6 +4387,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abrir Banish"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish öffnen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Banish"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish を開く"
           }
         }
       }
@@ -1681,6 +4417,24 @@
             "state": "translated",
             "value": "Abrir ajustes de acceso a disco completo"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen für Festplattenvollzugriff öffnen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les réglages d’accès complet au disque"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フルディスクアクセスの設定を開く"
+          }
         }
       }
     },
@@ -1691,6 +4445,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ruta"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パス"
           }
         }
       }
@@ -1703,6 +4475,24 @@
             "state": "translated",
             "value": "Elige una a la izquierda o arrástrala aquí. Verás todos los archivos que encontró Banish antes de que se mueva nada."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle links eine aus oder ziehe sie hierher. Du siehst jede Datei, die Banish gefunden hat, bevor etwas bewegt wird."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez-en une à gauche ou déposez-la ici. Vous voyez chaque fichier trouvé par Banish avant tout déplacement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左側で選択するか、ここにドロップしてください。何かが移動される前に、Banish が見つけたすべてのファイルを確認できます。"
+          }
         }
       }
     },
@@ -1713,6 +4503,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preferencias"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préférences"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "環境設定"
           }
         }
       }
@@ -1725,6 +4533,24 @@
             "state": "translated",
             "value": "Devolver"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurücklegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元に戻す"
+          }
         }
       }
     },
@@ -1735,6 +4561,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devolver (⌘Z)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurücklegen (⌘Z)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer (⌘Z)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "元に戻す（⌘Z）"
           }
         }
       }
@@ -1747,6 +4591,24 @@
             "state": "translated",
             "value": "Devolver todo"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle zurücklegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout restaurer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて元に戻す"
+          }
         }
       }
     },
@@ -1757,6 +4619,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restaurar todo (⌘Z)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle zurücklegen (⌘Z)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout restaurer (⌘Z)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて元に戻す（⌘Z）"
           }
         }
       }
@@ -1769,6 +4649,24 @@
             "state": "translated",
             "value": "Devolver la última eliminación"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Entfernung zurücklegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer la dernière suppression"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後の削除を元に戻す"
+          }
         }
       }
     },
@@ -1779,6 +4677,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devolver %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zurücklegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を元に戻す"
           }
         }
       }
@@ -1791,6 +4707,24 @@
             "state": "translated",
             "value": "Devolver todo lo de %@"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles von %@ zurücklegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurer tout depuis %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のすべてを元に戻す"
+          }
         }
       }
     },
@@ -1801,6 +4735,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cerrar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beenden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終了"
           }
         }
       }
@@ -1813,6 +4765,24 @@
             "state": "translated",
             "value": "¿Cerrar %@ primero?"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zuerst beenden?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter %@ d’abord ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "先に %@ を終了しますか？"
+          }
         }
       }
     },
@@ -1823,6 +4793,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cerrar Banish"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish beenden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitter Banish"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish を終了"
           }
         }
       }
@@ -1835,6 +4823,24 @@
             "state": "translated",
             "value": "Solo lectura: aquí no se puede eliminar nada; usa Apps o Restos."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Lesen: In dieser Ansicht kann nichts entfernt werden — nutze Apps oder Reste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture seule : rien ne peut être supprimé depuis cette vue — utilisez Apps ou Résidus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取り専用：この画面からは何も削除できません。アプリまたは残存ファイルを使用してください。"
+          }
         }
       }
     },
@@ -1845,6 +4851,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualizar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualisieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
           }
         }
       }
@@ -1857,6 +4881,24 @@
             "state": "translated",
             "value": "Versiones y actualizaciones"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versionen & Updates"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versions et mises à jour"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "リリースとアップデート"
+          }
         }
       }
     },
@@ -1867,6 +4909,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo leer el historial de eliminaciones."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Entfernungsverlauf konnte nicht gelesen werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’historique des suppressions n’a pas pu être lu."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除履歴を読み取れませんでした。"
           }
         }
       }
@@ -1879,6 +4939,24 @@
             "state": "translated",
             "value": "Elimina una app del Mac por completo y deshazlo si quieres."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entferne eine Mac-App vollständig — und mach es rückgängig."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimez complètement une app Mac — et annulez-le."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac アプリを完全に削除して、元に戻せます。"
+          }
         }
       }
     },
@@ -1889,6 +4967,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "La restauración solo funciona mientras el elemento siga siendo identificable en la Papelera."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Wiederherstellung funktioniert nur, solange das Objekt im Papierkorb noch identifizierbar ist."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La restauration ne fonctionne que tant que l’élément est encore identifiable dans la corbeille."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復元できるのは、項目がゴミ箱内でまだ特定できる場合のみです。"
           }
         }
       }
@@ -1901,6 +4997,24 @@
             "state": "translated",
             "value": "Revisar"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überprüfen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認"
+          }
         }
       }
     },
@@ -1911,6 +5025,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revisa los resultados de abajo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfe die Ergebnisse unten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consultez les résultats ci-dessous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下の結果を確認してください。"
           }
         }
       }
@@ -1923,6 +5055,24 @@
             "state": "translated",
             "value": "En ejecución"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läuft"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En cours"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行中"
+          }
         }
       }
     },
@@ -1933,6 +5083,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "En sandbox"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sandbox"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sandbox"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サンドボックス"
           }
         }
       }
@@ -1945,6 +5113,24 @@
             "state": "translated",
             "value": "Guarda tu trabajo. Banish le pide que se cierre y nunca lo fuerza."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere deine Arbeit. Banish bittet sie zu beenden und erzwingt es nie."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez votre travail. Banish lui demande de quitter et ne le force jamais."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作業を保存してください。Banish は終了を依頼しますが、強制終了はしません。"
+          }
         }
       }
     },
@@ -1955,6 +5141,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Guarda tu trabajo. Banish les pide que se cierren y nunca los fuerza."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichere deine Arbeit. Banish bittet sie zu beenden und erzwingt es nie."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrez votre travail. Banish leur demande de quitter et ne le force jamais."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "作業を保存してください。Banish は終了を依頼しますが、強制終了はしません。"
           }
         }
       }
@@ -1967,6 +5171,24 @@
             "state": "translated",
             "value": "Estado guardado de aplicaciones"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gespeicherter Programmzustand"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État enregistré des applications"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存済みアプリケーション状態"
+          }
         }
       }
     },
@@ -1977,6 +5199,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Analizar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキャン"
           }
         }
       }
@@ -1989,6 +5229,24 @@
             "state": "translated",
             "value": "Analizar de nuevo"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut scannen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser à nouveau"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再スキャン"
+          }
         }
       }
     },
@@ -1999,6 +5257,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar apps (⌘F)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps suchen (⌘F)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher des apps (⌘F)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを検索（⌘F）"
           }
         }
       }
@@ -2011,6 +5287,24 @@
             "state": "translated",
             "value": "Buscar restos"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste suchen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher des résidus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイルを検索"
+          }
         }
       }
     },
@@ -2021,6 +5315,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscar en almacenamiento"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher durchsuchen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher dans le stockage"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージを検索"
           }
         }
       }
@@ -2033,6 +5345,24 @@
             "state": "translated",
             "value": "Sección"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereich"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Section"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "セクション"
+          }
         }
       }
     },
@@ -2043,6 +5373,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seleccionar"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswählen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択"
           }
         }
       }
@@ -2055,6 +5403,24 @@
             "state": "translated",
             "value": "Apps seleccionadas"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewählte Apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps sélectionnées"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したアプリ"
+          }
         }
       }
     },
@@ -2065,6 +5431,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seleccionar…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auswählen…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionner…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択…"
           }
         }
       }
@@ -2077,6 +5461,24 @@
             "state": "translated",
             "value": "Contenedores de grupo compartidos que la firma de la app no reclama, enlaces simbólicos, elementos que cambiaron tras el análisis y todo lo que haya en /Library y requiera un administrador."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemeinsame Gruppen-Container, die die Signatur der App nicht beansprucht, Symlinks, Objekte, die sich nach dem Scannen geändert haben, und alles in /Library, das Administratorrechte erfordert."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conteneurs de groupe partagés que la signature de l’app ne revendique pas, liens symboliques, éléments modifiés après l’analyse et tout ce qui, dans /Library, exige un administrateur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリの署名が所有権を主張しない共有グループコンテナ、シンボリックリンク、スキャン後に変更された項目、および /Library 内で管理者権限が必要なもの。"
+          }
         }
       }
     },
@@ -2087,6 +5489,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Atajos"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kürzel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raccourcis"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ショートカット"
           }
         }
       }
@@ -2099,6 +5519,24 @@
             "state": "translated",
             "value": "Mostrar %@ en Finder"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ im Finder zeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher %@ dans le Finder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を Finder に表示"
+          }
         }
       }
     },
@@ -2109,6 +5547,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar %@ en la Papelera"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ im Papierkorb zeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher %@ dans la corbeille"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ をゴミ箱に表示"
           }
         }
       }
@@ -2121,6 +5577,24 @@
             "state": "translated",
             "value": "Mostrar apps"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps anzeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを表示"
+          }
         }
       }
     },
@@ -2131,6 +5605,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar Banish en Finder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish im Finder zeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher Banish dans le Finder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish を Finder に表示"
           }
         }
       }
@@ -2143,6 +5635,24 @@
             "state": "translated",
             "value": "Mostrar archivos"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien anzeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les fichiers"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルを表示"
+          }
         }
       }
     },
@@ -2153,6 +5663,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar en Finder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Finder zeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans le Finder"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder に表示"
           }
         }
       }
@@ -2165,6 +5693,24 @@
             "state": "translated",
             "value": "Mostrar en la Papelera"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Papierkorb zeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher dans la corbeille"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゴミ箱に表示"
+          }
         }
       }
     },
@@ -2175,6 +5721,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mostrar conservados"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behaltene anzeigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les conservés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持項目を表示"
           }
         }
       }
@@ -2187,6 +5751,24 @@
             "state": "translated",
             "value": "Mostrar conservados (%lld)"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behaltene anzeigen (%lld)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les conservés (%lld)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持項目を表示（%lld）"
+          }
         }
       }
     },
@@ -2197,6 +5779,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tamaño"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größe"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taille"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サイズ"
           }
         }
       }
@@ -2209,6 +5809,24 @@
             "state": "translated",
             "value": "Puede que falten algunos archivos de esta lista."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Dateien fehlen möglicherweise in dieser Liste."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certains fichiers peuvent manquer dans cette liste."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このリストに一部のファイルが欠けている可能性があります。"
+          }
         }
       }
     },
@@ -2219,6 +5837,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ordenar por"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortieren nach"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trier par"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "並び替え"
           }
         }
       }
@@ -2231,6 +5867,24 @@
             "state": "translated",
             "value": "Ordenar los grupos de eliminaciones antiguas y sus elementos"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte Entfernungsgruppen und ihre Objekte sortieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trier les anciens groupes de suppression et leurs éléments"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "過去の削除グループとその項目を並び替え"
+          }
         }
       }
     },
@@ -2241,6 +5895,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Orden: %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortierung: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tri : %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "並び替え: %@"
           }
         }
       }
@@ -2253,6 +5925,24 @@
             "state": "translated",
             "value": "Dejar de elegir apps"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-Auswahl beenden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter de choisir des apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリの選択を終了"
+          }
         }
       }
     },
@@ -2263,6 +5953,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Almacenamiento"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockage"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージ"
           }
         }
       }
@@ -2275,6 +5983,24 @@
             "state": "translated",
             "value": "Explorador de almacenamiento (historial 0.1)"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher-Explorer (Verlauf 0.1)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explorateur de stockage (historique 0.1)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージエクスプローラ（0.1 の履歴）"
+          }
         }
       }
     },
@@ -2285,6 +6011,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta vez no se pudieron leer las carpetas de Biblioteca."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Library-Ordner konnten diesmal nicht gelesen werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dossiers Library n’ont pas pu être lus cette fois."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今回は Library フォルダを読み取れませんでした。"
           }
         }
       }
@@ -2297,6 +6041,24 @@
             "state": "translated",
             "value": "No se pudo actualizar la lista de apps."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App-Liste konnte nicht aktualisiert werden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La liste des apps n’a pas pu être actualisée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリリストを更新できませんでした。"
+          }
         }
       }
     },
@@ -2307,6 +6069,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "La app, las cachés con ID exacto, los registros y el estado guardado, y los agentes de inicio que arrancan un programa dentro de la app se marcan automáticamente."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App, Caches mit exakter ID, Protokolle und gespeicherter Zustand sowie Launch Agents, die ein Programm innerhalb der App starten, werden für dich angehakt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app, les caches à ID exact, les journaux et l’état enregistré, ainsi que les agents de lancement qui démarrent un programme dans l’app sont cochés pour vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ、正確な ID のキャッシュ、ログ、保存済みの状態、およびアプリ内のプログラムを起動する Launch Agent が自動的にチェックされます。"
           }
         }
       }
@@ -2319,6 +6099,24 @@
             "state": "translated",
             "value": "Este elemento ya no está en la Papelera (puede que se haya vaciado)."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Objekt ist nicht mehr im Papierkorb (er wurde möglicherweise geleert)."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet élément n’est plus dans la corbeille (elle a peut-être été vidée)."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この項目はもうゴミ箱にありません（ゴミ箱が空にされた可能性があります）。"
+          }
         }
       }
     },
@@ -2329,6 +6127,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marcado por ti: coincidió exactamente y la app lo vuelve a crear. Desmárcalo si quieres conservarlo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für dich angehakt: Es passte exakt und die App erstellt es neu. Hake es ab, wenn du es behalten möchtest."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coché pour vous : il correspond exactement et l’app le recrée. Décochez-le si vous voulez le conserver."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動でチェック済み：完全に一致し、アプリが再作成します。残したい場合はチェックを外してください。"
           }
         }
       }
@@ -2341,6 +6157,24 @@
             "state": "translated",
             "value": "Reintentar"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試行"
+          }
         }
       }
     },
@@ -2351,6 +6185,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deshacer último (⌘Z)"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letztes rückgängig (⌘Z)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler le dernier (⌘Z)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後を元に戻す（⌘Z）"
           }
         }
       }
@@ -2363,6 +6215,24 @@
             "state": "translated",
             "value": "Dudoso"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsicher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incertain"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不確か"
+          }
         }
       }
     },
@@ -2373,6 +6243,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Las actualizaciones se instalan descargando la siguiente versión; Banish no se actualiza solo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates werden installiert, indem du die nächste Version herunterlädst; Banish aktualisiert sich nicht selbst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les mises à jour s’installent en téléchargeant la version suivante ; Banish ne se met pas à jour tout seul."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートは次のリリースをダウンロードしてインストールします。Banish は自動更新しません。"
           }
         }
       }
@@ -2385,6 +6273,24 @@
             "state": "translated",
             "value": "Usada %@"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genutzt %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 %@"
+          }
         }
       }
     },
@@ -2395,6 +6301,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versión %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン %@"
           }
         }
       }
@@ -2407,6 +6331,24 @@
             "state": "translated",
             "value": "Versión %@ · %@"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン %@ · %@"
+          }
         }
       }
     },
@@ -2417,6 +6359,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Almacenamiento web"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web-Speicher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockage web"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web ストレージ"
           }
         }
       }
@@ -2429,6 +6389,24 @@
             "state": "translated",
             "value": "Te damos la bienvenida a Banish"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Willkommen bei Banish"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bienvenue dans Banish"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish へようこそ"
+          }
         }
       }
     },
@@ -2439,6 +6417,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Qué ocurre"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was passiert"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui se passe"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行内容"
           }
         }
       }
@@ -2451,6 +6447,24 @@
             "state": "translated",
             "value": "Qué se mueve"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was bewegt wird"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui est déplacé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動するもの"
+          }
         }
       }
     },
@@ -2461,6 +6475,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Qué se conserva"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was bleibt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui reste"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残るもの"
           }
         }
       }
@@ -2473,6 +6505,24 @@
             "state": "translated",
             "value": "Lo que mueves a la Papelera con Banish aparece aquí, para que puedas recuperarlo."
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was du mit Banish in den Papierkorb verschiebst, wird hier aufgeführt, damit du es zurücklegen kannst."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que vous déplacez dans la corbeille avec Banish est listé ici, pour que vous puissiez le restaurer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish でゴミ箱に移動したものはここに一覧表示され、元に戻せます。"
+          }
         }
       }
     },
@@ -2483,6 +6533,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Qué app quieres quitar?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welche App soll weg?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle app supprimer ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "どのアプリを削除しますか？"
           }
         }
       }
@@ -2495,6 +6563,24 @@
             "state": "translated",
             "value": "Por qué coincidió"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warum es passt"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pourquoi il correspond"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一致した理由"
+          }
         }
       }
     },
@@ -2505,6 +6591,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tú decides"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Wahl"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre choix"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あなたの選択"
           }
         }
       }
@@ -2517,6 +6621,24 @@
             "state": "translated",
             "value": "compilación de desarrollo"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwicklungsversion"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "version de développement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発ビルド"
+          }
         }
       }
     },
@@ -2527,6 +6649,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS %@+"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS %@+"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS %@+"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS %@ 以降"
           }
         }
       }
@@ -2539,6 +6679,24 @@
             "state": "translated",
             "value": "la app"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "die App"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l’app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリ"
+          }
         }
       }
     },
@@ -2550,6 +6708,24 @@
             "state": "translated",
             "value": "⌘O Abrir app · ⌘F Buscar · ⌘1/2/3/4 Apps, Restos, Historial, Almacenamiento"
           }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘O App öffnen · ⌘F Suchen · ⌘1/2/3/4 Apps, Reste, Verlauf, Speicher"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘O Ouvrir une app · ⌘F Rechercher · ⌘1/2/3/4 Apps, Résidus, Historique, Stockage"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘O アプリを開く · ⌘F 検索 · ⌘1/2/3/4 アプリ、残存ファイル、履歴、ストレージ"
+          }
         }
       }
     },
@@ -2560,6 +6736,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "⌘⌫ Mover a la Papelera · ⌘Z Devolver la última eliminación · ⌘R Actualizar · ⌘/ esta ayuda"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘⌫ In den Papierkorb · ⌘Z Letzte Entfernung zurücklegen · ⌘R Aktualisieren · ⌘/ diese Hilfe"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘⌫ Placer dans la corbeille · ⌘Z Restaurer la dernière suppression · ⌘R Actualiser · ⌘/ cette aide"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘⌫ ゴミ箱に移動 · ⌘Z 最後の削除を元に戻す · ⌘R 更新 · ⌘/ このヘルプ"
           }
         }
       }
