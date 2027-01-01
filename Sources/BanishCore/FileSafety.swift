@@ -257,17 +257,74 @@ public struct PathPolicy: Sendable {
     }
 
     /// Folders Banish never moves from, whatever the roots say: the user's own
-    /// folders, iCloud Drive and the Trash.
+    /// folders, iCloud Drive and the Trash, plus developer and AI tool data
+    /// (model weights, simulators, extensions, VM and game stores).
+    /// Group Containers is not listed here: it stays gated by signature checks.
     public func isNeverRemovablePath(_ url: URL) -> Bool {
         guard FileSafety.isCanonicalPath(url) else { return false }
         let path = url.path
         let folders = ["Documents", "Desktop", "Downloads", "Pictures", "Music", "Movies",
-                       "Library/Mobile Documents"]
+                       "Library/Mobile Documents",
+                       "Library/Developer", "Library/CloudStorage",
+                       "Library/Application Support/Steam",
+                       ".vscode", ".cache", ".ollama", ".lmstudio", "jan", ".orbstack"]
         for folder in folders {
             let root = home.appendingPathComponent(folder).path
             if path == root || path.hasPrefix(root + "/") { return true }
         }
         return url.pathComponents.contains { $0 == ".Trash" || $0 == ".Trashes" }
+    }
+
+    private static let protectedFileExtensions = [
+        ".p12", ".mobileprovision", ".pem", ".key", ".pfx", ".cer"
+    ]
+
+    /// Markers that make a folder or file worth keeping out of every removal:
+    /// source control, environment files, signing material and private keys.
+    public static func isProtectedFileName(_ name: String) -> Bool {
+        let lower = name.lowercased()
+        if lower == ".git" || lower == ".env" || lower.hasPrefix(".env.") { return true }
+        if lower.hasPrefix("id_rsa") || lower.hasPrefix("id_ed25519") ||
+            lower.hasPrefix("id_ecdsa") || lower.hasPrefix("id_dsa") { return true }
+        return protectedFileExtensions.contains { lower.hasSuffix($0) }
+    }
+
+    static let protectedContentEntryLimit = 200
+
+    /// Lightweight check for source repos, env files, signing identities and
+    /// private keys. Directories are checked by their direct children only (at
+    /// most 200 entries, no deep walk, symlinks not followed); a file is checked
+    /// by its own name.
+    public func containsProtectedContent(_ url: URL) -> Bool {
+        containsProtectedContent(url, limit: Self.protectedContentEntryLimit)
+    }
+
+    func containsProtectedContent(_ url: URL, limit: Int) -> Bool {
+        guard FileSafety.isCanonicalPath(url) else { return false }
+        guard let identity = try? FileSafety.identity(url) else { return false }
+        if !identity.directory {
+            return Self.isProtectedFileName(url.lastPathComponent)
+        }
+
+        let dir = url.withUnsafeFileSystemRepresentation { path -> UnsafeMutablePointer<DIR>? in
+            guard let path else { return nil }
+            return opendir(path)
+        }
+        guard let dir else { return false }
+        defer { closedir(dir) }
+
+        var checked = 0
+        while checked < limit, let entry = readdir(dir) {
+            let name = withUnsafePointer(to: entry.pointee.d_name) { pointer in
+                pointer.withMemoryRebound(
+                    to: CChar.self, capacity: MemoryLayout.size(ofValue: entry.pointee.d_name)
+                ) { String(cString: $0) }
+            }
+            if name == "." || name == ".." { continue }
+            checked += 1
+            if Self.isProtectedFileName(name) { return true }
+        }
+        return false
     }
 
     public var library: URL {

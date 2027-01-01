@@ -81,6 +81,12 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
   bundled XPC services/helpers, with location, owner and, for user launch agents, whether they
   are running. System items say they need an administrator and are left in place. There are no
   removal buttons, and items in `/Library` are only listed.
+- **Sees AI model storage without touching it**: the Storage › AI Models tab lists Ollama, LM Studio,
+  Jan, GPT4All, Hugging Face and MLX model folders with sizes, incomplete downloads, duplicate files
+  and the installed apps that use them. Banish never removes model weights; remove them in the app or Finder.
+- **Sees developer data without touching it**: the Storage › Developer Data tab lists Xcode derived
+  data, archives and simulators, IDE caches and extensions, Docker / OrbStack / VM stores and app
+  containers with sizes. Nothing is ticked or moved, and folders holding `.git`, `.env` or keys stay kept.
 - **Undoes**: everything goes to the Trash and is written to a history file first, with a backup
   copy (`history.backup.json`) restored automatically if the history file gets damaged. Put it
   back (⌘Z, or per item) even after relaunching, as long as the Trash has not been emptied.

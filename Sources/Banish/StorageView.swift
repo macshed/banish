@@ -20,6 +20,7 @@ struct StorageView: View {
             case .folders: folders
             case .insights: StorageInsightsView()
             case .relationships: StorageRelationshipsView()
+            case .models, .developer: ModelDataSection(section: model.storageSection)
             }
         }
     }
