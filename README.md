@@ -29,6 +29,10 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
   data waits for you to tick it.
 - **Keeps what is shared**: files of other installed apps, shared group containers, and data still
   used by a second copy of the app stay put, with the reason shown.
+- **Protects what you choose**: right-click any file (or an app, or use **Protect App** in its
+  header) to keep it out of every removal, Put Back and leftover cleanup; manage the list in
+  Settings (⌘,). Documents, Desktop, Downloads, Pictures, Music, Movies, iCloud Drive and the
+  Trash are always refused, whatever else is configured.
 - **Removes several apps at once**: choose **Select…** in the Apps sidebar, tick apps, and one
   pass removes each app with only its certain files. Shared paths move once, duplicate-app data
   stays, and **Put Back All (⌘Z)** restores the whole batch.

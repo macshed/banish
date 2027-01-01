@@ -222,13 +222,16 @@ public struct PathPolicy: Sendable {
     /// The machine-wide Library and installer receipts: read only, never moved.
     public let systemLibrary: URL
     public let receipts: URL
+    /// Canonical paths the user protected from removal (`ProtectedItems`).
+    public var protectedPaths: [String]
 
     public init(
         home: URL = FileManager.default.homeDirectoryForCurrentUser,
         applicationRoots: [URL]? = nil,
         systemApplicationRoots: [URL]? = nil,
         systemLibrary: URL? = nil,
-        receipts: URL? = nil
+        receipts: URL? = nil,
+        protectedPaths: [String] = []
     ) {
         // Injecting a home (tests, previews) must never fall back to real system folders.
         let isReal = applicationRoots == nil
@@ -244,6 +247,27 @@ public struct PathPolicy: Sendable {
             (isReal ? URL(fileURLWithPath: "/Library") : none)
         self.receipts = receipts ??
             (isReal ? URL(fileURLWithPath: "/var/db/receipts") : none)
+        self.protectedPaths = protectedPaths
+    }
+
+    /// True when moving `url` would touch a protected item: the item itself,
+    /// something inside a protected folder, or a folder containing a protected item.
+    public func coversProtectedItem(_ url: URL) -> Bool {
+        ProtectedItems.overlaps(url, with: protectedPaths)
+    }
+
+    /// Folders Banish never moves from, whatever the roots say: the user's own
+    /// folders, iCloud Drive and the Trash.
+    public func isNeverRemovablePath(_ url: URL) -> Bool {
+        guard FileSafety.isCanonicalPath(url) else { return false }
+        let path = url.path
+        let folders = ["Documents", "Desktop", "Downloads", "Pictures", "Music", "Movies",
+                       "Library/Mobile Documents"]
+        for folder in folders {
+            let root = home.appendingPathComponent(folder).path
+            if path == root || path.hasPrefix(root + "/") { return true }
+        }
+        return url.pathComponents.contains { $0 == ".Trash" || $0 == ".Trashes" }
     }
 
     public var library: URL {
@@ -349,6 +373,14 @@ public struct PathPolicy: Sendable {
     public func validate(_ candidate: Candidate) throws -> Pinned {
         guard candidate.eligibility != .blocked else {
             throw BanishError.unsafe("This candidate is blocked.")
+        }
+
+        if coversProtectedItem(candidate.url) {
+            throw BanishError.unsafe("You protected this item from removal.")
+        }
+
+        guard !isNeverRemovablePath(candidate.url) else {
+            throw BanishError.unsafe("Banish never removes items from your Documents, Desktop, Downloads, Pictures, Music, Movies, iCloud Drive or the Trash.")
         }
 
         if candidate.source == .uninstaller, !permittedBundleID(candidate.bundleID) {

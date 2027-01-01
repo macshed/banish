@@ -142,6 +142,8 @@ final class AppModel: ObservableObject {
     @Published var batchQuitPrompt = false
     @Published private(set) var batchProgress: String?
     @Published var lastBatch: BatchResult?
+    /// Canonical paths the user protected from removal (sorted, from protected.json).
+    @Published private(set) var protectedItems: [String] = []
 
     let policy: PathPolicy
     private let operations: OperationCoordinator
@@ -176,6 +178,50 @@ final class AppModel: ObservableObject {
         self.policy = policy
         self.operations = operations ?? OperationCoordinator(policy: policy, isKnownApp: Self.isKnownApp)
         self.notifier = notifier ?? (Bundle.main.bundleIdentifier == nil ? NoopNotifier() : UserNotificationPoster())
+        protectedItems = ProtectedItems.load(policy: policy).paths
+    }
+
+    // MARK: - Protected items
+
+    /// This policy plus the protected list on disk, for scans and settings.
+    private var scanningPolicy: PathPolicy {
+        var current = policy
+        current.protectedPaths = mergedProtectedPaths()
+        return current
+    }
+
+    private func mergedProtectedPaths() -> [String] {
+        Array(Set(policy.protectedPaths).union(ProtectedItems.load(policy: policy).paths)).sorted()
+    }
+
+    func protect(_ url: URL) {
+        updateProtection { $0.add(url) }
+    }
+
+    func removeProtection(_ url: URL) {
+        updateProtection { $0.remove(url) }
+    }
+
+    private func updateProtection(_ change: (inout ProtectedItems) -> Bool) {
+        var items = ProtectedItems.load(policy: policy)
+        guard change(&items) else { return }
+        do {
+            try items.save(policy: policy)
+        } catch {
+            message = error.localizedDescription
+            return
+        }
+        let saved = ProtectedItems.load(policy: policy)
+        protectedItems = saved.paths
+        if let warning = saved.warning { message = warning }
+        guard !busy, !quitting else { return }
+        // Rescan what is on screen so the change takes effect at once.
+        selectedIDs.removeAll()
+        leftoverIDs.removeAll()
+        cacheSelection.removeAll()
+        if selectedApp != nil { inspect() }
+        if leftovers != nil { loadLeftovers() }
+        if let app = cacheCleanupApp { scanCaches(for: app) }
     }
 
     private nonisolated static let isKnownApp: @Sendable (String) -> Bool = { id in
@@ -317,6 +363,9 @@ final class AppModel: ObservableObject {
             }
         }
         sizeCache = SizeCache.load(from: sizeCacheURL)
+        let protected = ProtectedItems.load(policy: policy)
+        protectedItems = protected.paths
+        if let warning = protected.warning { message = warning }
         refresh()
         loadHistory()
         startTrashWatcher()
@@ -479,12 +528,13 @@ final class AppModel: ObservableObject {
         scanError = nil
         selectedIDs = []
         guard let app = selectedApp else { return }
-        let policy = policy
+        let policy = scanningPolicy
+        let protected = ProtectedItems(paths: policy.protectedPaths)
         let inventory = apps
 
         scanTask = Task {
             let work = Task.detached(priority: .userInitiated) {
-                try await FootprintScanner(policy: policy).scan(app, inventory: inventory)
+                try await FootprintScanner(policy: policy, protectedItems: protected).scan(app, inventory: inventory)
             }
             do {
                 let result = try await withTaskCancellationHandler {
@@ -656,7 +706,8 @@ final class AppModel: ObservableObject {
             return
         }
         scanningBatch = true
-        let policy = policy
+        let policy = scanningPolicy
+        let protected = ProtectedItems(paths: policy.protectedPaths)
         let inventory = apps
 
         batchTask = Task {
@@ -665,7 +716,7 @@ final class AppModel: ObservableObject {
             for app in selected {
                 if Task.isCancelled { return }
                 let work = Task.detached(priority: .userInitiated) {
-                    try await FootprintScanner(policy: policy).scan(app, inventory: inventory)
+                    try await FootprintScanner(policy: policy, protectedItems: protected).scan(app, inventory: inventory)
                 }
                 do {
                     let result = try await withTaskCancellationHandler {
@@ -889,7 +940,7 @@ final class AppModel: ObservableObject {
         cacheSelection = []
         cacheError = nil
         cacheResult = nil
-        let policy = policy
+        let policy = scanningPolicy
         let inventory = apps
         cacheTask = Task {
             let work = Task.detached(priority: .userInitiated) {
@@ -967,7 +1018,7 @@ final class AppModel: ObservableObject {
         scanningLeftovers = true
         leftoverIDs = []
         let pending = loadTask
-        let policy = policy
+        let policy = scanningPolicy
 
         leftoversTask = Task {
             await pending?.value

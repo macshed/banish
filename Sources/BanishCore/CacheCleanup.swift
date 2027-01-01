@@ -82,16 +82,21 @@ public struct CacheCleanupScanner: Sendable {
             }
         }
 
-        let measured = found.filter { $0.eligibility != .blocked }
+        let protected = ProtectedItems(paths: policy.protectedPaths)
+        let measured = found.filter { $0.eligibility != .blocked && !protected.covers($0.url) }
         let sizes = await SizeCalculator.measureAll(measured.map(\.url))
         var bytes: [String: Int64] = [:]
         for (item, size) in zip(measured, sizes) { bytes[item.url.path] = size }
 
         let candidates = found
             .map { item in
-                Candidate(
+                let blocked = protected.covers(item.url)
+                return Candidate(
                     url: item.url, category: item.category, confidence: item.confidence,
-                    eligibility: item.eligibility, reason: item.reason,
+                    eligibility: blocked ? .blocked : item.eligibility,
+                    reason: blocked
+                        ? (protected.isProtected(item.url) ? "You protected this item." : "It contains an item you protected.")
+                        : item.reason,
                     bytes: bytes[item.url.path], identity: item.identity,
                     rootIdentity: item.rootIdentity, bundleID: item.bundleID,
                     appURL: item.appURL, source: .cacheCleanup)

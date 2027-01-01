@@ -4,6 +4,16 @@
 
 ### Added
 
+- Protected items: right-click a candidate in Apps, Leftovers or cache cleanup (or use **Protect
+  App** in the app header / right-click an app) to keep it — and anything inside a protected
+  folder — out of every removal, Put Back and leftover cleanup. The list lives in
+  `~/Library/Application Support/Banish/protected.json` (0600) and is managed in Settings (⌘,);
+  protected candidates show as **Kept** with the reason, and the coordinator re-reads the list
+  right before each move so protecting an item mid-operation still blocks it.
+- Defense in depth in `PathPolicy`: `validate` refuses anything inside Documents, Desktop,
+  Downloads, Pictures, Music, Movies, iCloud Drive (`Library/Mobile Documents`) or the Trash even
+  if a category root were misconfigured, and a second concurrent removal is refused while one is
+  in progress (covered by tests).
 - English and Spanish UI strings in `Sources/Banish/Resources/Localizable.xcstrings` (String
   Catalog, 233 keys, checked by `Scripts/check-localization.py`); `Scripts/build-app.sh` copies
   the compiled `en.lproj`/`es.lproj` into `Banish.app`.
