@@ -38,6 +38,22 @@
   original location or **Restore To…** another folder on the same volume (pinned inode, atomic,
   never overwrites, refuses a destination inside the Trash). Per-entry restore options cover the
   app without its data, data without the app, or preferences only.
+- Reports and exports: **Export…** on an app scan (scan report or the ticked dry-run plan as
+  JSON, CSV or self-contained HTML with inline CSS), **Export Report…** on each History entry
+  and removal result, **Export Overview…** in Storage and **Export Leftovers…** in Leftovers,
+  plus **Copy Redacted Report** (JSON with the home folder, `/Users/<name>` and any user name
+  replaced by `~`; reports never include serial numbers or hostnames). Files are written
+  locally; nothing is uploaded.
+- Dry run: **Dry run (nothing moves)** in the Apps sidebar, Go ▸ Dry Run, or `banish.dryRun`.
+  While on, a banner says nothing will be moved and removal, batch and cache cleanup entry
+  points refuse with a message instead of moving anything; the selected plan can still be
+  exported to review.
+- App scan filter and sort: filter the file list by name, path or reason and sort by Category,
+  Size or Confidence.
+- Explain this item now shows file information (created/modified date, owner and group,
+  permissions, folder contents count and first names), **Show in Finder**, and a redacted
+  read-only preview of small plist, JSON and plain-text files (password/token/secret/key/
+  credential values masked). Right-click any file row to copy its path, name or size.
 - English and Spanish UI strings in `Sources/Banish/Resources/Localizable.xcstrings` (String
   Catalog, 233 keys, checked by `Scripts/check-localization.py`); `Scripts/build-app.sh` copies
   the compiled `en.lproj`/`es.lproj` into `Banish.app`.

@@ -29,6 +29,9 @@ struct AppsView: View {
                 ForEach(AppSort.allCases) { Text($0.title).tag($0) }
             }
             .pickerStyle(.menu)
+            Toggle("Dry run (nothing moves)", isOn: $model.dryRun)
+                .help("Inspect and export reports without moving anything to the Trash")
+                .fixedSize()
 
             HStack(spacing: 10) {
                 Menu {
@@ -245,11 +248,15 @@ struct AppDetail: View {
                         }
                     }
                     ForEach(scan.notes, id: \.self) { Banner(text: $0, symbol: "info.circle") }
-                    ForEach(scan.candidates.sorted { order($0) < order($1) }) { item in
+                    ForEach(model.displayedCandidates) { item in
                         CandidateRow(item: item, selection: $model.selectedIDs, title: item.category.rawValue)
                     }
                     if scan.candidates.count == 1 {
                         Text(String(localized: "No other files were found in your Library."))
+                            .foregroundStyle(.secondary)
+                    } else if model.displayedCandidates.isEmpty,
+                              !model.candidateSearch.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        Text(verbatim: String(format: String(localized: "No files match “%@”."), model.candidateSearch))
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -395,6 +402,49 @@ struct AppDetail: View {
         return item.eligibility == .blocked ? 3 : 2
     }
 
+    private func filterBar(scan: ScanResult) -> some View {
+        HStack(spacing: 8) {
+            TextField("Filter files by name, path or reason", text: $model.candidateSearch)
+                .textFieldStyle(.roundedBorder)
+                .frame(maxWidth: 260)
+            Picker("Sort files by", selection: $model.candidateSort) {
+                ForEach(CandidateSort.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.menu)
+            .fixedSize()
+            Spacer()
+            Text("\(model.displayedCandidates.count) of \(scan.candidates.count)")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .monospacedDigit()
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 6)
+    }
+
+    private func exportMenu(scan: ScanResult) -> some View {
+        let scanReport = ScanReport.appScan(app: app, scan: scan)
+        let planReport = ScanReport.dryRunPlan(
+            title: app.name, candidates: model.plan, app: app, warnings: scan.warnings)
+        return Menu("Export…") {
+            Button("Scan Report (JSON)…") { ReportExporter.export(scanReport, preferred: .json, model: model) }
+            Button("Scan Report (CSV)…") { ReportExporter.export(scanReport, preferred: .csv, model: model) }
+            Button("Scan Report (HTML)…") { ReportExporter.export(scanReport, preferred: .html, model: model) }
+            Divider()
+            Button("Dry-Run Plan (JSON)…") { ReportExporter.export(planReport, preferred: .json, model: model) }
+                .disabled(model.plan.isEmpty)
+            Button("Dry-Run Plan (CSV)…") { ReportExporter.export(planReport, preferred: .csv, model: model) }
+                .disabled(model.plan.isEmpty)
+            Button("Dry-Run Plan (HTML)…") { ReportExporter.export(planReport, preferred: .html, model: model) }
+                .disabled(model.plan.isEmpty)
+            Divider()
+            Button("Copy Redacted Report") { ReportExporter.copyRedacted(scanReport, model: model) }
+                .help("Copies JSON with your home folder and user name replaced by ~")
+        }
+        .fixedSize()
+        .help("Export this scan or the ticked plan as JSON, CSV or HTML")
+    }
+
     private var header: some View {
         HStack(spacing: 14) {
             FileIcon(url: app.url, size: 56)
@@ -428,6 +478,8 @@ struct AppDetail: View {
                             .controlSize(.small)
                             .disabled(model.busy || model.quitting)
                             .help("Move only caches and logs named exactly for this app to the Trash, leaving the app installed")
+                        exportMenu(scan: scan)
+                            .controlSize(.small)
                         Menu("Select") {
                             Button("Only certain files") {
                                 model.selectedIDs = Set(scan.candidates.filter(\.preselected).map(\.id))
@@ -493,6 +545,7 @@ struct RemovalResult: View {
                 HStack {
                     Button("Put Back (⌘Z)") { model.putBack(entry.id) }
                         .disabled(entry.movedCount == 0 || model.busy)
+                    ReportExportMenu(report: ScanReport.historyEntry(entry))
                     Button("Done") {
                         if let onDone { onDone() } else { model.lastRemoval = nil }
                     }
@@ -594,11 +647,19 @@ struct BatchDetail: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                     }
+                    if !items.isEmpty {
+                        ReportExportMenu(
+                            report: ScanReport.dryRunPlan(
+                                title: "Batch", candidates: items.flatMap(\.plan),
+                                warnings: Array(model.batchScanErrors.values)),
+                            label: "Export Plan…",
+                            includeRedactedCopy: false)
+                    }
                     Button("Remove \(items.count) App\(items.count == 1 ? "" : "s")…") { model.requestBatchRemoval() }
                         .buttonStyle(.borderedProminent)
                         .tint(.red)
                         .controlSize(.large)
-                        .disabled(items.isEmpty || model.scanningBatch || model.busy || model.quitting || model.loading)
+                        .disabled(model.dryRun || items.isEmpty || model.scanningBatch || model.busy || model.quitting || model.loading)
                 }
                 .padding(14)
                 .background(.bar)
@@ -624,6 +685,7 @@ struct BatchResultView: View {
                 HStack {
                     Button("Put Back All (⌘Z)") { model.putBackBatch() }
                         .disabled(batch.movedCount == 0 || model.busy)
+                    ReportExportMenu(report: ScanReport.historyBatch(batch.entries, failures: batch.failures))
                     Button("Done") { model.dismissBatchResult() }
                         .keyboardShortcut(.defaultAction)
                 }

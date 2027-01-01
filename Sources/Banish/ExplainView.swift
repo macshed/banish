@@ -1,10 +1,31 @@
 import SwiftUI
 import BanishCore
 
+private struct ExplainDetails {
+    var info: FileInfo?
+    var preview: String?
+}
+
 /// "Explain this item": the evidence behind one row, in one place.
 struct ExplainView: View {
     @EnvironmentObject private var model: AppModel
     let item: Candidate
+    @StateObject private var details = LocalState(ExplainDetails())
+
+    /// Read-only metadata plus a redacted text preview of small safe file types.
+    @MainActor private static func loadDetails(_ item: Candidate) -> ExplainDetails {
+        let info = FileInfo.inspect(item.url)
+        var preview: String?
+        let ext = item.url.pathExtension.lowercased()
+        if info?.isDirectory == false, Redaction.previewExtensions.contains(ext),
+           let handle = try? FileHandle(forReadingFrom: item.url) {
+            defer { try? handle.close() }
+            if let data = try? handle.read(upToCount: Redaction.previewByteLimit + 1) {
+                preview = Redaction.preview(data: data, filename: item.url.lastPathComponent)
+            }
+        }
+        return ExplainDetails(info: info, preview: preview)
+    }
 
     private var categoryTitle: String {
         String(localized: String.LocalizationValue(item.category.rawValue))
@@ -94,6 +115,50 @@ struct ExplainView: View {
                         EvidenceRow(label: "Size", value: formattedBytes(item.bytes))
                         EvidenceRow(label: "Path", value: model.shortPath(item.url), monospaced: true)
                     }
+                    EvidenceSection("On disk") {
+                        if let info = details.value.info {
+                            if let date = info.createdAt {
+                                EvidenceRow(label: "Created", value: date.formatted(date: .abbreviated, time: .shortened))
+                            }
+                            if let date = info.modifiedAt {
+                                EvidenceRow(label: "Modified", value: date.formatted(date: .abbreviated, time: .shortened))
+                            }
+                            if let owner = info.owner {
+                                EvidenceRow(label: "Owner", value: info.group.map { "\(owner) · \($0)" } ?? owner)
+                            }
+                            if let permissions = info.permissions {
+                                EvidenceRow(label: "Permissions", value: permissions, monospaced: true)
+                            }
+                            if info.isDirectory, let count = info.childCount {
+                                let names = info.childNames.joined(separator: ", ")
+                                let summary = count == 0
+                                    ? String(localized: "Empty folder")
+                                    : String(format: String(localized: "%lld items: %@%@"), count, names, info.truncatedChildren ? ", …" : "")
+                                EvidenceRow(label: "Contents", value: summary)
+                            }
+                        } else {
+                            Text("File information is not available: the item may be gone or not readable.")
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Button("Show in Finder") { model.reveal(item.url) }
+                            .controlSize(.small)
+                    }
+                    if let preview = details.value.preview {
+                        EvidenceSection("Preview (redacted)") {
+                            Text(verbatim: preview)
+                                .font(.caption.monospaced())
+                                .textSelection(.enabled)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(8)
+                                .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 6))
+                                .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(Color(nsColor: .separatorColor)))
+                            Text("Only the first 64 KB of plist, JSON and plain-text files are shown. Values for password, token, secret, key and credential fields are masked.")
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
                     EvidenceSection("Checked before moving") {
                         Text(verbatim: String(format: String(localized: "Banish pins this exact object (inode %lld%@) and checks it again right before anything moves. If the item was replaced or changed since the scan, it is left alone. Items only ever go to the Trash, never deleted."), item.identity.inode, created.map { String(format: String(localized: ", created %@"), $0) } ?? ""))
                             .fixedSize(horizontal: false, vertical: true)
@@ -112,7 +177,10 @@ struct ExplainView: View {
             .padding(.top, 12)
         }
         .padding(22)
-        .frame(width: 520, height: 460)
+        .frame(width: 560, height: 560)
+        .task(id: item.id) {
+            details.value = Self.loadDetails(item)
+        }
     }
 }
 

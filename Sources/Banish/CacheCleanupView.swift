@@ -117,7 +117,7 @@ struct CacheCleanupSheet: View {
                 .buttonStyle(.borderedProminent)
                 .tint(.red)
                 .controlSize(.large)
-                .disabled(plan.isEmpty || model.busy || model.quitting || model.isRunning(app))
+                .disabled(model.dryRun || plan.isEmpty || model.busy || model.quitting || model.isRunning(app))
         }
         .padding(14)
         .background(.bar)

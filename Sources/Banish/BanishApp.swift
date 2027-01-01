@@ -44,6 +44,7 @@ struct BanishApp: App {
                 Divider()
                 Button("Refresh") { model.refresh() }
                     .keyboardShortcut("r", modifiers: .command)
+                Toggle("Dry Run (nothing moves)", isOn: $model.dryRun)
                 Button("Move to Trash…") { model.removeShortcut() }
                     .keyboardShortcut(.delete, modifiers: .command)
             }
@@ -104,6 +105,10 @@ struct RootView: View {
 
             if !model.inventoryWarnings.isEmpty {
                 Banner(text: model.inventoryWarnings.joined(separator: " "))
+                    .padding(8)
+            }
+            if model.dryRun {
+                Banner(text: String(localized: "Dry run: nothing will be moved. Export the report to review."), symbol: "eye")
                     .padding(8)
             }
 
