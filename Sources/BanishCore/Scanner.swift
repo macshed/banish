@@ -123,13 +123,16 @@ public enum Matcher {
 
 public struct FootprintScanner: Sendable {
     public let policy: PathPolicy
+    public let protectedItems: ProtectedItems
     private let codeInfo: @Sendable (URL) -> CodeInfo
 
     public init(
         policy: PathPolicy = PathPolicy(),
-        codeInfo: @escaping @Sendable (URL) -> CodeInfo = { CodeInfo.read($0) }
+        codeInfo: @escaping @Sendable (URL) -> CodeInfo = { CodeInfo.read($0) },
+        protectedItems: ProtectedItems = ProtectedItems()
     ) {
         self.policy = policy
+        self.protectedItems = protectedItems
         self.codeInfo = codeInfo
     }
 
@@ -280,23 +283,33 @@ public struct FootprintScanner: Sendable {
             }
         }
 
+        let protected = ProtectedItems(paths: protectedItems.paths + policy.protectedPaths)
+
         // Blocked items are never moved, so don't spend time sizing them.
-        let measured = found.filter { $0.match.eligibility != .blocked }
+        let measured = found.filter { $0.match.eligibility != .blocked && !protected.covers($0.url) }
         let sizes = await SizeCalculator.measureAll(measured.map(\.url))
         var bytes: [String: Int64] = [:]
         for (item, size) in zip(measured, sizes) { bytes[item.url.path] = size }
         try Task.checkCancellation()
 
-        let candidates = found.map {
-            Candidate(
-                url: $0.url,
-                category: $0.category,
-                confidence: $0.match.confidence,
-                eligibility: $0.match.eligibility,
-                reason: $0.match.reason,
-                bytes: bytes[$0.url.path],
-                identity: $0.identity,
-                rootIdentity: $0.root,
+        let candidates = found.map { item -> Candidate in
+            var match = item.match
+            if protected.covers(item.url) {
+                match = Match(
+                    confidence: match.confidence, eligibility: .blocked,
+                    reason: protected.isProtected(item.url)
+                        ? "You protected this item."
+                        : "It contains an item you protected.")
+            }
+            return Candidate(
+                url: item.url,
+                category: item.category,
+                confidence: match.confidence,
+                eligibility: match.eligibility,
+                reason: match.reason,
+                bytes: bytes[item.url.path],
+                identity: item.identity,
+                rootIdentity: item.root,
                 bundleID: app.bundleID,
                 appURL: app.url
             )

@@ -57,6 +57,7 @@ public struct OrphanScanner: Sendable {
         var picked: [Picked] = []
         var warnings = Set<String>()
         var seen = Set<String>()
+        let protected = ProtectedItems(paths: policy.protectedPaths)
 
         // Containers and group containers are left out: their names prove too little.
         scanRoots: for (category, folder) in policy.roots
@@ -132,11 +133,14 @@ public struct OrphanScanner: Sendable {
                     continue
                 }
 
+                let blocked = protected.covers(url)
                 picked.append(Picked(
                     url: url, category: category, token: token,
                     confidence: confidence,
-                    eligibility: inventoryComplete ? eligibility : .blocked,
-                    reason: inventoryComplete ? reason :
+                    eligibility: blocked || !inventoryComplete ? .blocked : eligibility,
+                    reason: blocked
+                        ? (protected.isProtected(url) ? "You protected this item." : "It contains an item you protected.")
+                        : inventoryComplete ? reason :
                         "Banish needs a complete app list and readable history before moving leftovers.",
                     identity: identity, root: root
                 ))

@@ -147,6 +147,15 @@ struct CandidateRow: View {
             .accessibilityLabel(String(format: String(localized: "Show %@ in Finder"), item.url.lastPathComponent))
         }
         .padding(.vertical, 4)
+        .contextMenu {
+            if model.protectedItems.contains(item.url.path) {
+                Button("Stop Protecting") { model.removeProtection(item.url) }
+            } else {
+                Button("Protect from Removal") { model.protect(item.url) }
+            }
+            Button("Explain This Item") { model.explaining = item }
+            Button("Show in Finder") { model.reveal(item.url) }
+        }
     }
 }
 

@@ -206,6 +206,39 @@ struct SettingsView: View {
                 }
             ))
             Divider()
+            Text("Protected items").font(.headline)
+            Text(String(localized: "Banish never moves these items or anything inside them, and Put Back leaves them in the Trash. Protect a file from its right-click menu or an app from its detail view."))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if model.protectedItems.isEmpty {
+                Text("None yet.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } else {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(model.protectedItems, id: \.self) { path in
+                            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                Text(verbatim: model.shortPath(URL(fileURLWithPath: path)))
+                                    .font(.caption.monospaced())
+                                    .lineLimit(2)
+                                    .truncationMode(.middle)
+                                    .textSelection(.enabled)
+                                    .help(path)
+                                Spacer(minLength: 8)
+                                Button("Remove") {
+                                    model.removeProtection(URL(fileURLWithPath: path))
+                                }
+                                .controlSize(.small)
+                                .accessibilityLabel(String(format: String(localized: "Stop protecting %@"), URL(fileURLWithPath: path).lastPathComponent))
+                            }
+                        }
+                    }
+                }
+                .frame(maxHeight: 110)
+            }
+            Divider()
             HStack {
                 Button("How Banish Decides") { model.showHelp = true }
                 Button("Releases & Updates") {

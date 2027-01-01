@@ -143,6 +143,13 @@ struct AppRow: View {
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
+        .contextMenu {
+            if model.protectedItems.contains(app.url.path) {
+                Button("Stop Protecting") { model.removeProtection(app.url) }
+            } else {
+                Button("Protect App from Removal") { model.protect(app.url) }
+            }
+        }
     }
 }
 
@@ -240,6 +247,15 @@ struct AppDetail: View {
                             Button("Nothing") { model.selectedIDs = [] }
                         }
                         .fixedSize()
+                        if model.protectedItems.contains(app.url.path) {
+                            Button("Protected") { model.removeProtection(app.url) }
+                                .controlSize(.small)
+                                .help("This app is protected from removal. Click to allow removing it again.")
+                        } else {
+                            Button("Protect App") { model.protect(app.url) }
+                                .controlSize(.small)
+                                .help("Keep this app out of every removal, including batch removal")
+                        }
                     }
                 }
             }

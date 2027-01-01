@@ -428,6 +428,15 @@ public actor OperationCoordinator {
         return entries[0]
     }
 
+    /// Re-reads the protected list from disk so an item protected after the scan
+    /// (even mid-operation) is still refused. Policy-provided paths always count too.
+    private func currentPolicy() -> PathPolicy {
+        var current = policy
+        let saved = ProtectedItems.load(policy: policy).paths
+        current.protectedPaths = Array(Set(current.protectedPaths).union(saved)).sorted()
+        return current
+    }
+
     private func move(_ candidate: Candidate, index: Int) {
         func finish(_ outcome: ItemOutcome, _ message: String) {
             entries[0].items[index].outcome = outcome
@@ -436,7 +445,7 @@ public actor OperationCoordinator {
 
         let pinned: Pinned
         do {
-            pinned = try policy.validate(candidate)
+            pinned = try currentPolicy().validate(candidate)
         } catch {
             return finish(.failed, error.localizedDescription)
         }
@@ -524,6 +533,10 @@ public actor OperationCoordinator {
         }
 
         do {
+            guard !currentPolicy().coversProtectedItem(record.original) else {
+                throw BanishError.unsafe("You protected this item from removal.")
+            }
+
             let root = try policy.authorizedRoot(for: record.original, category: record.category)
 
             do {
