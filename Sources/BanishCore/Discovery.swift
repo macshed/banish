@@ -3,55 +3,172 @@ import CoreServices
 import Darwin
 
 public enum SizeCalculator {
-    /// Allocated bytes on disk. Never follows symlinks or crosses volumes.
-    /// A partial estimate is returned; it throws only when nothing could be read.
-    public static func measure(_ url: URL) throws -> Int64 {
-        try Task.checkCancellation()
-        _ = try FileSafety.identity(url)
+    private static let bulkBufferSize = 32 * 1024
 
-        guard let root = strdup(url.path) else {
-            throw BanishError.unavailable("Size is unavailable.")
-        }
-        defer { free(root) }
-
-        var paths: [UnsafeMutablePointer<CChar>?] = [root, nil]
-
-        // fts is several times faster than FileManager's enumerator on app bundles.
-        guard let tree = fts_open(&paths, FTS_PHYSICAL | FTS_XDEV | FTS_NOCHDIR, nil) else {
-            throw BanishError.unavailable("Unable to enumerate this folder.")
-        }
-        defer { fts_close(tree) }
-
+    private struct WalkState {
+        let rootDevice: dev_t
         var total: Int64 = 0
         var counted = 0
-        var visited = 0
+        var scanned = 0
         var incomplete = false
         var hardLinks = Set<UInt64>()
+        var visitedDirectories = Set<UInt64>()
+    }
 
-        while let entry = fts_read(tree) {
-            visited += 1
-            if visited % 256 == 0 { try Task.checkCancellation() }
+    /// Allocated bytes on disk. Never follows symlinks or crosses volumes.
+    /// A partial estimate is returned; it throws only when nothing could be read.
+    /// Uses getattrlistbulk so most files are measured without a per-file stat.
+    public static func measure(_ url: URL) throws -> Int64 {
+        try Task.checkCancellation()
+        let identity = try FileSafety.identity(url)
 
-            switch Int32(entry.pointee.fts_info) {
-            case FTS_F:
-                let info = entry.pointee.fts_statp.pointee
-                if info.st_nlink > 1, !hardLinks.insert(UInt64(info.st_ino)).inserted {
-                    continue
-                }
-                total += Int64(info.st_blocks) * 512
-                counted += 1
-            case FTS_DNR, FTS_ERR, FTS_NS:
-                incomplete = true
-            default:
-                break
-            }
+        var rootInfo = stat()
+        let statResult = url.withUnsafeFileSystemRepresentation { path -> Int32 in
+            guard let path else { return -1 }
+            return Darwin.lstat(path, &rootInfo)
+        }
+        guard statResult == 0 else {
+            throw BanishError.unavailable("Size is unavailable.")
         }
 
-        guard counted > 0 || !incomplete else {
+        guard identity.directory else {
+            return Int64(rootInfo.st_blocks) * 512
+        }
+
+        var state = WalkState(rootDevice: rootInfo.st_dev)
+        state.visitedDirectories.insert(UInt64(rootInfo.st_ino))
+        let buffer = UnsafeMutableRawPointer.allocate(byteCount: bulkBufferSize, alignment: 8)
+        defer { buffer.deallocate() }
+
+        var pending = [url.path]
+        while let directory = pending.popLast() {
+            try Task.checkCancellation()
+            var children: [String] = []
+            if !(try walk(directory, state: &state, buffer: buffer, into: &children)) {
+                state.incomplete = true
+            }
+            pending.append(contentsOf: children)
+        }
+
+        guard state.counted > 0 || !state.incomplete else {
             throw BanishError.unavailable("Some content could not be measured.")
         }
 
-        return total
+        return state.total
+    }
+
+    /// Lists one directory with getattrlistbulk, adds regular file sizes and
+    /// returns the subdirectories to visit. False means something was unreadable.
+    private static func walk(
+        _ directory: String,
+        state: inout WalkState,
+        buffer: UnsafeMutableRawPointer,
+        into children: inout [String]
+    ) throws -> Bool {
+        var attrs = attrlist()
+        attrs.bitmapcount = u_short(ATTR_BIT_MAP_COUNT)
+        attrs.commonattr = attrgroup_t(ATTR_CMN_RETURNED_ATTRS)
+            | attrgroup_t(ATTR_CMN_NAME)
+            | attrgroup_t(ATTR_CMN_OBJTYPE)
+        attrs.fileattr = attrgroup_t(ATTR_FILE_ALLOCSIZE)
+            | attrgroup_t(ATTR_FILE_LINKCOUNT)
+
+        let fd = directory.withCString { path in
+            open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW)
+        }
+        guard fd >= 0 else { return false }
+        defer { close(fd) }
+
+        let fileType = UInt32(VREG.rawValue)
+        let directoryType = UInt32(VDIR.rawValue)
+        let linkCountBit = UInt32(ATTR_FILE_LINKCOUNT)
+        let allocSizeBit = UInt32(ATTR_FILE_ALLOCSIZE)
+        let nameReference = 24
+
+        while true {
+            let count = getattrlistbulk(fd, &attrs, buffer, bulkBufferSize, 0)
+            if count < 0 {
+                if errno == EINTR { continue }
+                return false
+            }
+            if count == 0 { break }
+
+            var offset = 0
+            for _ in 0..<Int(count) {
+                state.scanned += 1
+                if state.scanned % 256 == 0 { try Task.checkCancellation() }
+
+                guard offset + 36 <= bulkBufferSize else { return false }
+                let entry = buffer + offset
+                let length = Int(entry.loadUnaligned(fromByteOffset: 0, as: UInt32.self))
+                guard length >= 36, offset + length <= bulkBufferSize else { return false }
+
+                let returnedFile = entry.loadUnaligned(fromByteOffset: 16, as: UInt32.self)
+                let nameOffset = Int(entry.loadUnaligned(fromByteOffset: nameReference, as: Int32.self))
+                let nameLength = Int(entry.loadUnaligned(fromByteOffset: nameReference + 4, as: UInt32.self))
+                let objectType = entry.loadUnaligned(fromByteOffset: nameReference + 8, as: UInt32.self)
+                let nameStart = nameReference + nameOffset
+                guard nameOffset >= 0, nameLength >= 1,
+                      nameStart >= 0, nameStart + nameLength <= length else { return false }
+                let namePointer = (entry + nameStart).assumingMemoryBound(to: CChar.self)
+                guard namePointer[nameLength - 1] == 0 else { return false }
+
+                var attributes = nameReference + 8 + 4
+
+                switch objectType {
+                case fileType:
+                    var allocation: Int64 = -1
+                    var links: UInt32 = 1
+                    if returnedFile & linkCountBit != 0 {
+                        guard attributes + 4 <= length else { return false }
+                        links = entry.loadUnaligned(fromByteOffset: attributes, as: UInt32.self)
+                        attributes += 4
+                        if attributes % 8 != 0 { attributes += 4 }
+                    }
+                    if returnedFile & allocSizeBit != 0, attributes + 8 <= length {
+                        allocation = entry.loadUnaligned(fromByteOffset: attributes, as: Int64.self)
+                    }
+                    if links > 1 || allocation < 0 {
+                        var info = stat()
+                        guard fstatat(fd, namePointer, &info, AT_SYMLINK_NOFOLLOW) == 0 else {
+                            state.incomplete = true
+                            offset += length
+                            continue
+                        }
+                        if links > 1, !state.hardLinks.insert(UInt64(info.st_ino)).inserted {
+                            offset += length
+                            continue
+                        }
+                        if allocation < 0 {
+                            allocation = Int64(info.st_blocks) * 512
+                        }
+                    }
+                    state.total += max(0, allocation)
+                    state.counted += 1
+
+                case directoryType:
+                    let name = String(cString: namePointer)
+                    if name != ".", name != ".." {
+                        var info = stat()
+                        guard fstatat(fd, namePointer, &info, AT_SYMLINK_NOFOLLOW) == 0 else {
+                            state.incomplete = true
+                            offset += length
+                            continue
+                        }
+                        if info.st_dev == state.rootDevice,
+                           state.visitedDirectories.insert(UInt64(info.st_ino)).inserted {
+                            children.append(directory == "/" ? "/" + name : directory + "/" + name)
+                        }
+                    }
+
+                default:
+                    break
+                }
+
+                offset += length
+            }
+        }
+        return true
     }
 
     /// Sizes many items concurrently, reporting each as it finishes. Cancellable.
