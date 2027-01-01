@@ -18,6 +18,17 @@ struct StorageView: View {
                 .pickerStyle(.menu)
                 .frame(maxWidth: 170)
                 Spacer()
+                if let groups = model.storage, !groups.isEmpty {
+                    let report = ScanReport.storage(groups)
+                    Menu("Export Overview…") {
+                        Button("JSON…") { ReportExporter.export(report, preferred: .json, model: model) }
+                        Button("CSV…") { ReportExporter.export(report, preferred: .csv, model: model) }
+                        Divider()
+                        Button("Copy Redacted Report") { ReportExporter.copyRedacted(report, model: model) }
+                    }
+                    .fixedSize()
+                    .help("Export the storage overview as a local JSON or CSV file")
+                }
                 Button("Scan") { model.loadStorage() }
                     .disabled(model.scanningStorage)
                 if model.scanningStorage { ProgressView().controlSize(.small) }

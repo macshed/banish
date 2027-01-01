@@ -154,6 +154,11 @@ struct CandidateRow: View {
                 Button("Protect from Removal") { model.protect(item.url) }
             }
             Button("Explain This Item") { model.explaining = item }
+            Divider()
+            Button("Copy Path") { Clipboard.copy(item.url.path) }
+            Button("Copy Name") { Clipboard.copy(item.url.lastPathComponent) }
+            Button("Copy Size") { Clipboard.copy(formattedBytes(item.bytes)) }
+            Divider()
             Button("Show in Finder") { model.reveal(item.url) }
         }
     }
@@ -178,7 +183,9 @@ struct RemoveBar: View {
                 Text(verbatim: summary)
                     .fontWeight(.medium)
                     .monospacedDigit()
-                Text(String(localized: "Goes to the Trash. You can put it back."))
+                Text(model.dryRun
+                     ? String(localized: "Dry run: nothing will be moved.")
+                     : String(localized: "Goes to the Trash. You can put it back."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -188,7 +195,7 @@ struct RemoveBar: View {
                 .buttonStyle(.borderedProminent)
                 .tint(.red)
                 .controlSize(.large)
-                .disabled(plan.isEmpty || model.busy || model.quitting || model.loading)
+                .disabled(model.dryRun || plan.isEmpty || model.busy || model.quitting || model.loading)
         }
         .padding(14)
         .background(.bar)

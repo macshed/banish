@@ -14,6 +14,17 @@ struct LeftoversView: View {
                         .textFieldStyle(.roundedBorder)
                         .frame(maxWidth: 240)
                     Spacer()
+                    if let result = model.leftovers, !result.candidates.isEmpty {
+                        let report = ScanReport.leftovers(result)
+                        Menu("Export Leftovers…") {
+                            Button("JSON…") { ReportExporter.export(report, preferred: .json, model: model) }
+                            Button("CSV…") { ReportExporter.export(report, preferred: .csv, model: model) }
+                            Divider()
+                            Button("Copy Redacted Report") { ReportExporter.copyRedacted(report, model: model) }
+                        }
+                        .fixedSize()
+                        .help("Export the leftovers list as a local JSON or CSV file")
+                    }
                     Button("Scan Again") {
                         if model.lastRemoval?.items.first?.source == .orphan { model.lastRemoval = nil }
                         model.refresh()
@@ -361,6 +372,7 @@ struct HistoryRow: View {
                         .lineLimit(1)
                 }
                 Spacer()
+                ReportExportMenu(report: ScanReport.historyEntry(entry), label: "Export Report…")
                 if entry.movedCount > 0 {
                     Menu {
                         Button("Put Back All") { model.putBack(entry.id) }

@@ -58,6 +58,7 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 - **Finds more leftovers**: cookies (`~/Library/Cookies`), Application Scripts and
   date-stamped crash/diagnostic reports named for the app, alongside caches, logs,
   preferences, saved state and web data.
+- **Reports and dry run**: export an app scan, dry-run plan, removal, storage overview or leftovers as JSON, CSV or self-contained HTML, or copy a redacted JSON with home paths replaced by `~`; turn on **Dry run** to inspect and export without moving anything; filter and sort the file list; and see dates, ownership, permissions and a masked text preview in Explain.
 - **Read-only Storage overview**: see how much space each top-level folder takes in the approved
   Library and application folders, grouped by category, sortable and searchable. Nothing can be
   removed from this view: use Apps or Leftovers for that.
