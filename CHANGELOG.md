@@ -13,6 +13,9 @@
   restores the whole batch.
 - App sizes are cached between launches in `size-cache.json` (bounded, validated by app
   identity) so the app list shows sizes immediately while they refresh in the background.
+- Size measurement uses `getattrlistbulk`: one syscall batch per directory instead of a stat
+  for every file, with a `fstatat` only for hard links or missing attributes. Hard-link
+  deduplication, never following symlinks, never crossing volumes and cancellation are kept.
 - Trash watcher: an app moved to the Trash in Finder is noticed and offered a leftovers check
   (nothing preselected; Banish's own moves are ignored). Without Full Disk Access the Trash
   cannot be listed, so the watcher stays quiet.
