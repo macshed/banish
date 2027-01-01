@@ -64,15 +64,17 @@ final class AppModel: ObservableObject {
 
     let policy: PathPolicy
     private let operations: OperationCoordinator
+    private let notifier: RemovalNotifying
     private var scanTask: Task<Void, Never>?
     private var sizeTask: Task<Void, Never>?
     private var loadTask: Task<Void, Never>?
     private var leftoversTask: Task<Void, Never>?
     private var started = false
 
-    init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil) {
+    init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil, notifier: RemovalNotifying? = nil) {
         self.policy = policy
         self.operations = operations ?? OperationCoordinator(policy: policy, isKnownApp: Self.isKnownApp)
+        self.notifier = notifier ?? (Bundle.main.bundleIdentifier == nil ? NoopNotifier() : UserNotificationPoster())
     }
 
     private nonisolated static let isKnownApp: @Sendable (String) -> Bool = { id in
@@ -364,11 +366,15 @@ final class AppModel: ObservableObject {
                 message = error.localizedDescription
             }
             busy = false
-            if done != nil {
+            if let done {
                 if let app = request.app, selectedPath == app.url.path { selectedPath = nil }
                 lastRemoval = done
                 leftoverIDs = []
                 leftoverSearch = ""
+                if let notice = RemovalNoticeBuilder.make(
+                    appName: request.app?.name, movedCount: done.movedCount, movedBytes: done.movedBytes) {
+                    notifier.postRemoval(notice)
+                }
             }
             reload()
         }
@@ -418,6 +424,11 @@ final class AppModel: ObservableObject {
             editor.undoManager?.undo()
             return
         }
+        putBackLast()
+    }
+
+    /// Puts back the most recent removal without the text-editing check, for the menu bar.
+    func putBackLast() {
         if let entry = history.first(where: { $0.movedCount > 0 }) { putBack(entry.id) }
     }
 
