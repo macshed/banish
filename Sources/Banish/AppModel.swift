@@ -69,7 +69,7 @@ final class AppModel: ObservableObject {
         self.operations = operations ?? OperationCoordinator(policy: policy, isKnownApp: Self.isKnownApp)
     }
 
-    private nonisolated static func isKnownApp(_ id: String) -> Bool {
+    private nonisolated static let isKnownApp: @Sendable (String) -> Bool = { id in
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) else { return false }
         return !url.pathComponents.contains(".Trash") && !url.pathComponents.contains(".Trashes")
     }
