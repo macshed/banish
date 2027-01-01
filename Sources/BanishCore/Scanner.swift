@@ -220,6 +220,26 @@ public struct FootprintScanner: Sendable {
                         }
                     }
 
+                    // A container's folder name is not proof of ownership: check its metadata.
+                    if [.containers, .groups].contains(category), let current = match {
+                        let stored = ContainerMetadata.identifier(of: url)
+                        if stored?.caseInsensitiveCompare(name) != .orderedSame {
+                            match = Match(
+                                confidence: current.confidence,
+                                eligibility: .blocked,
+                                reason: stored.map {
+                                    "The container metadata says it belongs to \($0), not \(name), so it stays."
+                                } ?? "Banish could not verify who owns this container. Grant Full Disk Access in Settings to check it."
+                            )
+                        } else if category == .containers {
+                            match = Match(
+                                confidence: current.confidence,
+                                eligibility: current.eligibility,
+                                reason: "Container metadata names the app. May hold your settings or data."
+                            )
+                        }
+                    }
+
                     if let other = duplicate, let current = match {
                         match = Match(
                             confidence: current.confidence, eligibility: .blocked,

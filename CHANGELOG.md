@@ -21,6 +21,9 @@
 
 ### Fixed
 
+- Verify container and group-container ownership from containermanagerd's metadata
+  (`MCMMetadataIdentifier` in `.com.apple.containermanagerd.metadata.plist` or `Container.plist`)
+  instead of trusting the folder name; a missing or different identifier keeps the container.
 - Pin every item with an open file descriptor and move that object by inode, so swapping a file
   at the same path between the check and the move can never trash or rename the wrong thing.
   Put Back still never overwrites.
