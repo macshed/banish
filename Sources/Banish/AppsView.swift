@@ -247,6 +247,9 @@ struct AppDetail: View {
                             Button("Full Disk Access…") { model.openFullDiskAccess() }
                         }
                     }
+                    if let cask = model.brewCasks[app.url.path] {
+                        Banner(text: homebrewNote(cask), symbol: "shippingbox")
+                    }
                     ForEach(scan.notes, id: \.self) { Banner(text: $0, symbol: "info.circle") }
                     ForEach(model.displayedCandidates) { item in
                         CandidateRow(item: item, selection: $model.selectedIDs, title: item.category.rawValue)
@@ -282,6 +285,9 @@ struct AppDetail: View {
         if let os = app.minimumOS { parts.append(String(format: String(localized: "macOS %@+"), os)) }
         parts.append(app.signature ?? String(localized: "Not signed"))
         if app.sandboxed { parts.append(String(localized: "Sandboxed")) }
+        if app.isHomebrew || model.brewCasks[app.url.path] != nil {
+            parts.append(String(localized: "Homebrew"))
+        }
         return parts.joined(separator: " · ")
     }
 
@@ -395,6 +401,12 @@ struct AppDetail: View {
         return lines.joined(separator: "\n")
     }
 
+    private func homebrewNote(_ cask: BrewCask) -> String {
+        String(
+            format: String(localized: "Installed with Homebrew (cask %@ %@). To update or remove with Homebrew, use `brew` in Terminal; Banish only moves files to the Trash."),
+            cask.token, cask.version)
+    }
+
     /// The app, then what is ticked by default, then the rest, then what stays.
     private func order(_ item: Candidate) -> Int {
         if item.category == .application { return 0 }
@@ -499,6 +511,10 @@ struct AppDetail: View {
                                 .controlSize(.small)
                                 .help("Keep this app out of every removal, including batch removal")
                         }
+                        Button("Background Items…") { model.openBackgroundItems(for: app) }
+                            .controlSize(.small)
+                            .disabled(model.busy || model.quitting)
+                            .help("List login items, launch agents and helpers owned by this app (read-only)")
                     }
                     Button("Show in Finder") { model.reveal(app.url) }
                         .controlSize(.small)

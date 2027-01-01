@@ -54,6 +54,17 @@
   permissions, folder contents count and first names), **Show in Finder**, and a redacted
   read-only preview of small plist, JSON and plain-text files (password/token/secret/key/
   credential values masked). Right-click any file row to copy its path, name or size.
+- Read-only Homebrew awareness: `BrewInventory` reads Caskroom metadata from `/opt/homebrew`,
+  `/usr/local`, `HOMEBREW_PREFIX` or injected roots (no `brew` subprocess ever runs), maps casks
+  and receipts to app paths, flags stale casks and broken app symlinks, and exposes
+  `homebrewAppPaths(policy:)`. Homebrew-managed apps are marked **Homebrew** in their facts with a
+  note naming the cask and version and pointing to `brew` in Terminal for updates/removal.
+- Read-only Background Items sheet: **Background Items…** in the Apps detail header (and Go menu)
+  lists the selected app's or the whole Mac's login items, launch agents, launch daemons,
+  privileged helpers and app-bundled helpers (`Contents/Library/LoginItems`, `Contents/XPCServices`,
+  `Contents/Helpers`), with owner, location, running state for user launch agents (one read-only
+  `launchctl list` call), plain-English purpose, Show in Finder and Open Login Items Settings.
+  `/Library` items require an administrator and are left in place; nothing is removed or unloaded.
 - English and Spanish UI strings in `Sources/Banish/Resources/Localizable.xcstrings` (String
   Catalog, 233 keys, checked by `Scripts/check-localization.py`); `Scripts/build-app.sh` copies
   the compiled `en.lproj`/`es.lproj` into `Banish.app`.

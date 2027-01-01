@@ -105,6 +105,10 @@ final class AppModel: ObservableObject {
     @Published var inventoryWarnings: [String] = []
     /// Apps Spotlight knows outside the Applications folders (never removable here).
     @Published private(set) var externalAppCount = 0
+    /// Homebrew casks keyed by the installed app's path (read-only Caskroom metadata).
+    @Published private(set) var brewCasks: [String: BrewCask] = [:]
+    /// Sheet request for the read-only background items list.
+    @Published var backgroundRequest: BackgroundSheetRequest?
 
     @Published var selectedPath: String? {
         didSet {
@@ -593,18 +597,28 @@ final class AppModel: ObservableObject {
 
         loadTask = Task {
             let work = Task.detached(priority: .userInitiated) {
-                try AppDiscovery(policy: policy).load()
+                let result = try AppDiscovery(policy: policy).load()
+                let brew = BrewInventory.scan(applicationRoots: policy.applicationRoots)
+                let casks = result.apps.reduce(into: [String: BrewCask]()) { found, app in
+                    guard !app.protected, let cask = brew.cask(for: app) else { return }
+                    found[app.url.path] = cask
+                }
+                return (result, casks)
             }
             do {
-                let result = try await withTaskCancellationHandler {
+                let loaded = try await withTaskCancellationHandler {
                     try await work.value
                 } onCancel: {
                     work.cancel()
                 }
+                let result = loaded.0
+                let casks = loaded.1
                 guard !Task.isCancelled else { return }
                 let old = Dictionary(apps.map { ($0.url.path, $0) }, uniquingKeysWith: { a, _ in a })
+                brewCasks = casks
                 apps = result.apps.map {
                     var app = $0
+                    app.isHomebrew = casks[app.url.path] != nil
                     if let previous = old[app.url.path], previous.identity == app.identity {
                         app.bytes = previous.bytes
                     }
@@ -1461,6 +1475,13 @@ final class AppModel: ObservableObject {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
             NSWorkspace.shared.open(url)
         }
+    }
+
+    // MARK: - Background items (read-only)
+
+    func openBackgroundItems(for app: InstalledApp?) {
+        guard !busy, !quitting else { return }
+        backgroundRequest = BackgroundSheetRequest(app: app)
     }
 
     func reveal(_ url: URL) {
