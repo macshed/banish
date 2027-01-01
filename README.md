@@ -77,6 +77,7 @@ Needs a Swift 6 toolchain (Xcode 16+ or the Command Line Tools).
 ```bash
 swift test
 ./Scripts/build-app.sh                 # tests, release build, icon, dist/Banish.app, banish-cli, DMG + sha256
+./Scripts/qa.sh                        # automated checks; the manual walkthrough is in QA.md
 BANISH_RENDER=docs/images swift run Banish   # redraw the screenshots from fake apps
 swift run banish-cli scan "Blender"    # read-only CLI (list, scan, leftovers, history, --json)
 ```
