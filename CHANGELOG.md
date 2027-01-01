@@ -19,6 +19,9 @@
 
 ### Fixed
 
+- Pin every item with an open file descriptor and move that object by inode, so swapping a file
+  at the same path between the check and the move can never trash or rename the wrong thing.
+  Put Back still never overwrites.
 - Recover items renamed by the Trash if Banish quits before saving their new paths.
 - Recheck installed apps before moving leftovers and keep files an app may now use.
 - Move the exact selection shown in the confirmation, including after waiting for an app to quit.

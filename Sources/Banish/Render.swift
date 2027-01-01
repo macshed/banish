@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 import BanishCore
+import Darwin
 
 /// `BANISH_RENDER=<folder> swift run Banish` writes screenshots of a fake Mac.
 /// It uses its own temp home and Trash, and never shows a window.
@@ -10,9 +11,11 @@ enum Render {
         let directory: URL
         func folder(for original: URL) throws -> URL { directory }
         func trash(_ url: URL) throws -> URL {
-            var target = directory.appendingPathComponent(url.lastPathComponent)
+            // Banish passes a pinned inode path; read the object's real name from it.
+            let source = FileSafety.linkedPath(of: url) ?? url
+            var target = directory.appendingPathComponent(source.lastPathComponent)
             if FileManager.default.fileExists(atPath: target.path) {
-                target = directory.appendingPathComponent(UUID().uuidString + url.lastPathComponent)
+                target = directory.appendingPathComponent(UUID().uuidString + source.lastPathComponent)
             }
             try FileManager.default.moveItem(at: url, to: target)
             return target
