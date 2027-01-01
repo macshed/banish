@@ -4,6 +4,8 @@
 
 ### Added
 
+- `QA.md`: a manual QA walkthrough (real Trash, GUI, accessibility, packaging) with every
+  human-only step marked NOT verified, and `./Scripts/qa.sh` for the automated half.
 - App facts in the detail header: architecture (Apple silicon, Intel, Universal), minimum macOS,
   signature (Signed, Ad-hoc signed, Not signed) and whether the app is sandboxed.
 - `banish-cli` read-only companion: `list`, `scan <app>`, `leftovers`, `history`, with `--json`.
