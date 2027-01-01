@@ -1,0 +1,86 @@
+name: Nightly maintenance
+
+on:
+  schedule:
+    # Fixed Mountain Standard Time (UTC−07:00), including summer.
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      audit_only:
+        description: Run checks and audit without merging or publishing
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-maintenance
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.ref_name == github.event.repository.default_branch && !github.event.repository.private
+    runs-on: macos-15-intel
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Native fixture tests and package checks
+        run: ARCHS="arm64 x86_64" ./Scripts/qa.sh
+      - name: Report CLI timing and peak memory
+        run: |
+          echo '## Banish CLI performance' >> "$GITHUB_STEP_SUMMARY"
+          PERF_SKIP_TESTS=1 PERF_SKIP_BUILD=1 ./Scripts/perf.sh | sed 's/^/    /' | tee -a "$GITHUB_STEP_SUMMARY"
+
+  audit:
+    if: github.ref_name == github.event.repository.default_branch && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      checks: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install pinned OpenCode
+        run: npm install --prefix "$RUNNER_TEMP/opencode" --no-audit --no-fund @opencode/cli@2.7.0
+      - name: Audit public source and PR checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          python3 .github/nightly-audit.py "$RUNNER_TEMP/opencode/node_modules/.bin/opencode" "$RUNNER_TEMP/audit"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: nightly-audit
+          path: ${{ runner.temp }}/audit/
+          retention-days: 7
+
+  delivery:
+    needs: [checks, audit]
+    if: github.event_name == 'schedule' || inputs.audit_only == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Merge eligible PR and dispatch prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python3 .github/nightly-delivery.py
