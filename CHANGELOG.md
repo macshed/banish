@@ -8,6 +8,28 @@
   ⌘I App Information (with Copy Info / Bundle ID / Path), ⌘⇧R rescan selected app, ⌘⇧F reveal
   in Finder, ⌘⇧C copy app path. Fixed the batch **Select…** button staying in English under other
   languages (now es/de/fr/ja too).
+- **AI Models** tab in Storage (read-only): detects Ollama (`~/.ollama/models`), LM Studio
+  (`~/.lmstudio/models`, `~/.cache/lm-studio/models`), Jan, GPT4All, Hugging Face (`~/.cache/huggingface/hub`,
+  MLX repos classified by name), the MLX cache and loose `.gguf` files only inside those folders (plus
+  optional `banish.modelDirectories` defaults), with allocated sizes, incomplete downloads
+  (`.part`/`.download`/`.tmp`/`-partial`/incomplete markers), duplicate name+size files across groups
+  and `usedBy` attribution from installed Ollama / LM Studio / Jan / GPT4All or the shared Hugging
+  Face / MLX label. Nothing is ticked or removed; model weights are never touched, and removing an AI
+  app never offers model folders as leftovers.
+- **Developer Data** tab in Storage (read-only): `DeveloperData` + `AppProfiles` list sizes and notes
+  for JetBrains IDEs, VS Code / Cursor / Windsurf (including `~/.vscode`-style extensions), Xcode
+  DerivedData / Archives / CoreSimulator devices, Android Studio, Docker, OrbStack, VMware, Unity,
+  Epic / Unreal, Steam and Discord, Slack, Teams, Zoom, Spotify, Dropbox, OneDrive, Google Drive,
+  Notion, Figma and Obsidian. Every entry has `removable == false`; Parallels and anything under
+  Documents, Desktop, Downloads, iCloud Drive or CloudStorage are never read or listed.
+- Hardening: `PathPolicy.isNeverRemovablePath` now also refuses `~/Library/Developer`,
+  `~/Library/CloudStorage`, `~/Library/Application Support/Steam`, `~/.vscode`, `~/.cache`,
+  `~/.ollama`, `~/.lmstudio`, `~/jan` and `~/.orbstack`; `PathPolicy.containsProtectedContent`
+  (direct children only, at most 200 entries, symlinks not followed) makes `FootprintScanner` report
+  a matched folder holding `.git`, `.env`, `id_rsa*`, `*.p12`, `*.mobileprovision`, `*.pem` or
+  `*.key` as **Kept** ("Contains protected files (.git, keys or credentials), so it stays.").
+- Storage's new tabs add 28 UI keys to `Localizable.xcstrings` with es, de, fr and ja translations
+  (catalog now 261 keys, checked by `Scripts/check-localization.py`).
 - Protected items: right-click a candidate in Apps, Leftovers or cache cleanup (or use **Protect
   App** in the app header / right-click an app) to keep it — and anything inside a protected
   folder — out of every removal, Put Back and leftover cleanup. The list lives in

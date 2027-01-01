@@ -303,6 +303,15 @@ public struct FootprintScanner: Sendable {
                         )
                     }
 
+                    // Source repos, env files, signing material and keys keep the folder.
+                    if let current = match, current.eligibility != .blocked,
+                       policy.containsProtectedContent(url) {
+                        match = Match(
+                            confidence: current.confidence, eligibility: .blocked,
+                            reason: "Contains protected files (.git, keys or credentials), so it stays."
+                        )
+                    }
+
                     // A launch agent that runs a program inside this bundle is certainly its own.
                     if category == .launchAgents, name.hasSuffix(".plist"),
                        !PathPolicy.isProtectedName(name),

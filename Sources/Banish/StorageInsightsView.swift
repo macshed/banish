@@ -5,6 +5,8 @@ enum StorageSection: String, CaseIterable, Identifiable {
     case folders = "Folders"
     case insights = "Insights"
     case relationships = "Relationships"
+    case models = "AI Models"
+    case developer = "Developer Data"
 
     var id: Self { self }
 
@@ -13,6 +15,8 @@ enum StorageSection: String, CaseIterable, Identifiable {
         case .folders: String(localized: "Folders")
         case .insights: String(localized: "Insights")
         case .relationships: String(localized: "Relationships")
+        case .models: String(localized: "AI Models")
+        case .developer: String(localized: "Developer Data")
         }
     }
 }
