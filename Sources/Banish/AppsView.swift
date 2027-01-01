@@ -45,10 +45,13 @@ struct AppsView: View {
                 }
             }
 
-            Text("\(apps.count) apps. macOS’s own apps are hidden.")
+            Text("\(apps.count) apps. macOS’s own apps are hidden." +
+                 (model.externalAppCount > 0
+                  ? " \(model.externalAppCount) outside the Applications folders are known." : ""))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .padding(.bottom, 8)
+                .help("Apps elsewhere on this Mac, found from Spotlight metadata. They are never removed here, and their data stays out of Leftovers.")
         }
         .padding(.horizontal, 10)
         .padding(.top, 10)

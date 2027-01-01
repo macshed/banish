@@ -33,7 +33,8 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
   and items in `/Library` that need an administrator are listed as notes and left alone.
 - **Finds leftovers** of apps that are already gone. Nothing there is ticked for you. Search
   them, group them by bundle ID or developer, sort by largest or name, and reveal kept items
-  when you want to see what was left alone and why.
+  when you want to see what was left alone and why. Apps installed outside the Applications
+  folders are found through Spotlight metadata, so their data is never offered as a leftover.
 - **Clears caches and logs without uninstalling**: on any app, **Clear Caches & Logs…** offers
   only caches and logs named exactly for that app (or its own helpers), ticks nothing for you,
   refuses while the app is running, records the move in History and can be put back.

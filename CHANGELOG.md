@@ -4,6 +4,9 @@
 
 ### Added
 
+- Spotlight metadata inventory of apps outside `/Applications` and `~/Applications`: their
+  bundle IDs are known to Leftovers (and its removal recheck) so their data is never offered as
+  a leftover. The Apps footer shows how many were found; nothing is removed from there.
 - Clear caches and logs for an app that stays installed: exact identifiers only, nothing
   preselected, running apps blocked, recorded in History with Put Back.
 - Read-only Storage overview (Apps / Leftovers / History / Storage): measures the approved

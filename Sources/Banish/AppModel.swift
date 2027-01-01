@@ -45,6 +45,8 @@ final class AppModel: ObservableObject {
     @Published var sort: AppSort = .size
     @Published var loading = false
     @Published var inventoryWarnings: [String] = []
+    /// Apps Spotlight knows outside the Applications folders (never removable here).
+    @Published private(set) var externalAppCount = 0
 
     @Published var selectedPath: String? {
         didSet {
@@ -105,6 +107,7 @@ final class AppModel: ObservableObject {
     private var leftoversTask: Task<Void, Never>?
     private var cacheTask: Task<Void, Never>?
     private var storageTask: Task<Void, Never>?
+    private var spotlightTask: Task<Void, Never>?
     private var started = false
 
     init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil, notifier: RemovalNotifying? = nil) {
@@ -114,6 +117,7 @@ final class AppModel: ObservableObject {
     }
 
     private nonisolated static let isKnownApp: @Sendable (String) -> Bool = { id in
+        if ExternalApps.shared.contains(id) { return true }
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) else { return false }
         return !url.pathComponents.contains(".Trash") && !url.pathComponents.contains(".Trashes")
     }
@@ -279,6 +283,7 @@ final class AppModel: ObservableObject {
                 // Rescan the open app too, so "changed since the scan" has a way out.
                 if selectedApp == nil { selectedPath = nil } else { inspect() }
                 measureSizes()
+                refreshExternalApps()
             } catch {
                 guard !Task.isCancelled else { return }
                 message = error.localizedDescription
@@ -288,6 +293,18 @@ final class AppModel: ObservableObject {
         }
         if tab == .leftovers || leftovers != nil || scanningLeftovers { loadLeftovers() }
         if tab == .storage || storage != nil || scanningStorage { loadStorage() }
+    }
+
+    /// Apps outside the Applications folders, found through Spotlight metadata
+    /// only. Their bundle IDs keep their data from being offered as leftovers.
+    private func refreshExternalApps() {
+        spotlightTask?.cancel()
+        let policy = policy
+        spotlightTask = Task { [weak self] in
+            let ids = await SpotlightApps.refresh(policy: policy)
+            guard !Task.isCancelled else { return }
+            self?.externalAppCount = ids.count
+        }
     }
 
     private func measureSizes() {
@@ -616,6 +633,7 @@ final class AppModel: ObservableObject {
 
         leftoversTask = Task {
             await pending?.value
+            await spotlightTask?.value
             guard !Task.isCancelled else { return }
 
             let records = try? await operations.history()
