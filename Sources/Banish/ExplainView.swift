@@ -42,6 +42,7 @@ struct ExplainView: View {
         case .orphan: return "Leftovers scan"
         case .storage: return "Storage explorer (0.1 history)"
         case .junk: return "Junk scan (0.1 history)"
+        case .cacheCleanup: return "Caches & logs cleanup"
         }
     }
 

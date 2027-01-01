@@ -34,6 +34,9 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 - **Finds leftovers** of apps that are already gone. Nothing there is ticked for you. Search
   them, group them by bundle ID or developer, sort by largest or name, and reveal kept items
   when you want to see what was left alone and why.
+- **Clears caches and logs without uninstalling**: on any app, **Clear Caches & Logs…** offers
+  only caches and logs named exactly for that app (or its own helpers), ticks nothing for you,
+  refuses while the app is running, records the move in History and can be put back.
 - **Read-only Storage overview**: see how much space each top-level folder takes in the approved
   Library and application folders, grouped by category, sortable and searchable. Nothing can be
   removed from this view: use Apps or Leftovers for that.
