@@ -4,6 +4,10 @@
 
 ### Added
 
+- Put Back for legacy 0.1 Storage and Junk Cleanup records across the folders those tools used
+  (Caches, Logs, Preferences including ByHost, Application Support, Saved Application State,
+  HTTPStorages, WebKit). Anything that cannot be restored is reported with a clear reason, and
+  an original folder that no longer exists is named instead of failing silently.
 - `QA.md`: a manual QA walkthrough (real Trash, GUI, accessibility, packaging) with every
   human-only step marked NOT verified, and `./Scripts/qa.sh` for the automated half.
 - App facts in the detail header: architecture (Apple silicon, Intel, Universal), minimum macOS,
