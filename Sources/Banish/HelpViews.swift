@@ -67,7 +67,7 @@ struct HelpView: View {
             "Restoration only works while the item is still identifiable in the Trash."
         ]),
         ("Shortcuts", [
-            "⌘O Open App · ⌘F Search · ⌘1/2/3 Apps, Leftovers, History",
+            "⌘O Open App · ⌘F Search · ⌘1/2/3/4 Apps, Leftovers, History, Storage",
             "⌘⌫ Move to Trash · ⌘Z Put Back last removal · ⌘R Refresh · ⌘/ this help"
         ])
     ]
