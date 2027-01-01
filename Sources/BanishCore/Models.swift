@@ -86,6 +86,10 @@ public struct InstalledApp: Identifiable, Sendable {
     public let helperIDs: Set<String>
     public let names: Set<String>
     public let lastUsed: Date?
+    public var architectures: String? = nil
+    public var minimumOS: String? = nil
+    public var signature: String? = nil
+    public var sandboxed: Bool = false
 }
 
 public struct Candidate: Identifiable, Sendable {

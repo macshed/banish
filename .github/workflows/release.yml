@@ -28,7 +28,7 @@ jobs:
           # A suffix such as -beta.1 makes a pre-release that is never "Latest".
           FLAGS=()
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then FLAGS+=(--prerelease --latest=false); fi
-          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.sha256 \
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/*.dmg dist/*.sha256 \
             --verify-tag --title "Banish ${GITHUB_REF_NAME#v}" --generate-notes \
             --notes "Not notarized: after the first blocked launch, choose Open Anyway in System Settings > Privacy & Security." \
             ${FLAGS[@]+"${FLAGS[@]}"}

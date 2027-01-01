@@ -45,5 +45,26 @@ codesign \
 
 codesign --verify --strict --verbose=2 "$APP"
 
+# The read-only command line companion, built alongside the app.
+if [ -f "$BIN/banish-cli" ]; then
+    cp "$BIN/banish-cli" "dist/banish-cli"
+    chmod +x "dist/banish-cli"
+    echo "Copied dist/banish-cli (read-only: list, scan, leftovers, history)."
+fi
+
+# DMG=0 skips the disk image.
+if [ "${DMG:-1}" != "0" ]; then
+    VERSION_NAME="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")"
+    STAGE=".build/dmg"
+    DMG_PATH="dist/Banish-$VERSION_NAME.dmg"
+    rm -rf "$STAGE" "$DMG_PATH" "$DMG_PATH.sha256"
+    mkdir -p "$STAGE"
+    cp -R "$APP" "$STAGE/Banish.app"
+    ln -s /Applications "$STAGE/Applications"
+    hdiutil create -volname "Banish" -srcfolder "$STAGE" -ov -format UDZO "$DMG_PATH" >/dev/null
+    (cd dist && shasum -a 256 "Banish-$VERSION_NAME.dmg" > "Banish-$VERSION_NAME.dmg.sha256")
+    echo "Built $DMG_PATH and its .sha256"
+fi
+
 echo ""
 echo "Built $(pwd)/$APP (ad-hoc signed, not notarized)."

@@ -50,6 +50,10 @@ let package = Package(
         .executable(
             name: "Banish",
             targets: ["Banish"]
+        ),
+        .executable(
+            name: "banish-cli",
+            targets: ["BanishCLI"]
         )
     ],
     targets: [
@@ -58,6 +62,10 @@ let package = Package(
         ),
         .executableTarget(
             name: "Banish",
+            dependencies: ["BanishCore"]
+        ),
+        .executableTarget(
+            name: "BanishCLI",
             dependencies: ["BanishCore"]
         ),
         .testTarget(

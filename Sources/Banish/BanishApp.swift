@@ -44,6 +44,10 @@ struct BanishApp: App {
                 Button("Move to Trash…") { model.removeShortcut() }
                     .keyboardShortcut(.delete, modifiers: .command)
             }
+            CommandGroup(replacing: .help) {
+                Button("How Banish Decides") { model.showHelp = true }
+                    .keyboardShortcut("/", modifiers: .command)
+            }
         }
 
         Settings {
@@ -78,6 +82,8 @@ struct RootView: View {
             }
         }
         .background(Color(nsColor: .windowBackgroundColor))
+        .sheet(isPresented: $model.showWelcome) { WelcomeView().environmentObject(model) }
+        .sheet(isPresented: $model.showHelp) { HelpView().environmentObject(model) }
         .dropDestination(for: URL.self) { urls, _ in
             guard let app = urls.first(where: { $0.pathExtension.lowercased() == "app" }) else { return false }
             model.open(app)
@@ -132,9 +138,23 @@ struct SettingsView: View {
                 Button("Show Banish in Finder") { model.reveal(Bundle.main.bundleURL) }
             }
             Divider()
+            HStack {
+                Button("How Banish Decides") { model.showHelp = true }
+                Button("Releases & Updates") {
+                    // Opens the releases page in the browser; Banish itself never uses the network.
+                    if let url = URL(string: "https://github.com/macshed/banish/releases") {
+                        NSWorkspace.shared.open(url)
+                    }
+                }
+            }
+            Text("Updates are installed by downloading the next release; Banish does not update itself.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Divider()
             Text("Banish \(version). Free and open source. No accounts, tracking or network access. Nothing is permanently deleted.")
                 .fixedSize(horizontal: false, vertical: true)
-            Text("History: ~/Library/Application Support/Banish/history.json")
+            Text("History: ~/Library/Application Support/Banish/history.json (backup: history.backup.json)")
                 .font(.caption.monospaced())
                 .foregroundStyle(.secondary)
                 .textSelection(.enabled)

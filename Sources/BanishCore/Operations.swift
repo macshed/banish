@@ -88,13 +88,29 @@ public actor OperationCoordinator {
     private func loadIfNeeded() throws {
         guard !loaded else { return }
 
+        var data: Data?
         do {
             try FileSafety.verifyAncestors(of: historyURL)
             _ = try FileSafety.identity(historyURL)
-            entries = try JSONDecoder().decode(
-                [HistoryEntry].self, from: Data(contentsOf: historyURL)
-            )
+            data = try Data(contentsOf: historyURL)
         } catch let error as POSIXError where error.code == .ENOENT {
+            data = nil
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+            data = nil
+        }
+
+        if let data {
+            do {
+                entries = try JSONDecoder().decode([HistoryEntry].self, from: data)
+            } catch {
+                // The history file is damaged: fall back to the last readable copy.
+                // If that is missing too, the error propagates and nothing moves.
+                entries = try JSONDecoder().decode(
+                    [HistoryEntry].self, from: Data(contentsOf: backupURL)
+                )
+                try save()
+            }
+        } else {
             entries = []
         }
 
@@ -203,12 +219,29 @@ public actor OperationCoordinator {
 
         let data = try encoder.encode(entries)
 
+        // Keep the last readable copy so a damaged history file never loses Put Back records.
+        let previous = (try? Data(contentsOf: historyURL)).flatMap {
+            (try? JSONDecoder().decode([HistoryEntry].self, from: $0)) != nil ? $0 : nil
+        }
+
         try data.write(to: historyURL, options: .atomic)
 
         try fm.setAttributes(
             [.posixPermissions: 0o600],
             ofItemAtPath: historyURL.path
         )
+
+        if let previous, !previous.isEmpty {
+            try? previous.write(to: backupURL, options: .atomic)
+            try? fm.setAttributes(
+                [.posixPermissions: 0o600],
+                ofItemAtPath: backupURL.path
+            )
+        }
+    }
+
+    private var backupURL: URL {
+        historyURL.deletingLastPathComponent().appendingPathComponent("history.backup.json")
     }
 
     public func history() throws -> [HistoryEntry] {
