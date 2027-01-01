@@ -35,7 +35,7 @@ for bundle in "$BIN"/*.bundle; do
     done
 done
 
-# VERSION=0.2.0 overrides the number in Info.plist (the release workflow sets it from the tag).
+# VERSION=0.3.0 overrides the number in Info.plist (the release workflow sets it from the tag).
 if [ -n "${VERSION:-}" ]; then
     /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $VERSION" "$APP/Contents/Info.plist"
 fi

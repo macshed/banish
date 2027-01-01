@@ -419,6 +419,17 @@
         }
       }
     },
+    "Banish can look for caches, logs and preferences that app left behind. Nothing is ticked for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish puede buscar cachés, registros y preferencias que esa app dejó atrás. No se marca nada por ti."
+          }
+        }
+      }
+    },
     "Banish could not read its history, so it will not move anything. %@": {
       "extractionState": "manual",
       "localizations": {
@@ -551,6 +562,17 @@
         }
       }
     },
+    "Check Leftovers": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver restos"
+          }
+        }
+      }
+    },
     "Checked before moving": {
       "extractionState": "manual",
       "localizations": {
@@ -558,6 +580,72 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comprobado antes de mover"
+          }
+        }
+      }
+    },
+    "Choose apps to remove together": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige apps para eliminar juntas"
+          }
+        }
+      }
+    },
+    "Choose several apps to remove together": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige varias apps para eliminarlas juntas"
+          }
+        }
+      }
+    },
+    "Clear Caches & Logs…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar cachés y registros…"
+          }
+        }
+      }
+    },
+    "Click apps on the left (⌘-click or Shift-click for more). Banish inspects each one, then moves only each app’s certain files in one pass. Everything still goes to the Trash and can be put back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en las apps a la izquierda (⌘-clic o Mayús-clic para más). Banish inspecciona cada una y luego mueve solo los archivos seguros de cada app de una vez. Todo va a la Papelera y se puede restaurar."
+          }
+        }
+      }
+    },
+    "Click apps to pick several.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz clic en varias apps para elegirlas."
+          }
+        }
+      }
+    },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
           }
         }
       }
@@ -602,6 +690,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "No se pudo inspeccionar %@"
+          }
+        }
+      }
+    },
+    "Couldn’t inspect caches and logs": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron inspeccionar las cachés y los registros"
           }
         }
       }
@@ -815,6 +914,17 @@
         }
       }
     },
+    "Goes to the Trash and stays in History, so you can put it back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Va a la Papelera y queda en el Historial, así que puedes restaurarlo."
+          }
+        }
+      }
+    },
     "Goes to the Trash. You can put it back.": {
       "extractionState": "manual",
       "localizations": {
@@ -921,6 +1031,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Si no se puede inspeccionar una app, la eliminación de restos se desactiva hasta que la lista esté completa."
+          }
+        }
+      }
+    },
+    "Inspecting selected apps…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspeccionando las apps seleccionadas…"
+          }
+        }
+      }
+    },
+    "Inspecting…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inspeccionando…"
           }
         }
       }
@@ -1064,6 +1196,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buscando apps…"
+          }
+        }
+      }
+    },
+    "Looking for caches and logs…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando cachés y registros…"
           }
         }
       }
@@ -1266,6 +1409,17 @@
         }
       }
     },
+    "Not Now": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora no"
+          }
+        }
+      }
+    },
     "Not signed": {
       "extractionState": "manual",
       "localizations": {
@@ -1310,6 +1464,17 @@
         }
       }
     },
+    "Nothing certain to move": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada seguro que mover"
+          }
+        }
+      }
+    },
     "Nothing matches": {
       "extractionState": "manual",
       "localizations": {
@@ -1343,6 +1508,17 @@
         }
       }
     },
+    "Nothing to clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada que borrar"
+          }
+        }
+      }
+    },
     "Nothing to measure": {
       "extractionState": "manual",
       "localizations": {
@@ -1350,6 +1526,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nada que medir"
+          }
+        }
+      }
+    },
+    "Nothing to move yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada que mover aún"
+          }
+        }
+      }
+    },
+    "Nothing was moved. Review the results below.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se movió nada. Revisa los resultados abajo."
           }
         }
       }
@@ -1376,6 +1574,17 @@
         }
       }
     },
+    "Only caches and logs named exactly for this app’s identifier or its own helpers. Nothing is ticked for you; the app stays installed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo cachés y registros con el identificador exacto de esta app o de sus propios ayudantes. No se marca nada por ti; la app sigue instalada."
+          }
+        }
+      }
+    },
     "Only certain files": {
       "extractionState": "manual",
       "localizations": {
@@ -1383,6 +1592,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solo archivos seguros"
+          }
+        }
+      }
+    },
+    "Only each app and its certain files move (caches, logs and saved state named exactly for it). A file shared by two selected apps is moved once, and data used by a duplicate copy stays. Items that may hold your data are not included here; open an app to choose them individually.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se mueven cada app y sus archivos seguros (cachés, registros y estado guardado con su identificador exacto). Un archivo compartido por dos apps seleccionadas se mueve una vez, y los datos usados por una copia duplicada se quedan. Los elementos que pueden contener tus datos no se incluyen aquí; abre una app para elegirlos uno a uno."
           }
         }
       }
@@ -1526,6 +1746,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Devolver todo"
+          }
+        }
+      }
+    },
+    "Put Back All (⌘Z)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar todo (⌘Z)"
           }
         }
       }
@@ -1717,6 +1948,17 @@
         }
       }
     },
+    "Save your work. Banish asks them to quit and never forces it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guarda tu trabajo. Banish les pide que se cierren y nunca los fuerza."
+          }
+        }
+      }
+    },
     "Saved Application State": {
       "extractionState": "manual",
       "localizations": {
@@ -1801,6 +2043,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seleccionar"
+          }
+        }
+      }
+    },
+    "Selected apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps seleccionadas"
+          }
+        }
+      }
+    },
+    "Select…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleccionar…"
           }
         }
       }
@@ -1981,6 +2245,17 @@
         }
       }
     },
+    "Stop choosing apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dejar de elegir apps"
+          }
+        }
+      }
+    },
     "Storage": {
       "extractionState": "manual",
       "localizations": {
@@ -2054,6 +2329,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Marcado por ti: coincidió exactamente y la app lo vuelve a crear. Desmárcalo si quieres conservarlo."
+          }
+        }
+      }
+    },
+    "Try Again": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
           }
         }
       }
