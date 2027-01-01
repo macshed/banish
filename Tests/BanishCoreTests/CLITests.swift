@@ -126,7 +126,7 @@ struct CLITests {
     func preserveCombinations() {
         let both = try! CLIOptions.parse(["scan", "Example", "--preserve-data", "--preserve-settings"])
         let none = try! CLIOptions.parse(["scan", "Example"])
-        let expected: Set<BanishCore.Category> = [.preferences, .support, .containers, .groups, .web, .launchAgents]
+        let expected: Set<BanishCore.Category> = [.preferences, .support, .containers, .groups, .web, .launchAgents, .scripts, .diagnostics]
         for category in BanishCore.Category.allCases {
             #expect(both.isPreserved(category) == expected.contains(category), "\(category)")
             #expect(!none.isPreserved(category))
