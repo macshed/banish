@@ -55,7 +55,9 @@ macOS blocks the first launch; open System Settings › Privacy & Security and c
 Anyway**. Compare the download with the `.sha256` checksum file next to it.
 
 Banish works without Full Disk Access. With it, macOS lets Banish read more app data (such as
-sandbox containers) and the Trash. Settings (⌘,) has a button to the right pane.
+sandbox containers) and the Trash. A container is only offered when its containermanagerd
+metadata confirms the owner; without that access it stays. Settings (⌘,) has a button to the
+right pane.
 
 ## Keyboard
 

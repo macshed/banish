@@ -42,6 +42,14 @@ private struct Fixture {
         try PropertyListSerialization.data(fromPropertyList: values, format: .xml, options: 0).write(to: file)
     }
 
+    func container(
+        _ path: String,
+        id: String,
+        file: String = ".com.apple.containermanagerd.metadata.plist"
+    ) throws {
+        try plist(path + "/" + file, ["MCMMetadataIdentifier": id])
+    }
+
     func app(_ path: String, id: String, name: String) throws {
         try plist(path + "/Contents/Info.plist", ["CFBundleIdentifier": id, "CFBundleName": name])
     }
@@ -156,6 +164,7 @@ struct MatchingTests {
         try f.write("Library/Caches/org.acme.editor.helper/x")
         try f.write("Library/Caches/org.acme.editor.ShipIt/x")
         try f.write("Library/Containers/org.acme.editor/x")
+        try f.container("Library/Containers/org.acme.editor", id: "org.acme.editor")
         try f.write("Library/Preferences/org.acme.editor.plist")
 
         let (_, result) = try await f.scan("org.acme.editor")
@@ -173,6 +182,8 @@ struct MatchingTests {
         try f.write("Library/Group Containers/TEAM.mine/x")
         try f.write("Library/Group Containers/TEAM.shared/x")
         try f.write("Library/Group Containers/TEAM.unrelated/x")
+        try f.container("Library/Group Containers/TEAM.mine", id: "TEAM.mine")
+        try f.container("Library/Group Containers/TEAM.shared", id: "TEAM.shared")
 
         let (_, result) = try await f.scan("org.acme.a", groups: [
             "A.app": ["TEAM.mine", "TEAM.shared"], "B.app": ["TEAM.shared"]
@@ -181,6 +192,59 @@ struct MatchingTests {
         #expect(found["TEAM.mine"] == .manual)
         #expect(found["TEAM.shared"] == .blocked)
         #expect(found["TEAM.unrelated"] == nil)
+    }
+
+    @Test("Containers are offered only when their metadata confirms the owner")
+    func containerMetadata() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.app("Applications/Verified.app", id: "org.one.verified", name: "Verified")
+        try f.app("Applications/Hidden.app", id: "org.two.hidden", name: "Hidden")
+        try f.app("Applications/Foreign.app", id: "org.three.foreign", name: "Foreign")
+        try f.write("Library/Containers/org.one.verified/x")
+        try f.container("Library/Containers/org.one.verified", id: "org.one.verified")
+        try f.write("Library/Containers/org.two.hidden/x")
+        try f.write("Library/Containers/org.three.foreign/x")
+        try f.container("Library/Containers/org.three.foreign", id: "org.someone.else",
+                        file: "Container.plist")
+
+        func container(_ id: String) async throws -> Candidate? {
+            let (_, result) = try await f.scan(id)
+            return result.candidates.first { $0.category == .containers }
+        }
+
+        let verified = try #require(try await container("org.one.verified"))
+        #expect(verified.eligibility == .manual)
+        #expect(verified.reason.contains("metadata"))
+
+        let hidden = try #require(try await container("org.two.hidden"))
+        #expect(hidden.eligibility == .blocked)
+        #expect(hidden.reason.contains("verify"))
+
+        let foreign = try #require(try await container("org.three.foreign"))
+        #expect(foreign.eligibility == .blocked)
+        #expect(foreign.reason.contains("org.someone.else"))
+    }
+
+    @Test("Group containers need container metadata to match the signature claim")
+    func groupMetadata() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.app("Applications/G.app", id: "org.acme.g", name: "G")
+        try f.write("Library/Group Containers/TEAM.mine/x")
+        try f.container("Library/Group Containers/TEAM.mine", id: "TEAM.mine")
+        try f.write("Library/Group Containers/TEAM.unreadable/x")
+        try f.write("Library/Group Containers/TEAM.spoofed/x")
+        try f.container("Library/Group Containers/TEAM.spoofed", id: "TEAM.other",
+                        file: "Container.plist")
+
+        let (_, result) = try await f.scan("org.acme.g", groups: [
+            "G.app": ["TEAM.mine", "TEAM.unreadable", "TEAM.spoofed"]
+        ])
+        let found = Dictionary(uniqueKeysWithValues: result.candidates.map { ($0.url.lastPathComponent, $0) })
+        #expect(found["TEAM.mine"]?.eligibility == .manual)
+        #expect(found["TEAM.unreadable"]?.eligibility == .blocked)
+        #expect(found["TEAM.unreadable"]?.reason.contains("verify") == true)
+        #expect(found["TEAM.spoofed"]?.eligibility == .blocked)
+        #expect(found["TEAM.spoofed"]?.reason.contains("TEAM.other") == true)
     }
 
     @Test("A second copy of an app keeps the shared data; vendor subfolders are scanned")
