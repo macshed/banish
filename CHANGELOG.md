@@ -87,6 +87,14 @@
 - App facts in the detail header: architecture (Apple silicon, Intel, Universal), minimum macOS,
   signature (Signed, Ad-hoc signed, Not signed) and whether the app is sandboxed.
 - `banish-cli` read-only companion: `list`, `scan <app>`, `leftovers`, `history`, with `--json`.
+- `banish-cli` read-only expansion: `info <app>` (facts plus measured size), `doctor`,
+  `version`/`--version`, `completions zsh|bash|fish`, per-command `--help`; global flags
+  `--json`, `--verbose`, `--quiet`, `--no-color`, `--exclude` (repeatable),
+  `--include-hidden`, `--dry-run`, and `--preserve-data`/`--preserve-settings` (mark items
+  `"preserved": true` and drop them from the recommended total). Documented exit codes (0 OK,
+  1 error, 2 usage, 3 no match, 4 not found/read problem). History and leftovers are read
+  without writing or repairing files, and ANSI colour is used only on a TTY.
+  `Scripts/qa.sh` checks `version --json`, `doctor --json` and the completion scripts.
 - First-run welcome, and **How Banish Decides** (Help menu, ⌘/ and Settings) explaining what
   moves, what stays, Put Back, and the shortcuts. Settings links to the Releases page.
 - History totals (removals, items in Trash, bytes) and a Show in Trash button per item.

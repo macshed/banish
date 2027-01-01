@@ -72,8 +72,9 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
   moves, what stays, Put Back and shortcuts. The ⓘ button on any item shows why it matched,
   what will happen to it and which exact object was pinned and checked. The app never uses the
   network.
-- **Read-only command line**: `banish-cli list | scan <app> | leftovers | history` (add `--json`)
-  prints the same facts and never moves or deletes anything.
+- **Read-only command line**: `banish-cli list | info <app> | scan <app> | leftovers | history |
+  doctor | version | completions <shell>` prints the same facts, supports `--json`, and never
+  moves, deletes or modifies anything.
 
 ![Leftovers of an app that is gone](docs/images/leftovers-light.png)
 ![After removal, with Put Back](docs/images/removed-light.png)
@@ -115,6 +116,49 @@ Leftovers, History, Storage · ⌘⌫ move to Trash · ⌘Z put back · ⌘R ref
   the same path between the check and the move (to the Trash or back) is never moved. Banish does
   not lock files: an item changed after the scan is left alone.
 
+## Command line
+
+`banish-cli` is the read-only companion shipped in `dist/banish-cli`. It never moves, deletes
+or modifies anything; the app is the only place that removes or restores files.
+
+```bash
+banish-cli list [--size] [--json]
+banish-cli info <app> [--json]
+banish-cli scan <app> [--json] [--preserve-data] [--preserve-settings]
+banish-cli leftovers [--json] [--include-hidden]
+banish-cli history [--json]
+banish-cli doctor [--json]
+banish-cli version [--json]          # or: banish-cli --version
+banish-cli completions <zsh|bash|fish>
+banish-cli help [command]
+```
+
+`<app>` is a name, bundle ID or path. Global flags are accepted anywhere:
+
+- `--json` prints machine-readable JSON; `--quiet` drops extra output (with `--json`, only JSON);
+  `--verbose` adds progress lines on stderr; `--no-color` disables ANSI colours (colours are
+  also off when stdout is not a TTY or `NO_COLOR` is set).
+- `--exclude <bundle-id-or-name>` (repeatable) hides an app from `list`, `info`, `scan` and
+  `leftovers`.
+- `--preserve-data` marks non-application, non-cache/log/savedState items in `scan` and
+  `leftovers` output as `"preserved": true`; `--preserve-settings` does the same for
+  preferences, support, containers and web items. Preserved items stay listed but are left out
+  of the recommended count and bytes (`recommendedItems`, `recommendedBytes`).
+- `--include-hidden` adds hidden items to `leftovers` as kept (`blocked`) candidates; hidden
+  files stay protected and are never removable.
+- `--dry-run` is accepted everywhere and does nothing, because every command is read-only.
+- `--help` / `-h` shows help for each command.
+
+Exit codes: `0` OK, `1` generic error (or `doctor` found a hard problem), `2` usage error
+(unknown command or flag, missing or ambiguous argument), `3` no match for the query, `4` not
+found or could not be read.
+
+`doctor` reports the macOS and Banish versions, app bundle presence, whether
+`~/Library/Containers` and `~/.Trash` are readable (with a Full Disk Access hint), history and
+backup integrity, leftover scan readiness, size-cache presence, and localization files when run
+from `dist/`. It exits `1` only when the history file is damaged and no readable backup exists.
+`BANISH_VERSION` overrides the version string (`0.3.0` by default).
+
 ## Build from source
 
 Needs a Swift 6 toolchain (Xcode 16+ or the Command Line Tools).
@@ -124,7 +168,7 @@ swift test
 ./Scripts/build-app.sh                 # tests, release build, icon, dist/Banish.app, banish-cli, DMG + sha256
 ./Scripts/qa.sh                        # automated checks; the manual walkthrough is in QA.md
 BANISH_RENDER=docs/images swift run Banish   # redraw the screenshots from fake apps
-swift run banish-cli scan "Blender"    # read-only CLI (list, scan, leftovers, history, --json)
+swift run banish-cli scan "Blender"    # read-only CLI (list, info, scan, leftovers, history, doctor, --json)
 ```
 
 `Sources/BanishCore` holds matching, scanning, removal and history, with no UI; `Sources/Banish`
