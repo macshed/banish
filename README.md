@@ -119,9 +119,10 @@ suffix (`v0.2.0-beta.1`) is published as a pre-release.
 UI strings live in `Sources/Banish/Resources/Localizable.xcstrings` (Xcode String Catalog, source
 language English). To add a language, open the catalog in Xcode and add a localization, or add the
 language's `localizations` entries to the JSON by hand; `Scripts/build-app.sh` copies the compiled
-`*.lproj` folders into `Banish.app/Contents/Resources`. Spanish (`es`) is included. Run
-`python3 Scripts/check-localization.py` to confirm the catalog is valid and every key exists in the
-sources.
+`*.lproj` folders into `Banish.app/Contents/Resources`. English (source), Spanish (`es`), German
+(`de`), French (`fr`) and Japanese (`ja`) are included. Run
+`python3 Scripts/check-localization.py` to confirm the catalog is valid, every key exists in the
+sources, and every language is complete with matching format specifiers.
 
 ## License
 

@@ -10,6 +10,9 @@
 - English and Spanish UI strings in `Sources/Banish/Resources/Localizable.xcstrings` (String
   Catalog, 233 keys, checked by `Scripts/check-localization.py`); `Scripts/build-app.sh` copies
   the compiled `en.lproj`/`es.lproj` into `Banish.app`.
+- German (`de`), French (`fr`) and Japanese (`ja`) translations for all 233 keys in
+  `Sources/Banish/Resources/Localizable.xcstrings`; `Scripts/check-localization.py` now requires
+  all four translations per key with matching format specifiers.
 - Batch removal: **Select…** in the Apps sidebar picks several apps, inspects each, and moves
   only each app’s certain files in one pass. A path claimed by two selected apps moves once,
   duplicate-app data stays, each app keeps its own History record, and **Put Back All (⌘Z)**
