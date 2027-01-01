@@ -30,8 +30,16 @@ struct AppsView: View {
             }
             .pickerStyle(.menu)
 
-            List(apps, selection: $model.selectedPath) { app in
-                AppRow(app: app).tag(app.url.path)
+            Group {
+                if model.batchMode {
+                    List(apps, selection: $model.batchSelection) { app in
+                        AppRow(app: app).tag(app.url.path)
+                    }
+                } else {
+                    List(apps, selection: $model.selectedPath) { app in
+                        AppRow(app: app).tag(app.url.path)
+                    }
+                }
             }
             .listStyle(.inset)
             .overlay {
@@ -45,14 +53,30 @@ struct AppsView: View {
                 }
             }
 
-            Text(String(format: String(localized: "%lld apps. macOS’s own apps are hidden."), apps.count) +
-                 (model.externalAppCount > 0
-                  ? " " + String(format: String(localized: "%lld more outside the Applications folders are known."), model.externalAppCount)
-                  : ""))
+            HStack(spacing: 6) {
+                Group {
+                    if model.batchMode {
+                        Text(model.batchSelection.isEmpty
+                            ? "Click apps to pick several."
+                            : "\(model.batchSelection.count) selected · ⌘-click for more.")
+                    } else {
+                        Text(String(format: String(localized: "%lld apps. macOS’s own apps are hidden."), apps.count) +
+                             (model.externalAppCount > 0
+                              ? " " + String(format: String(localized: "%lld more outside the Applications folders are known."), model.externalAppCount)
+                              : ""))
+                            .help("Apps elsewhere on this Mac, found from Spotlight metadata. They are never removed here, and their data stays out of Leftovers.")
+                    }
+                }
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                .padding(.bottom, 8)
-                .help("Apps elsewhere on this Mac, found from Spotlight metadata. They are never removed here, and their data stays out of Leftovers.")
+                Spacer()
+                Button(model.batchMode ? String(localized: "Done") : "Select…") { model.toggleBatchMode() }
+                    .buttonStyle(.borderless)
+                    .font(.caption)
+                    .disabled(model.busy || model.quitting || model.loading)
+                    .help(model.batchMode ? "Stop choosing apps" : "Choose several apps to remove together")
+            }
+            .padding(.bottom, 8)
         }
         .padding(.horizontal, 10)
         .padding(.top, 10)
@@ -65,7 +89,11 @@ struct AppsView: View {
     }
 
     @ViewBuilder private var detail: some View {
-        if let app = model.selectedApp {
+        if model.batchMode {
+            BatchDetail()
+        } else if let batch = model.lastBatch {
+            BatchResultView(batch: batch)
+        } else if let app = model.selectedApp {
             AppDetail(app: app)
         } else if let done = model.lastRemoval, done.items.first?.source != .orphan {
             RemovalResult(entry: done)
@@ -93,6 +121,12 @@ struct AppRow: View {
 
     var body: some View {
         HStack(spacing: 10) {
+            if model.batchMode {
+                let picked = model.batchSelection.contains(app.url.path)
+                Image(systemName: picked ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(picked ? Color.accentColor : Color.secondary)
+                    .accessibilityHidden(true)
+            }
             FileIcon(url: app.url)
             VStack(alignment: .leading, spacing: 1) {
                 Text(app.name).lineLimit(1)
@@ -256,6 +290,135 @@ struct RemovalResult: View {
                 }
                 .listStyle(.inset)
                 .frame(maxHeight: 200)
+            }
+        }
+    }
+}
+
+/// Several apps chosen in the sidebar: what will move, then one button.
+struct BatchDetail: View {
+    @EnvironmentObject private var model: AppModel
+
+    var body: some View {
+        let apps = model.batchApps
+        let items = model.batchItems
+        let itemCount = items.reduce(0) { $0 + $1.plan.count }
+        let bytes = items.reduce(Int64(0)) { $0 + $1.movedBytes }
+
+        if apps.isEmpty {
+            EmptyState(
+                symbol: "checklist",
+                title: "Choose apps to remove together",
+                text: "Click apps on the left (⌘-click or Shift-click for more). Banish inspects each one, then moves only each app’s certain files in one pass. Everything still goes to the Trash and can be put back."
+            ) {
+                EmptyView()
+            }
+        } else {
+            VStack(spacing: 0) {
+                List {
+                    Section("Selected apps") {
+                        ForEach(apps) { app in
+                            HStack(spacing: 10) {
+                                FileIcon(url: app.url, size: 28)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text(app.name).fontWeight(.medium)
+                                    if let error = model.batchScanErrors[app.url.path] {
+                                        Text("Not included: \(error)")
+                                            .font(.caption)
+                                            .foregroundStyle(.orange)
+                                    } else if let item = items.first(where: { $0.app.url.path == app.url.path }) {
+                                        Text("\(item.plan.count) item\(item.plan.count == 1 ? "" : "s") · \(formattedBytes(item.movedBytes))")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    } else if model.batchScans[app.url.path] != nil {
+                                        Text("Nothing certain to move")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    } else {
+                                        Text("Inspecting…")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                                Spacer()
+                                if model.isRunning(app) {
+                                    Text("Running")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                        }
+                    }
+                    Section {
+                        Text("Only each app and its certain files move (caches, logs and saved state named exactly for it). A file shared by two selected apps is moved once, and data used by a duplicate copy stays. Items that may hold your data are not included here; open an app to choose them individually.")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .listStyle(.inset)
+
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(itemCount == 0
+                            ? "Nothing to move yet"
+                            : "\(items.count) app\(items.count == 1 ? "" : "s") · \(itemCount) item\(itemCount == 1 ? "" : "s") · \(formattedBytes(bytes))")
+                            .fontWeight(.medium)
+                            .monospacedDigit()
+                        Text(model.scanningBatch ? "Inspecting selected apps…" : "Goes to the Trash. You can put it back.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    if model.busy || model.quitting { ProgressView().controlSize(.small) }
+                    if let progress = model.batchProgress {
+                        Text(progress)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Button("Remove \(items.count) App\(items.count == 1 ? "" : "s")…") { model.requestBatchRemoval() }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.red)
+                        .controlSize(.large)
+                        .disabled(items.isEmpty || model.scanningBatch || model.busy || model.quitting || model.loading)
+                }
+                .padding(14)
+                .background(.bar)
+            }
+        }
+    }
+}
+
+/// What a batch just did, with one button to put all of it back.
+struct BatchResultView: View {
+    @EnvironmentObject private var model: AppModel
+    let batch: BatchResult
+
+    var body: some View {
+        VStack(spacing: 0) {
+            EmptyState(
+                symbol: batch.failures.isEmpty && batch.movedCount > 0 ? "checkmark.circle" : "exclamationmark.circle",
+                title: "\(batch.entries.count) app\(batch.entries.count == 1 ? "" : "s") · \(batch.movedCount) item\(batch.movedCount == 1 ? "" : "s") moved to the Trash",
+                text: batch.movedCount == 0
+                    ? "Nothing was moved. Review the results below."
+                    : "\(formattedBytes(batch.movedBytes)) moved. You can put everything back until you empty the Trash."
+            ) {
+                HStack {
+                    Button("Put Back All (⌘Z)") { model.putBackBatch() }
+                        .disabled(batch.movedCount == 0 || model.busy)
+                    Button("Done") { model.dismissBatchResult() }
+                        .keyboardShortcut(.defaultAction)
+                }
+            }
+            if !batch.failures.isEmpty {
+                List(batch.failures, id: \.self) { failure in
+                    Text(failure)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
+                }
+                .listStyle(.inset)
+                .frame(maxHeight: 160)
             }
         }
     }
