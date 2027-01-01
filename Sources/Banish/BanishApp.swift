@@ -127,6 +127,18 @@ struct RootView: View {
         } message: {
             Text("Banish can look for caches, logs and preferences that app left behind. Nothing is ticked for you.")
         }
+        .confirmationDialog(batchConfirmTitle, isPresented: $model.batchConfirming) {
+            Button("Move to Trash", role: .destructive) { model.removeBatch() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("\(model.batchRequest.map(\.app.name).joined(separator: ", ")). Only each app’s certain files move. You can put them back until you empty the Trash.")
+        }
+        .alert(batchQuitTitle, isPresented: $model.batchQuitPrompt) {
+            Button("Quit") { model.quitBatch() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Save your work. Banish asks them to quit and never forces it.")
+        }
         .alert("Banish", isPresented: Binding(
             get: { model.message != nil },
             set: { if !$0 { model.message = nil } }
@@ -151,6 +163,18 @@ struct RootView: View {
     private var quitTitle: String {
         let name = model.removalRequest?.app?.name ?? String(localized: "the app")
         return String(format: String(localized: "Quit %@ first?"), name)
+    }
+
+    private var batchConfirmTitle: String {
+        let items = model.batchRequest
+        let count = items.reduce(0) { $0 + $1.plan.count }
+        let size = formattedBytes(items.reduce(Int64(0)) { $0 + $1.movedBytes })
+        return "\(items.count) app\(items.count == 1 ? "" : "s") · Move \(count) item\(count == 1 ? "" : "s") (\(size)) to the Trash?"
+    }
+
+    private var batchQuitTitle: String {
+        let running = model.batchRequest.map(\.app).filter { model.isRunning($0) }.map(\.name)
+        return running.isEmpty ? "Quit running apps first?" : "Quit \(running.joined(separator: ", ")) first?"
     }
 }
 

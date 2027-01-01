@@ -29,6 +29,9 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
   data waits for you to tick it.
 - **Keeps what is shared**: files of other installed apps, shared group containers, and data still
   used by a second copy of the app stay put, with the reason shown.
+- **Removes several apps at once**: choose **Select…** in the Apps sidebar, tick apps, and one
+  pass removes each app with only its certain files. Shared paths move once, duplicate-app data
+  stays, and **Put Back All (⌘Z)** restores the whole batch.
 - **Tells you what it cannot do**: system extensions, a vendor's own uninstaller, package receipts
   and items in `/Library` that need an administrator are listed as notes and left alone.
 - **Finds leftovers** of apps that are already gone. Nothing there is ticked for you. Search

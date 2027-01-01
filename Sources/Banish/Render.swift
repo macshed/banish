@@ -117,6 +117,11 @@ enum Render {
         model.selectedPath = model.apps.first { $0.bundleID == id }?.url.path
         await settle()
         try await shot("review")
+        model.toggleBatchMode()
+        model.batchSelection = Set(model.apps.map(\.url.path))
+        await settle()
+        try await shot("batch")
+        model.toggleBatchMode()
         model.tab = .leftovers
         await settle()
         try await shot("leftovers")

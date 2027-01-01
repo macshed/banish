@@ -52,6 +52,14 @@ struct RemovalRequest {
     let plan: [Candidate]
 }
 
+struct BatchResult {
+    let entries: [HistoryEntry]
+    let failures: [String]
+
+    var movedCount: Int { entries.reduce(0) { $0 + $1.movedCount } }
+    var movedBytes: Int64 { entries.reduce(0) { $0 + $1.movedBytes } }
+}
+
 @MainActor
 final class AppModel: ObservableObject {
     @Published var tab: Tab = .apps {
@@ -122,6 +130,19 @@ final class AppModel: ObservableObject {
     @Published private(set) var removalRequest: RemovalRequest?
     @Published var message: String?
 
+    @Published var batchMode = false
+    @Published var batchSelection = Set<String>() {
+        didSet { if oldValue != batchSelection { scheduleBatchScan() } }
+    }
+    @Published private(set) var batchScans: [String: ScanResult] = [:]
+    @Published private(set) var batchScanErrors: [String: String] = [:]
+    @Published private(set) var scanningBatch = false
+    @Published private(set) var batchRequest: [BatchRemovalItem] = []
+    @Published var batchConfirming = false
+    @Published var batchQuitPrompt = false
+    @Published private(set) var batchProgress: String?
+    @Published var lastBatch: BatchResult?
+
     let policy: PathPolicy
     private let operations: OperationCoordinator
     private let notifier: RemovalNotifying
@@ -136,6 +157,7 @@ final class AppModel: ObservableObject {
     private var trashSeen = Set<String>()
     private var sizeCache: [String: CachedSize] = [:]
     private var sizeCacheDirty = false
+    private var batchTask: Task<Void, Never>?
     private var started = false
 
     private var sizeCacheURL: URL {
@@ -183,6 +205,14 @@ final class AppModel: ObservableObject {
     }
 
     var selectedApp: InstalledApp? { apps.first { $0.url.path == selectedPath } }
+
+    var batchApps: [InstalledApp] {
+        apps.filter { !$0.protected && batchSelection.contains($0.url.path) }
+    }
+
+    var batchItems: [BatchRemovalItem] {
+        BatchPlanner.make(apps: batchApps, scans: batchScans)
+    }
 
     var plan: [Candidate] {
         RemovalPlanner.make(candidates: scan?.candidates ?? [], selection: selectedIDs)
@@ -371,6 +401,7 @@ final class AppModel: ObservableObject {
                 if selectedApp == nil { selectedPath = nil } else { inspect() }
                 measureSizes()
                 refreshExternalApps()
+                if batchMode, !batchSelection.isEmpty { scheduleBatchScan() }
             } catch {
                 guard !Task.isCancelled else { return }
                 message = error.localizedDescription
@@ -451,6 +482,7 @@ final class AppModel: ObservableObject {
     func open(_ url: URL) {
         let path = url.standardizedFileURL.path
         tab = .apps
+        if batchMode { toggleBatchMode() }
         if let app = apps.first(where: { $0.url.standardizedFileURL.path == path }) {
             if app.protected {
                 message = String(format: String(localized: "%@ is part of macOS or is Banish itself, so it can't be removed."), app.name)
@@ -554,6 +586,7 @@ final class AppModel: ObservableObject {
             if let done {
                 if let app = request.app, selectedPath == app.url.path { selectedPath = nil }
                 lastRemoval = done
+                lastBatch = nil
                 leftoverIDs = []
                 leftoverSearch = ""
                 if let notice = RemovalNoticeBuilder.make(
@@ -568,6 +601,161 @@ final class AppModel: ObservableObject {
     private func reload() {
         loadHistory()
         refresh()
+    }
+
+    // MARK: - Several apps at once
+
+    func toggleBatchMode() {
+        guard !busy, !quitting else { return }
+        batchMode.toggle()
+        if batchMode {
+            selectedPath = nil
+            lastRemoval = nil
+            lastBatch = nil
+        } else {
+            batchTask?.cancel()
+            scanningBatch = false
+            batchSelection = []
+            batchScans = [:]
+            batchScanErrors = [:]
+        }
+    }
+
+    /// Scans the selected apps so the confirmation knows exactly what will move.
+    private func scheduleBatchScan() {
+        batchTask?.cancel()
+        batchScans = [:]
+        batchScanErrors = [:]
+        let selected = batchApps
+        guard batchMode, !selected.isEmpty else {
+            scanningBatch = false
+            return
+        }
+        scanningBatch = true
+        let policy = policy
+        let inventory = apps
+
+        batchTask = Task {
+            var scans: [String: ScanResult] = [:]
+            var errors: [String: String] = [:]
+            for app in selected {
+                if Task.isCancelled { return }
+                let work = Task.detached(priority: .userInitiated) {
+                    try await FootprintScanner(policy: policy).scan(app, inventory: inventory)
+                }
+                do {
+                    let result = try await withTaskCancellationHandler {
+                        try await work.value
+                    } onCancel: {
+                        work.cancel()
+                    }
+                    guard !Task.isCancelled else { return }
+                    scans[app.url.path] = result
+                } catch {
+                    guard !Task.isCancelled else { return }
+                    errors[app.url.path] = error.localizedDescription
+                }
+                let pending = selected.filter {
+                    scans[$0.url.path] == nil && errors[$0.url.path] == nil
+                }.count
+                batchScans = scans
+                batchScanErrors = errors
+                scanningBatch = pending > 0
+            }
+            batchScans = scans
+            batchScanErrors = errors
+            scanningBatch = false
+        }
+    }
+
+    func requestBatchRemoval() {
+        guard !busy, !quitting, !loading, !confirming, !quitPrompt,
+              !batchConfirming, !batchQuitPrompt, !scanningBatch else { return }
+        let request = batchItems
+        guard !request.isEmpty else { return }
+        batchRequest = request
+        updateRunning()
+        if request.contains(where: { isRunning($0.app) }) {
+            batchQuitPrompt = true
+        } else {
+            batchConfirming = true
+        }
+    }
+
+    func quitBatch() {
+        guard !batchRequest.isEmpty, !busy, !quitting else { return }
+        let apps = batchRequest.map(\.app).filter { isRunning($0) }
+        guard !apps.isEmpty else {
+            batchConfirming = true
+            return
+        }
+        quitting = true
+        let ids = apps.reduce(into: Set<String>()) { result, app in
+            result.formUnion(app.helperIDs)
+            result.insert(app.bundleID)
+        }
+        for running in NSWorkspace.shared.runningApplications
+        where ids.contains(running.bundleIdentifier ?? "") {
+            running.terminate()
+        }
+        Task {
+            defer { quitting = false }
+            for _ in 0..<30 {
+                updateRunning()
+                if apps.allSatisfy({ !isRunning($0) }) {
+                    batchConfirming = true
+                    return
+                }
+                try? await Task.sleep(nanoseconds: 250_000_000)
+            }
+            let names = apps.filter { isRunning($0) }.map(\.name).joined(separator: ", ")
+            message = "\(names) still running. Quit it (it may live in the menu bar), then try again. Nothing was moved."
+        }
+    }
+
+    func removeBatch() {
+        guard !busy, !quitting else { return }
+        let request = batchRequest
+        guard !request.isEmpty else { return }
+        batchRequest = []
+        busy = true
+        Task {
+            var entries: [HistoryEntry] = []
+            var failures: [String] = []
+            for (index, item) in request.enumerated() {
+                batchProgress = "Removing \(index + 1) of \(request.count): \(item.app.name)…"
+                let selection = Set(item.plan.map(\.id))
+                let ids = item.app.helperIDs.union([item.app.bundleID])
+                do {
+                    let entry = try await operations.execute(
+                        app: item.app, candidates: item.plan, selection: selection,
+                        isRunning: {
+                            await MainActor.run {
+                                NSWorkspace.shared.runningApplications.contains {
+                                    !$0.isTerminated && ids.contains($0.bundleIdentifier ?? "")
+                                }
+                            }
+                        })
+                    entries.append(entry)
+                } catch {
+                    failures.append("\(item.app.name): \(error.localizedDescription)")
+                }
+            }
+            busy = false
+            batchProgress = nil
+            batchSelection = []
+            batchMode = false
+            lastRemoval = entries.last
+            lastBatch = entries.isEmpty ? nil : BatchResult(entries: entries, failures: failures)
+            if let notice = RemovalNoticeBuilder.make(
+                appName: nil,
+                movedCount: entries.reduce(0) { $0 + $1.movedCount },
+                movedBytes: entries.reduce(0) { $0 + $1.movedBytes }) {
+                notifier.postRemoval(notice)
+            }
+            if !failures.isEmpty { message = failures.joined(separator: "\n") }
+            reload()
+        }
     }
 
     // MARK: - Put back
@@ -618,7 +806,37 @@ final class AppModel: ObservableObject {
 
     /// Puts back the most recent removal without the text-editing check, for the menu bar.
     func putBackLast() {
-        if let entry = history.first(where: { $0.movedCount > 0 }) { putBack(entry.id) }
+        if let batch = lastBatch, !batch.entries.isEmpty {
+            putBackBatch()
+        } else if let entry = history.first(where: { $0.movedCount > 0 }) {
+            putBack(entry.id)
+        }
+    }
+
+    /// Puts back every app and file from the last batch, as far as the Trash still has them.
+    func putBackBatch() {
+        guard !busy, !quitting, let batch = lastBatch else { return }
+        busy = true
+        Task {
+            var failures: [String] = []
+            for entry in batch.entries {
+                do {
+                    failures += try await operations.putBackAll(entryID: entry.id)
+                } catch {
+                    failures.append("\(entry.appName): \(error.localizedDescription)")
+                }
+            }
+            busy = false
+            if !failures.isEmpty { message = failures.joined(separator: "\n") }
+            lastBatch = nil
+            if lastRemoval != nil { lastRemoval = nil }
+            reload()
+        }
+    }
+
+    func dismissBatchResult() {
+        lastBatch = nil
+        lastRemoval = nil
     }
 
     // MARK: - Caches and logs of a kept app
