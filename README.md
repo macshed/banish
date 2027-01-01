@@ -18,10 +18,14 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 
 ## What it does
 
-- **Lists your apps** with size and last use. Sort by size, longest unused or name; search by name
-  or bundle ID. Apps that are part of macOS are hidden.
+- **Lists your apps** with size and last use. Sort by size, longest unused, name, install date or
+  developer; search by name, bundle ID, path or developer; filter by running, recently installed,
+  unused (90+ days), Intel-only, duplicates, Homebrew, App Store, unsigned or minimum size; and
+  group by developer. Apps that are part of macOS are hidden.
 - **App facts**: architecture (Apple silicon, Intel, Universal), minimum macOS, signature
-  (Signed, Ad-hoc signed, Not signed) and whether the app is sandboxed.
+  (Signed, Ad-hoc signed, Not signed), whether the app is sandboxed, developer, Team ID, source,
+  install date, last opened, location, bundle size, associated data, caches, total footprint and
+  reclaimable space; plus Show in Finder, Copy Info/Bundle ID/Path and damaged-bundle notices.
 - **Shows exactly what goes** and how much space it takes: the app, its caches, logs, preferences,
   containers, Application Support folder, saved state, web data and background (launch) items.
 - **Ticks only what is certain**: the app, caches, logs and saved state named exactly for its

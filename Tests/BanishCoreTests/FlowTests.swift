@@ -51,7 +51,10 @@ private struct Fixture {
     }
 
     func app(_ path: String, id: String, name: String) throws {
-        try plist(path + "/Contents/Info.plist", ["CFBundleIdentifier": id, "CFBundleName": name])
+        try plist(path + "/Contents/Info.plist", [
+            "CFBundleIdentifier": id, "CFBundleName": name, "CFBundleExecutable": "bin"
+        ])
+        try write(path + "/Contents/MacOS/bin", "")
     }
 
     func inventory() throws -> [InstalledApp] { try AppDiscovery(policy: policy).load().apps }

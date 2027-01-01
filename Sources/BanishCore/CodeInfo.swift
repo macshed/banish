@@ -7,15 +7,22 @@ public struct CodeInfo: Sendable, Equatable {
     public let sandboxed: Bool
     /// "Ad-hoc signed", "Signed", or nil when the app carries no signature.
     public let signature: String?
+    public let teamID: String?
+    /// Subject summary of the signing certificate ("Developer ID Application: …").
+    public let signerName: String?
 
     public init(
         appGroups: Set<String> = [],
         sandboxed: Bool = false,
-        signature: String? = nil
+        signature: String? = nil,
+        teamID: String? = nil,
+        signerName: String? = nil
     ) {
         self.appGroups = appGroups
         self.sandboxed = sandboxed
         self.signature = signature
+        self.teamID = teamID
+        self.signerName = signerName
     }
 
     public static func read(_ url: URL) -> CodeInfo {
@@ -45,10 +52,22 @@ public struct CodeInfo: Sendable, Equatable {
             signature = nil
         }
 
+        let team = (dictionary[kSecCodeInfoTeamIdentifier as String] as? String)
+            .flatMap { $0.isEmpty ? nil : $0 }
+        var signer: String?
+        if let certificates = dictionary[kSecCodeInfoCertificates as String] as? [SecCertificate],
+           let first = certificates.first,
+           let summary = SecCertificateCopySubjectSummary(first) as String?,
+           !summary.isEmpty {
+            signer = summary
+        }
+
         return CodeInfo(
             appGroups: Set(entitlements?["com.apple.security.application-groups"] as? [String] ?? []),
             sandboxed: (entitlements?["com.apple.security.app-sandbox"] as? Bool) == true,
-            signature: signature
+            signature: signature,
+            teamID: team,
+            signerName: signer
         )
     }
 }

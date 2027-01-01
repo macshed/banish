@@ -219,6 +219,35 @@ public struct AppDiscovery: Sendable {
         public let names: Set<String>
         public let executable: String?
         public let minimumOS: String?
+        public let teamID: String?
+        public let developer: String?
+        public let installDate: Date?
+        public let isAppStore: Bool
+        public let source: AppSource
+    }
+
+    /// App Store installs carry a `_MASReceipt` file (not a folder).
+    public static func hasMASReceipt(at url: URL) -> Bool {
+        let receipt = url.appendingPathComponent("Contents/_MASReceipt")
+        var isDirectory: ObjCBool = false
+        return FileManager.default.fileExists(atPath: receipt.path, isDirectory: &isDirectory) &&
+            !isDirectory.boolValue
+    }
+
+    /// Birth time of the bundle; falls back to URL creation date.
+    public static func installDate(of url: URL, identity: FileIdentity? = nil) -> Date? {
+        if let seconds = identity?.birthSeconds, seconds > 0 {
+            return Date(timeIntervalSince1970: TimeInterval(seconds))
+        }
+        return (try? url.resourceValues(forKeys: [.creationDateKey]))?.creationDate
+    }
+
+    public static func source(at url: URL, isAppStore: Bool) -> AppSource {
+        AppSource.classify(
+            path: url.path,
+            resolvedPath: url.resolvingSymlinksInPath().path,
+            isAppStore: isAppStore
+        )
     }
 
     public static func metadata(at url: URL) throws -> Metadata {
@@ -242,6 +271,8 @@ public struct AppDiscovery: Sendable {
         let file = url.deletingPathExtension().lastPathComponent
         let display = dictionary["CFBundleDisplayName"] as? String
         let short = dictionary["CFBundleName"] as? String
+        let code = CodeInfo.read(url)
+        let isAppStore = hasMASReceipt(at: url)
 
         return Metadata(
             id: id,
@@ -250,7 +281,12 @@ public struct AppDiscovery: Sendable {
                 dictionary["CFBundleVersion"] as? String ?? "Unknown",
             names: Set([display, short, file].compactMap { $0 }.filter { !$0.isEmpty }),
             executable: dictionary["CFBundleExecutable"] as? String,
-            minimumOS: dictionary["LSMinimumSystemVersion"] as? String
+            minimumOS: dictionary["LSMinimumSystemVersion"] as? String,
+            teamID: code.teamID,
+            developer: code.signerName,
+            installDate: installDate(of: url),
+            isAppStore: isAppStore,
+            source: source(at: url, isAppStore: isAppStore)
         )
     }
 
@@ -293,8 +329,13 @@ public struct AppDiscovery: Sendable {
 
         let executable = url.appendingPathComponent("Contents/MacOS")
             .appendingPathComponent(meta.executable ?? url.deletingPathExtension().lastPathComponent)
-        let architectures = (try? FileSafety.identity(executable))?.directory == false
-            ? MachO.architectures(at: executable) : nil
+        // A declared executable that is missing means a damaged bundle. A plist
+        // without CFBundleExecutable (wrapped or cross-platform apps) is left alone.
+        let hasExecutable = (try? FileSafety.identity(executable))?.directory == false
+        if meta.executable != nil, !hasExecutable {
+            return brokenApp(at: url, identity: identity, system: system)
+        }
+        let architectures = hasExecutable ? MachO.architectures(at: executable) : nil
         let code = CodeInfo.read(url)
 
         return InstalledApp(
@@ -313,7 +354,45 @@ public struct AppDiscovery: Sendable {
             architectures: architectures,
             minimumOS: meta.minimumOS,
             signature: code.signature,
-            sandboxed: code.sandboxed
+            sandboxed: code.sandboxed,
+            teamID: meta.teamID,
+            developer: meta.developer,
+            installDate: Self.installDate(of: url, identity: identity),
+            isAppStore: meta.isAppStore,
+            source: meta.source
+        )
+    }
+
+    /// A `.app` whose plist is missing/damaged or whose executable is missing.
+    /// Always protected: shown so the user sees it, never offered for removal.
+    private func brokenApp(at url: URL, identity: FileIdentity, system: Bool) -> InstalledApp {
+        let name = url.deletingPathExtension().lastPathComponent
+        let slug = name.lowercased().map { character -> String in
+            character.isLetter || character.isNumber ? String(character) : "-"
+        }.joined()
+        let code = CodeInfo.read(url)
+        let isAppStore = Self.hasMASReceipt(at: url)
+        return InstalledApp(
+            name: name,
+            bundleID: "unknown." + (slug.isEmpty ? "app" : slug),
+            version: "Unknown",
+            url: url,
+            bytes: nil,
+            protected: true,
+            identity: identity,
+            helperIDs: [],
+            names: [name, url.lastPathComponent],
+            lastUsed: nil,
+            architectures: nil,
+            minimumOS: nil,
+            signature: code.signature,
+            sandboxed: code.sandboxed,
+            teamID: code.teamID,
+            developer: code.signerName,
+            installDate: Self.installDate(of: url, identity: identity),
+            isAppStore: isAppStore,
+            source: Self.source(at: url, isAppStore: isAppStore),
+            broken: true
         )
     }
 
@@ -339,14 +418,33 @@ public struct AppDiscovery: Sendable {
 
                 do {
                     if url.pathExtension.lowercased() == "app" {
-                        if let found = try app(at: url, system: system) { apps.append(found) }
+                        do {
+                            if let found = try app(at: url, system: system) {
+                                apps.append(found)
+                                if found.broken {
+                                    warnings.insert("\(url.lastPathComponent) is damaged or incomplete and can’t be removed.")
+                                }
+                            }
+                        } catch is CancellationError {
+                            throw CancellationError()
+                        } catch {
+                            // iPhone and iPad apps keep their plist elsewhere; Launch Services knows them.
+                            if FileManager.default.fileExists(atPath: url.appendingPathComponent("Wrapper").path) {
+                                continue
+                            }
+                            if let identity = try? FileSafety.identity(url), identity.directory {
+                                apps.append(brokenApp(at: url, identity: identity, system: system))
+                                warnings.insert("\(url.lastPathComponent) is damaged or incomplete and can’t be removed.")
+                            } else {
+                                warnings.insert("\(url.lastPathComponent) could not be inspected.")
+                            }
+                        }
                     } else if depth == 0, values?.isDirectory == true {
                         try visit(url, system: system, depth: 1)
                     }
                 } catch is CancellationError {
                     throw CancellationError()
                 } catch {
-                    // iPhone and iPad apps keep their plist elsewhere; Launch Services knows them.
                     if FileManager.default.fileExists(atPath: url.appendingPathComponent("Wrapper").path) {
                         continue
                     }

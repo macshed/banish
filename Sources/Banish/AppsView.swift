@@ -30,10 +30,36 @@ struct AppsView: View {
             }
             .pickerStyle(.menu)
 
+            HStack(spacing: 10) {
+                Menu {
+                    filterMenu
+                } label: {
+                    Label(filterTitle, systemImage: "line.3.horizontal.decrease.circle")
+                }
+                .menuStyle(.borderlessButton)
+                .fixedSize()
+                .help("Show only running, recent, unused, Intel-only, duplicate, Homebrew, App Store, unsigned or large apps")
+                Toggle("Group by developer", isOn: $model.groupByDeveloper)
+                    .toggleStyle(.checkbox)
+                    .help("Show a section per developer, most sections sorted by name")
+                Spacer(minLength: 0)
+            }
+            .font(.caption)
+
             Group {
                 if model.batchMode {
                     List(apps, selection: $model.batchSelection) { app in
                         AppRow(app: app).tag(app.url.path)
+                    }
+                } else if model.groupByDeveloper {
+                    List(selection: $model.selectedPath) {
+                        ForEach(model.appSections) { section in
+                            Section(section.title) {
+                                ForEach(section.apps) { app in
+                                    AppRow(app: app).tag(app.url.path)
+                                }
+                            }
+                        }
                     }
                 } else {
                     List(apps, selection: $model.selectedPath) { app in
@@ -86,9 +112,47 @@ struct AppsView: View {
     }
 
     private var emptySearchMessage: String {
-        model.search.isEmpty
-            ? String(localized: "No removable apps found.")
-            : String(format: String(localized: "No app matches “%@”."), model.search)
+        if !model.search.isEmpty {
+            return String(format: String(localized: "No app matches “%@”."), model.search)
+        }
+        return model.filters.activeCount > 0
+            ? String(localized: "No apps match the chosen filters.")
+            : String(localized: "No removable apps found.")
+    }
+
+    private var filterTitle: String {
+        let count = model.filters.activeCount
+        return count == 0 ? String(localized: "Filter") : String(format: String(localized: "Filter (%lld)"), count)
+    }
+
+    private func sizeBinding(_ bytes: Int64) -> Binding<Bool> {
+        Binding(
+            get: { model.filters.minBytes == bytes },
+            set: { on in model.filters.minBytes = on ? bytes : nil }
+        )
+    }
+
+    @ViewBuilder private var filterMenu: some View {
+        Toggle("Running", isOn: $model.filters.running)
+        Toggle("Recently installed", isOn: $model.filters.recentlyInstalled)
+        Toggle("Unused (90+ days)", isOn: $model.filters.unused)
+        Toggle("Intel-only", isOn: $model.filters.intelOnly)
+        Toggle("Duplicates", isOn: $model.filters.duplicates)
+        Divider()
+        Toggle("Homebrew", isOn: $model.filters.homebrew)
+        Toggle("App Store", isOn: $model.filters.appStore)
+        Toggle("Unsigned", isOn: $model.filters.unsigned)
+        Divider()
+        Menu("Larger than") {
+            Toggle("10 MB", isOn: sizeBinding(10_000_000))
+            Toggle("100 MB", isOn: sizeBinding(100_000_000))
+            Toggle("500 MB", isOn: sizeBinding(500_000_000))
+            Toggle("1 GB", isOn: sizeBinding(1_000_000_000))
+        }
+        if model.filters.activeCount > 0 {
+            Divider()
+            Button("Clear Filters") { model.filters = AppFilters() }
+        }
     }
 
     @ViewBuilder private var detail: some View {
@@ -117,6 +181,7 @@ struct AppRow: View {
     let app: InstalledApp
 
     private var used: String {
+        if app.broken { return String(localized: "Damaged or incomplete") }
         if model.isRunning(app) { return String(localized: "Running") }
         guard let date = app.lastUsed else { return String(format: String(localized: "Version %@"), app.version) }
         return String(format: String(localized: "Used %@"), date.formatted(.relative(presentation: .named)))
@@ -161,7 +226,17 @@ struct AppDetail: View {
         VStack(spacing: 0) {
             header
             Divider()
-            if let scan = model.scan {
+            factsPanel
+            Divider()
+            if app.broken {
+                EmptyState(
+                    symbol: "exclamationmark.triangle",
+                    title: String(localized: "This app can’t be removed"),
+                    text: String(localized: "Its bundle is damaged or incomplete, so Banish only lists it. Reinstall it, or remove it with its own installer.")
+                ) {
+                    EmptyView()
+                }
+            } else if let scan = model.scan {
                 List {
                     ForEach(scan.warnings, id: \.self) { warning in
                         HStack {
@@ -203,6 +278,116 @@ struct AppDetail: View {
         return parts.joined(separator: " · ")
     }
 
+    private var sourceTitle: String {
+        switch app.source {
+        case .appStore: return String(localized: "App Store")
+        case .homebrew: return String(localized: "Homebrew")
+        case .direct: return String(localized: "Direct")
+        }
+    }
+
+    private var developerText: String {
+        app.developer ?? String(localized: "Unknown developer")
+    }
+
+    private var installedText: String {
+        app.installDate.map { $0.formatted(date: .abbreviated, time: .omitted) }
+            ?? String(localized: "Unknown")
+    }
+
+    private var lastOpenedText: String {
+        if model.isRunning(app) { return String(localized: "Running now") }
+        return app.lastUsed.map { $0.formatted(date: .abbreviated, time: .shortened) }
+            ?? String(localized: "Never")
+    }
+
+    /// nil until the footprint scan finishes. Associated data excludes the app
+    /// bundle; cache counts Caches only; reclaimable counts every unblocked item.
+    private var storageStats: (data: Int64, cache: Int64, footprint: Int64, reclaimable: Int64)? {
+        guard let scan = model.scan, !app.broken else { return nil }
+        let others = scan.candidates.filter { $0.category != .application }
+        return (
+            data: others.compactMap(\.bytes).reduce(0, +),
+            cache: others.filter { $0.category == .cache }.compactMap(\.bytes).reduce(0, +),
+            footprint: scan.candidates.compactMap(\.bytes).reduce(0, +),
+            reclaimable: scan.candidates.filter { $0.eligibility != .blocked }.compactMap(\.bytes).reduce(0, +)
+        )
+    }
+
+    private var scanningText: String {
+        app.broken ? String(localized: "Not available") : String(localized: "Scanning…")
+    }
+
+    private var factRows: [(String, String)] {
+        var rows: [(String, String)] = [
+            (String(localized: "Developer"), developerText),
+            (String(localized: "Team ID"), app.teamID ?? String(localized: "Unknown")),
+            (String(localized: "Source"), sourceTitle),
+            (String(localized: "Installed"), installedText),
+            (String(localized: "Last opened"), lastOpenedText),
+            (String(localized: "Location"), model.shortPath(app.url)),
+            (String(localized: "Bundle size"), formattedBytes(app.bytes))
+        ]
+        if let stats = storageStats {
+            rows.append((String(localized: "Associated data"), formattedBytes(stats.data)))
+            rows.append((String(localized: "Caches"), formattedBytes(stats.cache)))
+            rows.append((String(localized: "Total footprint"), formattedBytes(stats.footprint)))
+            rows.append((String(localized: "Reclaimable"), formattedBytes(stats.reclaimable)))
+        } else {
+            rows.append((String(localized: "Associated data"), scanningText))
+            rows.append((String(localized: "Total footprint"), scanningText))
+            rows.append((String(localized: "Reclaimable"), scanningText))
+        }
+        return rows
+    }
+
+    private var factsPanel: some View {
+        LazyVGrid(
+            columns: [GridItem(.adaptive(minimum: 250), spacing: 14, alignment: .leading)],
+            alignment: .leading, spacing: 5
+        ) {
+            ForEach(factRows, id: \.0) { label, value in
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(label)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 104, alignment: .leading)
+                    Text(value)
+                        .font(.caption)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .textSelection(.enabled)
+                        .help(value)
+                }
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var infoText: String {
+        var lines = [
+            "\(app.name) \(app.version)",
+            "Bundle ID: \(app.bundleID)",
+            "Developer: \(developerText)",
+            "Team ID: \(app.teamID ?? "Unknown")",
+            "Source: \(sourceTitle)",
+            "Installed: \(installedText)",
+            "Last opened: \(lastOpenedText)",
+            "Path: \(app.url.path)",
+            "Bundle size: \(formattedBytes(app.bytes))",
+            "Facts: \(facts)"
+        ]
+        if let stats = storageStats {
+            lines.append("Associated data: \(formattedBytes(stats.data))")
+            lines.append("Caches: \(formattedBytes(stats.cache))")
+            lines.append("Total footprint: \(formattedBytes(stats.footprint))")
+            lines.append("Reclaimable: \(formattedBytes(stats.reclaimable))")
+        }
+        return lines.joined(separator: "\n")
+    }
+
     /// The app, then what is ticked by default, then the rest, then what stays.
     private func order(_ item: Candidate) -> Int {
         if item.category == .application { return 0 }
@@ -227,12 +412,14 @@ struct AppDetail: View {
                     .help("Facts read from the app bundle and its code signature")
             }
             Spacer()
-            if let scan = model.scan {
-                VStack(alignment: .trailing, spacing: 3) {
+            VStack(alignment: .trailing, spacing: 3) {
+                if let scan = model.scan {
                     Text(formattedBytes(scan.candidates.compactMap(\.bytes).reduce(0, +)))
                         .font(.title2.weight(.semibold))
                         .monospacedDigit()
-                    HStack(spacing: 8) {
+                }
+                HStack(spacing: 8) {
+                    if let scan = model.scan, !app.broken {
                         Button("Clear Caches & Logs…") { model.openCacheCleanup(app) }
                             .controlSize(.small)
                             .disabled(model.busy || model.quitting)
@@ -257,6 +444,14 @@ struct AppDetail: View {
                                 .help("Keep this app out of every removal, including batch removal")
                         }
                     }
+                    Button("Show in Finder") { model.reveal(app.url) }
+                        .controlSize(.small)
+                    Menu("Copy") {
+                        Button("Copy Info") { model.copy(infoText) }
+                        Button("Copy Bundle ID") { model.copy(app.bundleID) }
+                        Button("Copy Path") { model.copy(app.url.path) }
+                    }
+                    .fixedSize()
                 }
             }
         }
