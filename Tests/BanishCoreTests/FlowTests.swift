@@ -1031,3 +1031,160 @@ struct CacheCleanupTests {
         }
     }
 }
+
+@Suite("Overlapping apps")
+struct OverlapTests {
+    @Test("Two copies of one app removed one after another leave no shared file behind")
+    func sequentialDuplicates() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.app("Applications/Alpha.app", id: "org.acme.alpha", name: "Alpha")
+        try f.app("Applications/Old/Alpha Copy.app", id: "org.acme.alpha", name: "Alpha")
+        try f.write("Library/Caches/org.acme.alpha/x", "cache")
+        try f.write("Library/Application Support/Alpha/data", "data")
+
+        let coordinator = f.coordinator()
+
+        // First copy: only the app is certain, shared data stays because a copy remains.
+        let (first, firstScan) = try await f.scan("org.acme.alpha", at: "Applications/Alpha.app")
+        let firstPreselected = Set(firstScan.candidates.filter(\.preselected).map(\.id))
+        #expect(firstPreselected == [first.url.path])
+        let firstEntry = try await coordinator.execute(
+            app: first, candidates: firstScan.candidates, selection: firstPreselected, isRunning: { false })
+        #expect(firstEntry.items.allSatisfy { $0.outcome == .moved })
+        #expect(f.exists("Library/Caches/org.acme.alpha/x"))
+        #expect(f.exists("Library/Application Support/Alpha/data"))
+
+        // Second copy alone: its cache is now certain and offered once.
+        let (second, secondScan) = try await f.scan("org.acme.alpha")
+        #expect(second.url.path == f.url("Applications/Old/Alpha Copy.app").path)
+        let cache = try #require(secondScan.candidates.first { $0.category == .cache })
+        #expect(cache.preselected)
+        let secondEntry = try await coordinator.execute(
+            app: second, candidates: secondScan.candidates,
+            selection: Set(secondScan.candidates.filter(\.preselected).map(\.id)), isRunning: { false })
+        #expect(secondEntry.items.allSatisfy { $0.outcome == .moved })
+        #expect(!f.exists("Applications/Old/Alpha Copy.app"))
+        #expect(!f.exists("Library/Caches/org.acme.alpha"))
+        // The name-matched support folder was never preselected, so it stays.
+        #expect(f.exists("Library/Application Support/Alpha/data"))
+
+        // No path was recorded twice across the two entries.
+        let moved = (firstEntry.items + secondEntry.items).filter { $0.outcome == .moved }
+        #expect(Set(moved.map(\.original.path)).count == moved.count)
+
+        for entry in [secondEntry, firstEntry] {
+            #expect(try await coordinator.putBackAll(entryID: entry.id).isEmpty)
+        }
+        #expect(f.exists("Applications/Alpha.app/Contents/Info.plist"))
+        #expect(f.exists("Applications/Old/Alpha Copy.app/Contents/Info.plist"))
+        #expect(try String(contentsOf: f.url("Library/Caches/org.acme.alpha/x"), encoding: .utf8) == "cache")
+        #expect(try String(contentsOf: f.url("Library/Application Support/Alpha/data"), encoding: .utf8) == "data")
+    }
+
+    @Test("Duplicate copies in a batch leave shared data to Leftovers and all of it comes back")
+    func batchThenLeftovers() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.app("Applications/Alpha.app", id: "org.acme.alpha", name: "Alpha")
+        try f.app("Applications/Old/Alpha Copy.app", id: "org.acme.alpha", name: "Alpha Copy")
+        try f.write("Library/Caches/org.acme.alpha/x", "cache")
+        try f.write("Library/Logs/org.acme.alpha/y", "log")
+
+        let apps = try f.inventory()
+        let scanner = FootprintScanner(policy: f.policy)
+        var scans: [String: ScanResult] = [:]
+        for app in apps { scans[app.url.path] = try await scanner.scan(app, inventory: apps) }
+        let plan = BatchPlanner.make(apps: apps, scans: scans)
+        #expect(plan.count == 2)
+        #expect(plan.allSatisfy { $0.plan.count == 1 && $0.plan.first?.category == .application })
+        #expect(Set(plan.flatMap { $0.plan.map(\.id) }).count == 2)
+
+        let coordinator = f.coordinator()
+        var entries: [HistoryEntry] = []
+        for item in plan {
+            entries.append(try await coordinator.execute(
+                app: item.app, candidates: item.plan,
+                selection: Set(item.plan.map(\.id)), isRunning: { false }))
+        }
+        #expect(f.exists("Library/Caches/org.acme.alpha/x"))
+        #expect(f.exists("Library/Logs/org.acme.alpha/y"))
+
+        // Leftovers offers the shared data once, attributed to a removed app.
+        var frozen: [String: String] = [:]
+        for entry in entries {
+            for item in entry.items where item.category == .application && item.outcome == .moved {
+                frozen[item.bundleID] = frozen[item.bundleID] ?? entry.appName
+            }
+        }
+        let leftovers = await OrphanScanner(policy: f.policy).scan(
+            installedBundleIDs: [], frozenBundleIDs: frozen, inventoryComplete: true)
+        #expect(Set(leftovers.candidates.map(\.url.path)) == [
+            f.url("Library/Caches/org.acme.alpha").path,
+            f.url("Library/Logs/org.acme.alpha").path
+        ])
+        #expect(leftovers.candidates.allSatisfy { $0.eligibility == .manual && !$0.preselected })
+
+        let cleanup = try await coordinator.executeCleanup(
+            title: "Leftovers", candidates: leftovers.candidates,
+            selection: Set(leftovers.candidates.map(\.id)))
+        #expect(!f.exists("Library/Caches/org.acme.alpha"))
+        #expect(!f.exists("Library/Logs/org.acme.alpha"))
+
+        // Every moved path is recorded by exactly one entry, batch or cleanup.
+        let moved = (entries + [cleanup]).flatMap { entry in
+            entry.items.filter { $0.outcome == .moved }.map(\.original.path)
+        }
+        #expect(Set(moved).count == moved.count)
+
+        for entry in [cleanup] + entries {
+            #expect(try await coordinator.putBackAll(entryID: entry.id).isEmpty)
+        }
+        #expect(f.exists("Applications/Alpha.app/Contents/Info.plist"))
+        #expect(f.exists("Applications/Old/Alpha Copy.app/Contents/Info.plist"))
+        #expect(try String(contentsOf: f.url("Library/Caches/org.acme.alpha/x"), encoding: .utf8) == "cache")
+        #expect(try String(contentsOf: f.url("Library/Logs/org.acme.alpha/y"), encoding: .utf8) == "log")
+    }
+
+    @Test("A helper ID that matches another installed app never claims its files")
+    func helperIDSharedWithInstalledApp() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.app("Applications/A.app", id: "org.acme.a", name: "A")
+        try f.app("Applications/A.app/Contents/XPCServices/H.xpc", id: "org.acme.a.helper", name: "H")
+        try f.app("Applications/Helper.app", id: "org.acme.a.helper", name: "Helper")
+        try f.write("Library/Caches/org.acme.a/core", "a")
+        try f.write("Library/Caches/org.acme.a.helper/shared", "h")
+
+        let apps = try f.inventory()
+        let a = try #require(apps.first {
+            $0.bundleID == "org.acme.a" && $0.url.path == f.url("Applications/A.app").path
+        })
+        #expect(a.helperIDs.contains("org.acme.a.helper"))
+        let helper = try #require(apps.first {
+            $0.url.path == f.url("Applications/Helper.app").path
+        })
+        #expect(helper.bundleID == "org.acme.a.helper")
+
+        let scanner = FootprintScanner(policy: f.policy)
+        let aScan = try await scanner.scan(a, inventory: apps)
+        let helperScan = try await scanner.scan(helper, inventory: apps)
+        let aPaths = Set(aScan.candidates.map(\.url.path))
+        let helperPaths = Set(helperScan.candidates.map(\.url.path))
+
+        #expect(aPaths.contains(f.url("Library/Caches/org.acme.a").path))
+        #expect(!aPaths.contains(f.url("Library/Caches/org.acme.a.helper").path))
+        #expect(helperPaths.contains(f.url("Library/Caches/org.acme.a.helper").path))
+        #expect(!helperPaths.contains(f.url("Library/Caches/org.acme.a").path))
+        #expect(aPaths.isDisjoint(with: helperPaths))
+
+        let plan = BatchPlanner.make(apps: [a, helper], scans: [
+            a.url.path: aScan, helper.url.path: helperScan
+        ])
+        let planned = plan.flatMap { $0.plan.map(\.url.path) }
+        #expect(Set(planned).count == planned.count)
+        #expect(Set(planned) == [
+            f.url("Applications/A.app").path,
+            f.url("Applications/Helper.app").path,
+            f.url("Library/Caches/org.acme.a").path,
+            f.url("Library/Caches/org.acme.a.helper").path
+        ])
+    }
+}

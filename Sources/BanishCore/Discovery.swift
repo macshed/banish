@@ -6,6 +6,7 @@ public enum SizeCalculator {
     /// Allocated bytes on disk. Never follows symlinks or crosses volumes.
     /// A partial estimate is returned; it throws only when nothing could be read.
     public static func measure(_ url: URL) throws -> Int64 {
+        try Task.checkCancellation()
         _ = try FileSafety.identity(url)
 
         guard let root = strdup(url.path) else {
@@ -29,7 +30,7 @@ public enum SizeCalculator {
 
         while let entry = fts_read(tree) {
             visited += 1
-            if visited % 512 == 0 { try Task.checkCancellation() }
+            if visited % 256 == 0 { try Task.checkCancellation() }
 
             switch Int32(entry.pointee.fts_info) {
             case FTS_F:
@@ -67,11 +68,16 @@ public enum SizeCalculator {
                 next += 1
                 group.addTask { (index, try? measure(urls[index])) }
             }
-            for _ in 0..<limit { add() }
+            for _ in 0..<max(1, limit) { add() }
             for await (index, size) in group {
+                if Task.isCancelled {
+                    group.cancelAll()
+                    break
+                }
                 await onResult(index, size)
                 add()
             }
+            group.cancelAll()
         }
     }
 
