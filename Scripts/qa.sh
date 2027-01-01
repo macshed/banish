@@ -138,6 +138,8 @@ AFTER="$(history_hash)"
 step "Disk image and checksum"
 if [ "${DMG:-1}" = "0" ]; then
     echo "DMG skipped (DMG=0)."
+elif [ -f "dist/Banish-$VERSION.dmg.sha256" ]; then
+    (cd dist && shasum -a 256 -c "Banish-$VERSION.dmg.sha256")
 elif ls dist/Banish-*.dmg >/dev/null 2>&1; then
     (cd dist && for f in Banish-*.dmg.sha256; do shasum -a 256 -c "$f"; done)
 elif [ "${QA_SKIP_BUILD:-0}" = "1" ]; then
@@ -158,4 +160,4 @@ fi
 rm -rf "$RENDER_DIR"
 
 printf '\nAll automated checks passed.\n'
-printf 'Manual steps in QA.md (Parts 2-10) are NOT verified by this script.\n'
+printf 'Manual steps in QA.md (Parts 2-11) are NOT verified by this script.\n'
