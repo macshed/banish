@@ -50,6 +50,11 @@
 
 ### Fixed
 
+- Edge-case UI pass: the Leftovers toolbar uses two rows so long translated labels never
+  squeeze the search field at the minimum window width; long History paths and entry names
+  truncate with tooltips instead of pushing Put Back aside; the Apps sidebar footer wraps
+  without squeezing Select/Done. Several apps moved to the Trash between polls are offered one
+  after another, and apps that are no longer installed are dropped from a batch selection.
 - Overlapping apps never move the same path twice: two copies of one app removed one after the
   other keep shared data until the last copy goes, a batch plus a later Leftovers cleanup record
   every moved path exactly once, and an app whose helper identifier matches another installed

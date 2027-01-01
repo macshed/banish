@@ -69,10 +69,13 @@ struct AppsView: View {
                 }
                 .font(.caption)
                 .foregroundStyle(.secondary)
-                Spacer()
+                .lineLimit(3)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 4)
                 Button(model.batchMode ? String(localized: "Done") : "Select…") { model.toggleBatchMode() }
                     .buttonStyle(.borderless)
                     .font(.caption)
+                    .fixedSize()
                     .disabled(model.busy || model.quitting || model.loading)
                     .help(model.batchMode ? "Stop choosing apps" : "Choose several apps to remove together")
             }

@@ -119,7 +119,7 @@ struct RootView: View {
             "\(model.trashedAppName.isEmpty ? "An app" : model.trashedAppName) was moved to the Trash",
             isPresented: Binding(
                 get: { model.trashedApp != nil },
-                set: { if !$0 { model.trashedApp = nil } }
+                set: { if !$0 { model.dismissTrashedApp() } }
             )
         ) {
             Button("Check Leftovers") { model.checkTrashLeftovers() }
