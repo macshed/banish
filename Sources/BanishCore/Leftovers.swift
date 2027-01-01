@@ -3,6 +3,11 @@ import Foundation
 public struct CleanupScanResult: Sendable {
     public let candidates: [Candidate]
     public let warnings: [String]
+
+    public init(candidates: [Candidate], warnings: [String]) {
+        self.candidates = candidates
+        self.warnings = warnings
+    }
 }
 
 /// Files in `~/Library` whose identifier matches no app on this Mac. Never preselected.
@@ -18,6 +23,14 @@ public struct OrphanScanner: Sendable {
     ) {
         self.policy = policy
         self.isKnownApp = isKnownApp
+    }
+
+    // Inventory identifiers are normalized once before checking a list of files.
+    static func isClaimed(_ token: String, by installed: Set<String>) -> Bool {
+        let token = token.lowercased()
+        return installed.contains(token) || token.indices.contains { index in
+            token[index] == "." && installed.contains(String(token[..<index]))
+        }
     }
 
     public func scan(
@@ -46,21 +59,28 @@ public struct OrphanScanner: Sendable {
         var seen = Set<String>()
 
         // Containers and group containers are left out: their names prove too little.
-        for (category, folder) in policy.roots
+        scanRoots: for (category, folder) in policy.roots
         where ![.containers, .groups, .launchAgents].contains(category) {
-            guard let root = try? FileSafety.identity(folder), root.directory else { continue }
+            guard !Task.isCancelled else { break }
 
+            let root: FileIdentity
             let urls: [URL]
             do {
+                try FileSafety.verifyAncestors(of: folder)
+                root = try FileSafety.identity(folder)
+                guard root.directory else { continue }
                 urls = try FileManager.default.contentsOfDirectory(
                     at: folder, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]
                 )
+            } catch let error as POSIXError where error.code == .ENOENT {
+                continue
             } catch {
                 warnings.insert("\(category.rawValue) could not be read.")
                 continue
             }
 
             for url in urls {
+                guard !Task.isCancelled else { break scanRoots }
                 var token = url.lastPathComponent
                 guard !PathPolicy.isProtectedName(token) else { continue }
 
@@ -85,7 +105,7 @@ public struct OrphanScanner: Sendable {
                 let lower = token.lowercased()
                 guard PathPolicy.isIdentifierShaped(token),
                       // Installed, or a helper of something installed.
-                      !installed.contains(where: { lower == $0 || lower.hasPrefix($0 + ".") }),
+                      !Self.isClaimed(token, by: installed),
                       !isKnownApp(token),
                       seen.insert(url.path).inserted,
                       let identity = try? FileSafety.identity(url),
@@ -117,7 +137,7 @@ public struct OrphanScanner: Sendable {
                     confidence: confidence,
                     eligibility: inventoryComplete ? eligibility : .blocked,
                     reason: inventoryComplete ? reason :
-                        "Not every Applications folder could be read, so nothing can be removed here.",
+                        "Banish needs a complete app list and readable history before moving leftovers.",
                     identity: identity, root: root
                 ))
             }

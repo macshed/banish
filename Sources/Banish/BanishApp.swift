@@ -39,10 +39,7 @@ struct BanishApp: App {
                         .keyboardShortcut(KeyEquivalent(Character("\(index + 1)")), modifiers: .command)
                 }
                 Divider()
-                Button("Refresh") {
-                    model.refresh()
-                    if model.tab == .leftovers { model.loadLeftovers() }
-                }
+                Button("Refresh") { model.refresh() }
                     .keyboardShortcut("r", modifiers: .command)
                 Button("Move to Trash…") { model.removeShortcut() }
                     .keyboardShortcut(.delete, modifiers: .command)
@@ -86,16 +83,17 @@ struct RootView: View {
             model.open(app)
             return true
         }
-        .confirmationDialog(confirmTitle, isPresented: $model.confirming) {
-            Button("Move to Trash", role: .destructive) { model.remove() }
+        .confirmationDialog(confirmTitle, isPresented: $model.confirming, presenting: model.removalRequest) { request in
+            Button("Move to Trash", role: .destructive) { model.remove(request) }
             Button("Cancel", role: .cancel) {}
-        } message: {
+        } message: { _ in
             Text("Only the ticked items move. You can put them back until you empty the Trash.")
         }
-        .alert("Quit \(model.selectedApp?.name ?? "the app") first?", isPresented: $model.quitPrompt) {
-            Button("Quit") { model.quitSelected() }
+        .alert("Quit \(model.removalRequest?.app?.name ?? "the app") first?",
+               isPresented: $model.quitPrompt, presenting: model.removalRequest) { request in
+            Button("Quit") { model.quitSelected(request) }
             Button("Cancel", role: .cancel) {}
-        } message: {
+        } message: { _ in
             Text("Save your work. Banish asks it to quit and never forces it.")
         }
         .alert("Banish", isPresented: Binding(
@@ -109,9 +107,11 @@ struct RootView: View {
     }
 
     private var confirmTitle: String {
-        let plan = model.tab == .leftovers ? model.leftoverPlan : model.plan
+        guard let request = model.removalRequest else { return "Move to Trash?" }
+        let plan = request.plan
         let size = formattedBytes(plan.compactMap(\.bytes).reduce(0, +))
-        return "Move \(plan.count) item\(plan.count == 1 ? "" : "s") (\(size)) to the Trash?"
+        let name = request.app?.name ?? "Leftovers"
+        return "\(name) · Move \(plan.count) item\(plan.count == 1 ? "" : "s") (\(size)) to the Trash?"
     }
 }
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Recover items renamed by the Trash if Banish quits before saving their new paths.
+- Recheck installed apps before moving leftovers and keep files an app may now use.
+- Move the exact selection shown in the confirmation, including after waiting for an app to quit.
+- Show scan errors with a retry button and give leftover removals their own result with Put Back.
+
 ## 0.2.0-beta.2 (2027-01-01)
 
 ### Changed

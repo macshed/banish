@@ -314,12 +314,15 @@ struct RemovalTests {
         #expect(f.exists("Applications/A.app"))
     }
 
-    @Test("A crash between move and record is repaired from the disk")
+    @Test("A crash between move and record is repaired even when Trash renamed the item")
     func recovery() async throws {
         let (f, app, scan) = try await setUp(); defer { f.remove() }
-        _ = try await f.coordinator().execute(
+        try f.write("Trash/org.acme.a/older")
+        let entry = try await f.coordinator().execute(
             app: app, candidates: scan.candidates,
             selection: Set(scan.candidates.map(\.id)), isRunning: { false })
+        let cache = try #require(entry.items.first { $0.category == .cache })
+        #expect(cache.trashed?.lastPathComponent != "org.acme.a")
 
         // Rewind the manifest to what was on disk before the first move.
         let file = f.url("Library/Application Support/Banish/history.json")
@@ -330,8 +333,13 @@ struct RemovalTests {
         }
         try JSONEncoder().encode(entries).write(to: file)
 
-        let repaired = try await f.coordinator().history()
+        let coordinator = f.coordinator()
+        let repaired = try await coordinator.history()
         #expect(repaired[0].items.allSatisfy { $0.outcome == .moved && $0.trashed != nil })
+        #expect(repaired[0].items.first { $0.category == .cache }?.trashed?.path == cache.trashed?.path)
+        #expect(try await coordinator.putBackAll(entryID: entry.id).isEmpty)
+        #expect(f.exists("Library/Caches/org.acme.a/x"))
+        #expect(f.exists("Trash/org.acme.a/older"))
     }
 
     @Test("History written by 0.1 is still read and can be put back")
@@ -370,6 +378,64 @@ struct RemovalTests {
         #expect(!f.exists("Library/Caches/net.other.tool"))
         #expect(try await coordinator.putBackAll(entryID: entry.id).isEmpty)
         #expect(f.exists("Library/Caches/net.other.tool/x"))
+    }
+
+    @Test("Leftovers stay when an app claims them after review",
+          arguments: ["net.other.tool", "net.other", "net.other.sibling"])
+    func staleLeftovers(installedID: String) async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.write("Library/Caches/net.other.tool/x")
+        let scan = await OrphanScanner(policy: f.policy)
+            .scan(installedBundleIDs: [], frozenBundleIDs: [:], inventoryComplete: true)
+        let candidate = try #require(scan.candidates.first)
+        try f.app("Applications/New.app", id: installedID, name: "New")
+        let coordinator = f.coordinator()
+
+        await #expect(throws: BanishError.self) {
+            _ = try await coordinator.executeCleanup(
+                title: "Leftovers", candidates: scan.candidates, selection: [candidate.id])
+        }
+        #expect(f.exists("Library/Caches/net.other.tool/x"))
+        #expect(try await coordinator.history().isEmpty)
+    }
+
+    @Test("Leftovers stay when Launch Services finds an app outside Applications")
+    func registeredApp() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.write("Library/Caches/net.other.tool/x")
+        let scan = await OrphanScanner(policy: f.policy)
+            .scan(installedBundleIDs: [], frozenBundleIDs: [:], inventoryComplete: true)
+        let candidate = try #require(scan.candidates.first)
+        let coordinator = OperationCoordinator(policy: f.policy, trashService: f.trash, launchControl: f.launch) {
+            $0 == "net.other.tool"
+        }
+
+        await #expect(throws: BanishError.self) {
+            _ = try await coordinator.executeCleanup(
+                title: "Leftovers", candidates: scan.candidates, selection: [candidate.id])
+        }
+        #expect(f.exists("Library/Caches/net.other.tool/x"))
+        #expect(try await coordinator.history().isEmpty)
+    }
+
+    @Test("A replaced Applications root blocks leftover removal")
+    func inaccessibleInventory() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        try f.write("Library/Caches/net.other.tool/x")
+        let scan = await OrphanScanner(policy: f.policy)
+            .scan(installedBundleIDs: [], frozenBundleIDs: [:], inventoryComplete: true)
+        let candidate = try #require(scan.candidates.first)
+        try FileManager.default.moveItem(at: f.url("Applications"), to: f.url("Moved"))
+        try FileManager.default.createSymbolicLink(at: f.url("Applications"), withDestinationURL: f.url("Moved"))
+        let coordinator = f.coordinator()
+
+        #expect(try !AppDiscovery(policy: f.policy).load().warnings.isEmpty)
+        await #expect(throws: BanishError.self) {
+            _ = try await coordinator.executeCleanup(
+                title: "Leftovers", candidates: scan.candidates, selection: [candidate.id])
+        }
+        #expect(f.exists("Library/Caches/net.other.tool/x"))
+        #expect(try await coordinator.history().isEmpty)
     }
 
     @Test("Items changed since the scan are left alone")

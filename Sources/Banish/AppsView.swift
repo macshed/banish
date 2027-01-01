@@ -57,7 +57,7 @@ struct AppsView: View {
     @ViewBuilder private var detail: some View {
         if let app = model.selectedApp {
             AppDetail(app: app)
-        } else if let done = model.lastRemoval {
+        } else if let done = model.lastRemoval, done.items.first?.source != .orphan {
             RemovalResult(entry: done)
         } else {
             EmptyState(
@@ -126,6 +126,11 @@ struct AppDetail: View {
                 }
                 .listStyle(.inset)
                 RemoveBar(plan: model.plan)
+            } else if let error = model.scanError {
+                EmptyState(symbol: "exclamationmark.circle", title: "Couldn’t inspect \(app.name)", text: error) {
+                    Button("Refresh") { model.refresh() }
+                        .disabled(model.loading || model.busy || model.quitting)
+                }
             } else {
                 ProgressView("Finding \(app.name)’s files…")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -181,11 +186,20 @@ struct RemovalResult: View {
 
     var body: some View {
         let stayed = entry.items.filter { $0.outcome != .moved }
+        let appMoved = entry.items.contains { $0.category == .application && $0.outcome == .moved }
+        let title = if stayed.isEmpty && appMoved {
+            "\(entry.appName) is in the Trash"
+        } else if stayed.isEmpty {
+            "\(entry.movedCount) item\(entry.movedCount == 1 ? "" : "s") moved to the Trash"
+        } else {
+            "\(entry.movedCount) of \(entry.items.count) items moved"
+        }
         VStack(spacing: 0) {
             EmptyState(
                 symbol: stayed.isEmpty ? "checkmark.circle" : "exclamationmark.circle",
-                title: stayed.isEmpty ? "\(entry.appName) is in the Trash" : "\(entry.movedCount) of \(entry.items.count) items moved",
-                text: "\(formattedBytes(entry.movedBytes)) moved. The space is freed when you empty the Trash; until then you can undo."
+                title: title,
+                text: entry.movedCount == 0 ? "Review the results below." :
+                    "\(formattedBytes(entry.movedBytes)) moved. You can put the items back until you empty the Trash."
             ) {
                 HStack {
                     Button("Put Back (⌘Z)") { model.putBack(entry.id) }
