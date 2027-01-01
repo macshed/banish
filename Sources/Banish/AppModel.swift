@@ -19,17 +19,14 @@ enum Tab: String, CaseIterable, Identifiable {
     }
 }
 
-enum AppSort: String, CaseIterable, Identifiable {
-    case size = "Size"
-    case lastUsed = "Longest unused"
-    case name = "Name"
-    var id: Self { self }
-
+extension AppSort {
     var title: String {
         switch self {
         case .size: String(localized: "Size")
         case .lastUsed: String(localized: "Longest unused")
         case .name: String(localized: "Name")
+        case .installDate: String(localized: "Install date")
+        case .developer: String(localized: "Developer")
         }
     }
 }
@@ -74,7 +71,21 @@ final class AppModel: ObservableObject {
     }
     @Published var apps: [InstalledApp] = []
     @Published var search = ""
-    @Published var sort: AppSort = .size
+    @Published var sort: AppSort = .size {
+        didSet {
+            guard oldValue != sort else { return }
+            UserDefaults.standard.set(sort.rawValue, forKey: Self.sortKey)
+        }
+    }
+    @Published var filters = AppFilters() {
+        didSet { if oldValue != filters { Self.save(filters) } }
+    }
+    @Published var groupByDeveloper = false {
+        didSet {
+            guard oldValue != groupByDeveloper else { return }
+            UserDefaults.standard.set(groupByDeveloper, forKey: Self.groupKey)
+        }
+    }
     @Published var loading = false
     @Published var inventoryWarnings: [String] = []
     /// Apps Spotlight knows outside the Applications folders (never removable here).
@@ -177,10 +188,23 @@ final class AppModel: ObservableObject {
         (trashedApp as NSString?)?.deletingPathExtension ?? ""
     }
 
+    private static let sortKey = "banish.appSort"
+    private static let filtersKey = "banish.appFilters"
+    private static let groupKey = "banish.groupByDeveloper"
+
     init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil, notifier: RemovalNotifying? = nil) {
         self.policy = policy
         self.operations = operations ?? OperationCoordinator(policy: policy, isKnownApp: Self.isKnownApp)
         self.notifier = notifier ?? (Bundle.main.bundleIdentifier == nil ? NoopNotifier() : UserNotificationPoster())
+        let defaults = UserDefaults.standard
+        if let raw = defaults.string(forKey: Self.sortKey), let saved = AppSort(rawValue: raw) {
+            sort = saved
+        }
+        if let data = defaults.data(forKey: Self.filtersKey),
+           let saved = try? JSONDecoder().decode(AppFilters.self, from: data) {
+            filters = saved
+        }
+        groupByDeveloper = defaults.bool(forKey: Self.groupKey)
         protectedItems = ProtectedItems.load(policy: policy).paths
     }
 
@@ -227,6 +251,19 @@ final class AppModel: ObservableObject {
         if let app = cacheCleanupApp { scanCaches(for: app) }
     }
 
+    private static func save(_ filters: AppFilters) {
+        if let data = try? JSONEncoder().encode(filters) {
+            UserDefaults.standard.set(data, forKey: filtersKey)
+        }
+    }
+
+    /// Offscreen renders and fresh installs start with default list settings.
+    static func resetSavedPreferences() {
+        for key in [sortKey, filtersKey, groupKey] {
+            UserDefaults.standard.removeObject(forKey: key)
+        }
+    }
+
     private nonisolated static let isKnownApp: @Sendable (String) -> Bool = { id in
         if ExternalApps.shared.contains(id) { return true }
         guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id) else { return false }
@@ -236,22 +273,18 @@ final class AppModel: ObservableObject {
     // MARK: - Derived
 
     var visibleApps: [InstalledApp] {
-        apps.filter {
-            !$0.protected &&
-            (search.isEmpty ||
-             $0.name.localizedCaseInsensitiveContains(search) ||
-             $0.bundleID.localizedCaseInsensitiveContains(search))
-        }
-        .sorted { left, right in
-            switch sort {
-            case .size where left.bytes != right.bytes:
-                return (left.bytes ?? -1) > (right.bytes ?? -1)
-            case .lastUsed where left.lastUsed != right.lastUsed:
-                return (left.lastUsed ?? .distantPast) < (right.lastUsed ?? .distantPast)
-            default:
-                return left.name.localizedCaseInsensitiveCompare(right.name) == .orderedAscending
-            }
-        }
+        AppInventory.visible(
+            apps, query: search, filters: filters,
+            context: AppInventoryContext(runningBundleIDs: running), sort: sort)
+    }
+
+    var appSections: [AppSection] {
+        AppInventory.sections(visibleApps)
+    }
+
+    func copy(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
     }
 
     var selectedApp: InstalledApp? { apps.first { $0.url.path == selectedPath } }

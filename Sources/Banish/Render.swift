@@ -38,6 +38,7 @@ enum Render {
 
     private static func render(into folder: URL) async throws {
         NSApplication.shared.setActivationPolicy(.prohibited)
+        AppModel.resetSavedPreferences()
         let fm = FileManager.default
         try fm.createDirectory(at: folder, withIntermediateDirectories: true)
         var buffer = [CChar](repeating: 0, count: Int(PATH_MAX))
@@ -56,7 +57,7 @@ enum Render {
 
         for (name, id, size) in [("Sketchpad", "org.example.sketchpad", 42.0), ("Tunebox", "org.example.tunebox", 18), ("Ledger", "org.example.ledger", 7)] {
             try write("Applications/\(name).app/Contents/Info.plist", PropertyListSerialization.data(
-                fromPropertyList: ["CFBundleIdentifier": id, "CFBundleName": name, "CFBundleShortVersionString": "3.1"],
+                fromPropertyList: ["CFBundleIdentifier": id, "CFBundleName": name, "CFBundleShortVersionString": "3.1", "CFBundleExecutable": "bin"],
                 format: .xml, options: 0))
             try file("Applications/\(name).app/Contents/MacOS/bin", megabytes: size)
             let color: NSColor = name == "Sketchpad" ? .systemOrange : name == "Tunebox" ? .systemTeal : .systemIndigo

@@ -21,6 +21,16 @@
 - macOS integration: `banish://review?path=…` / `?bundle=…` links, **Open With › Banish** and
   Dock drops for `.app` bundles, and a **Review in Banish** Services menu item. All of them only
   select and scan; nothing moves without confirmation.
+- App inventory insights: developer and Team ID from the code signature, install source (App
+  Store receipt, Homebrew Caskroom path, or direct), install date and damaged-bundle detection
+  (listed as protected, never removable); sort by install date or developer, search by developer,
+  Team ID or path, filter by running, recently installed, unused (90+ days), Intel-only,
+  duplicates, Homebrew, App Store, unsigned or minimum size, and group by developer. Sort, filter
+  and grouping choices persist between launches.
+- App detail facts panel with developer, Team ID, source, installed/last opened dates, location,
+  bundle size and, after scanning, associated data, caches, total footprint and reclaimable space,
+  plus Show in Finder and Copy Info/Bundle ID/Path. Damaged bundles show an explanation instead
+  of removal controls.
 - English and Spanish UI strings in `Sources/Banish/Resources/Localizable.xcstrings` (String
   Catalog, 233 keys, checked by `Scripts/check-localization.py`); `Scripts/build-app.sh` copies
   the compiled `en.lproj`/`es.lproj` into `Banish.app`.

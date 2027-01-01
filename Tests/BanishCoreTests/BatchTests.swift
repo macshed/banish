@@ -38,8 +38,11 @@ private struct BatchFixture {
     func app(_ path: String, id: String, name: String) throws {
         let file = try write(path + "/Contents/Info.plist", "placeholder")
         try PropertyListSerialization.data(
-            fromPropertyList: ["CFBundleIdentifier": id, "CFBundleName": name], format: .xml, options: 0
+            fromPropertyList: [
+                "CFBundleIdentifier": id, "CFBundleName": name, "CFBundleExecutable": "bin"
+            ], format: .xml, options: 0
         ).write(to: file)
+        try write(path + "/Contents/MacOS/bin", "")
     }
 
     func scans(for apps: [InstalledApp]) async throws -> [String: ScanResult] {

@@ -91,6 +91,13 @@ public struct InstalledApp: Identifiable, Sendable {
     public var minimumOS: String? = nil
     public var signature: String? = nil
     public var sandboxed: Bool = false
+    public var teamID: String? = nil
+    public var developer: String? = nil
+    public var installDate: Date? = nil
+    public var isAppStore: Bool = false
+    public var source: AppSource = .direct
+    /// A `.app` bundle whose metadata or executable is missing. Listed only.
+    public var broken: Bool = false
 }
 
 public struct Candidate: Identifiable, Sendable {
