@@ -37,11 +37,17 @@ check "only SystemTrash may call trashItem" \
     '.' \
     'trashItem[[:space:]]*\('
 
-# The only external process is /bin/launchctl in SystemLaunchControl.
-check "Process is only allowed in Operations.swift (launchctl)" \
-    '^Sources/BanishCore/Operations\.swift$' \
+# The only external processes are /bin/launchctl in SystemLaunchControl and the
+# read-only `launchctl list` in BackgroundItems.
+check "Process is only allowed in Operations.swift and BackgroundItems.swift (launchctl)" \
+    '^Sources/BanishCore/(Operations|BackgroundItems)\.swift$' \
     '.' \
     '\bProcess[[:space:]]*\(|NSTask|OSAScript'
+
+# BackgroundItems may only read `launchctl list`; never change a service.
+if grep -nE 'bootout|bootstrap|"disable"|"enable"|"unload"|"load"|"kickstart"|"remove"' Sources/BanishCore/BackgroundItems.swift >/dev/null 2>&1; then
+    report "BackgroundItems never changes launch services" "mutating launchctl command in BackgroundItems.swift"
+fi
 
 check "privilege escalation and raw shell removal are forbidden" \
     '^$' \
