@@ -177,15 +177,19 @@ public enum Matcher {
 public struct FootprintScanner: Sendable {
     public let policy: PathPolicy
     public let protectedItems: ProtectedItems
+    /// nil loads `rules.json` from disk for the policy's home when scanning.
+    public let customRules: CustomRules?
     private let codeInfo: @Sendable (URL) -> CodeInfo
 
     public init(
         policy: PathPolicy = PathPolicy(),
         codeInfo: @escaping @Sendable (URL) -> CodeInfo = { CodeInfo.read($0) },
-        protectedItems: ProtectedItems = ProtectedItems()
+        protectedItems: ProtectedItems = ProtectedItems(),
+        customRules: CustomRules? = nil
     ) {
         self.policy = policy
         self.protectedItems = protectedItems
+        self.customRules = customRules
         self.codeInfo = codeInfo
     }
 
@@ -215,6 +219,7 @@ public struct FootprintScanner: Sendable {
         let duplicate = others.first { $0.bundleID.caseInsensitiveCompare(app.bundleID) == .orderedSame }
         let otherIDs = Set(others.flatMap { [$0.bundleID] + $0.helperIDs })
         let otherNames = Set(others.flatMap(\.names))
+        let profile = AppCleanupProfiles.profile(for: app.bundleID, name: app.name)
         var warnings = Set<String>()
 
         var found = [Found(
@@ -308,7 +313,7 @@ public struct FootprintScanner: Sendable {
                        policy.containsProtectedContent(url) {
                         match = Match(
                             confidence: current.confidence, eligibility: .blocked,
-                            reason: "Contains protected files (.git, keys or credentials), so it stays."
+                            reason: DataProtection.protectedDataReason
                         )
                     }
 
@@ -320,6 +325,16 @@ public struct FootprintScanner: Sendable {
                             confidence: .high, eligibility: .standard,
                             reason: "This background item starts a program inside the app."
                         )
+                    }
+
+                    // A known app family may hint at its data folders, unticked only.
+                    // Never replaces an existing match, including a blocked one.
+                    if match == nil, category == .support || category == .cache,
+                       let profile, profile.dataNames.contains(name),
+                       !PathPolicy.isProtectedName(name) {
+                        match = Match(
+                            confidence: .likely, eligibility: .manual,
+                            reason: profile.reasonForData())
                     }
 
                     guard let match else { continue }
@@ -345,6 +360,40 @@ public struct FootprintScanner: Sendable {
             }
         }
 
+        // Local custom rules only add unticked suggestions for this exact app.
+        // A path that already has a candidate (especially a blocked one) keeps it.
+        let activeRules = (customRules ?? CustomRules.load(policy: policy)).enabledRules(for: app.bundleID)
+        if !activeRules.isEmpty {
+            var seen = Set(found.map(\.url.path))
+            for rule in activeRules {
+                for relative in rule.paths {
+                    guard let resolved = try? CustomRules.resolvePath(relative, policy: policy),
+                          !seen.contains(resolved.url.path),
+                          !PathPolicy.isProtectedName(resolved.url.lastPathComponent),
+                          !claimedByAnotherApp(
+                            resolved.url, category: resolved.category, app: app, others: others) else { continue }
+                    do {
+                        let rootInfo = try FileSafety.identity(resolved.root)
+                        guard rootInfo.directory else { continue }
+                        let identity = try FileSafety.identity(resolved.url)
+                        guard identity.device == rootInfo.device else {
+                            warnings.insert("A mounted item in \(resolved.category.rawValue) was skipped.")
+                            continue
+                        }
+                        seen.insert(resolved.url.path)
+                        found.append(Found(
+                            url: resolved.url, category: resolved.category,
+                            match: Match(
+                                confidence: .likely, eligibility: .manual,
+                                reason: "Your custom rule “\(rule.name)”."),
+                            identity: identity, root: rootInfo))
+                    } catch {
+                        continue
+                    }
+                }
+            }
+        }
+
         let protected = ProtectedItems(paths: protectedItems.paths + policy.protectedPaths)
 
         // Blocked items are never moved, so don't spend time sizing them.
@@ -362,6 +411,12 @@ public struct FootprintScanner: Sendable {
                     reason: protected.isProtected(item.url)
                         ? "You protected this item."
                         : "It contains an item you protected.")
+            } else if item.category != .application, match.eligibility != .blocked,
+                      DataProtection.isProtectedPath(item.url, home: policy.home) ||
+                      AppCleanupProfiles.containsProtectedContent(item.url) {
+                match = Match(
+                    confidence: match.confidence, eligibility: .blocked,
+                    reason: DataProtection.protectedDataReason)
             }
             return Candidate(
                 url: item.url,
@@ -382,6 +437,23 @@ public struct FootprintScanner: Sendable {
             warnings: warnings.sorted(),
             notes: notes(for: app)
         )
+    }
+
+    /// A folder named exactly for another installed app is that app's data, not
+    /// something a custom rule for this app may claim.
+    private func claimedByAnotherApp(
+        _ url: URL, category: Category, app: InstalledApp, others: [InstalledApp]
+    ) -> Bool {
+        others.contains { other in
+            let rest = [app] + others.filter { $0.url.path != other.url.path }
+            return Matcher.classify(
+                filename: url.lastPathComponent, bundleID: other.bundleID,
+                appName: other.name, category: category, names: other.names,
+                helperIDs: other.helperIDs,
+                otherIDs: Set(rest.flatMap { [$0.bundleID] + $0.helperIDs }),
+                otherNames: Set(rest.flatMap(\.names))
+            ) != nil
+        }
     }
 
     static func launches(_ plist: URL, inside app: URL) -> Bool {
@@ -438,6 +510,16 @@ public struct FootprintScanner: Sendable {
 
         if names(in: policy.receipts).contains(where: { $0 == id + ".plist" || ($0.hasPrefix(id + ".") && $0.hasSuffix(".plist")) }) {
             notes.append("Installed with a package, which may have put files outside your Library.")
+        }
+
+        if let profile = AppCleanupProfiles.profile(for: app.bundleID, name: app.name) {
+            for note in profile.notes {
+                let ownUninstaller = "This app ships its own uninstaller"
+                if notes.contains(note) { continue }
+                if note.hasPrefix(ownUninstaller),
+                   notes.contains(where: { $0.hasPrefix(ownUninstaller) }) { continue }
+                notes.append(note)
+            }
         }
 
         return notes

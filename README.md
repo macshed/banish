@@ -49,6 +49,13 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
   stays, and **Put Back All (⌘Z)** restores the whole batch.
 - **Tells you what it cannot do**: system extensions, a vendor's own uninstaller, package receipts
   and items in `/Library` that need an administrator are listed as notes and left alone.
+- **Knows common app families**: data-only profiles for Office, Adobe, browsers, Electron apps,
+  JetBrains, VMs, game launchers and VPN/antivirus/driver families add plain-English notes and a
+  few unticked data-folder hints. Licenses, profiles, saves, VMs, Docker volumes and AI models
+  are protected data and never removed.
+- **Custom rules, reviewed by you**: add your own unticked suggestion paths for an app inside the
+  approved Library folders (no scripts, no globs, no network); rules never override a held-back
+  item and can be exported or imported as JSON.
 - **Finds leftovers** of apps that are already gone. Nothing there is ticked for you. Search
   them, group them by bundle ID or developer, sort by largest or name, and reveal kept items
   when you want to see what was left alone and why. Apps installed outside the Applications

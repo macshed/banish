@@ -136,6 +136,9 @@ struct RootView: View {
         .sheet(item: $model.cacheCleanupApp) { app in
             CacheCleanupSheet(app: app).environmentObject(model)
         }
+        .sheet(item: $model.customRulesApp) { app in
+            CustomRulesView(app: app).environmentObject(model)
+        }
         .onOpenURL { ReviewRouter.shared.submit(url: $0) }
         .sheet(item: $model.resetApp) { app in
             ResetAppView(app: app).environmentObject(model)

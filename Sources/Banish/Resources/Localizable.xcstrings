@@ -1335,6 +1335,35 @@
         }
       }
     },
+    "Add Rule": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regel hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir regla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter la règle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ルールを追加"
+          }
+        }
+      }
+    },
     "Anything that may hold your data (preferences, Application Support, containers, web data) waits for you to tick it.": {
       "extractionState": "manual",
       "localizations": {
@@ -2611,6 +2640,64 @@
         }
       }
     },
+    "Custom Rules…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigene Regeln…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas personalizadas…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles personnalisées…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタムルール…"
+          }
+        }
+      }
+    },
+    "Custom rules only add suggestions. Nothing is ticked for you.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigene Regeln fügen nur Vorschläge hinzu. Nichts wird für dich angehakt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las reglas personalizadas solo añaden sugerencias. Nada se marca por ti."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les règles personnalisées ajoutent seulement des suggestions. Rien n’est coché pour vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カスタムルールは候補を追加するだけです。自動でチェックされることはありません。"
+          }
+        }
+      }
+    },
     "Data not attributable to a developer: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -2636,6 +2723,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "開発元に帰属しないデータ: %@"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除"
           }
         }
       }
@@ -3046,6 +3162,35 @@
         }
       }
     },
+    "Export…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportieren…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporter…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "書き出す…"
+          }
+        }
+      }
+    },
     "Facts": {
       "extractionState": "manual",
       "localizations": {
@@ -3216,6 +3361,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ のファイルを検索中…"
+          }
+        }
+      }
+    },
+    "Folder": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpeta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダ"
           }
         }
       }
@@ -3738,6 +3912,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "アプリを検査できない場合、リストが完成するまで残存ファイルの削除は無効のままです。"
+          }
+        }
+      }
+    },
+    "Import…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importieren…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importer…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み込む…"
           }
         }
       }
@@ -4927,6 +5130,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "存在しないアプリのキャッシュ、ログ、環境設定、保存済みの状態は見つかりませんでした。"
+          }
+        }
+      }
+    },
+    "No custom rules for this app yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine eigenen Regeln für diese App."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay reglas personalizadas para esta app."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune règle personnalisée pour cette app pour l’instant."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このアプリのカスタムルールはまだありません。"
           }
         }
       }
@@ -6178,6 +6410,35 @@
         }
       }
     },
+    "Path inside the folder (for example org.example.app/cache)": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfad im Ordner (zum Beispiel org.example.app/cache)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ruta dentro de la carpeta (por ejemplo org.example.app/cache)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chemin dans le dossier (par exemple org.example.app/cache)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダ内のパス（例: org.example.app/cache）"
+          }
+        }
+      }
+    },
     "Personal data": {
       "extractionState": "manual",
       "localizations": {
@@ -7044,6 +7305,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "下の結果を確認してください。"
+          }
+        }
+      }
+    },
+    "Rule name (optional)": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regelname (optional)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de la regla (opcional)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom de la règle (facultatif)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ルール名（任意）"
+          }
+        }
+      }
+    },
+    "Rules only add unticked suggestions for this app. Banish checks every path against the approved Library folders and never runs scripts.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regeln fügen nur nicht angehakte Vorschläge für diese App hinzu. Banish prüft jeden Pfad gegen die zugelassenen Library-Ordner und führt niemals Skripte aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las reglas solo añaden sugerencias no marcadas para esta app. Banish comprueba cada ruta con las carpetas de Library aprobadas y nunca ejecuta scripts."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les règles ajoutent seulement des suggestions non cochées pour cette app. Banish vérifie chaque chemin par rapport aux dossiers Library autorisés et n’exécute jamais de scripts."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ルールはこのアプリの未チェックの候補を追加するだけです。Banish はすべてのパスを承認済みの Library フォルダーで検証し、スクリプトは実行しません。"
           }
         }
       }
