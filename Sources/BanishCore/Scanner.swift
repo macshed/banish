@@ -74,6 +74,13 @@ public enum Matcher {
             )
         }
 
+        // Crash and diagnostic reports: `<id>.plist`, `<id>-<date>…` or `<AppName>-<date>…`.
+        if category == .diagnostics {
+            return classifyDiagnostic(
+                filename, bundleID: bundleID, appName: appName,
+                names: names, otherNames: otherNames)
+        }
+
         let exact = filename == {
             switch category {
             case .preferences, .launchAgents: return bundleID + ".plist"
@@ -118,6 +125,52 @@ public enum Matcher {
             confidence: .likely, eligibility: .manual,
             reason: "Named like the app. Names are not proof of ownership, so check before ticking."
         )
+    }
+
+    /// `filename` starts with `prefix`, then a separator and a `YYYY-MM-DD` date.
+    static func hasDateSuffix(_ filename: String, prefix: String) -> Bool {
+        guard filename.lowercased().hasPrefix(prefix.lowercased()),
+              filename.count > prefix.count + 11 else { return false }
+        let rest = filename.dropFirst(prefix.count)
+        guard rest.first == "-" || rest.first == "_" else { return false }
+        return String(rest.dropFirst()).range(
+            of: #"^\d{4}-\d{2}-\d{2}"#, options: .regularExpression) != nil
+    }
+
+    private static func classifyDiagnostic(
+        _ filename: String, bundleID: String, appName: String,
+        names: Set<String>, otherNames: Set<String>
+    ) -> Match? {
+        if filename == bundleID || filename == bundleID + ".plist" {
+            return Match(
+                confidence: .high, eligibility: .standard,
+                reason: "Named exactly for the app's identifier. The app writes it again if needed."
+            )
+        }
+
+        let lower = filename.lowercased()
+        guard [".ips", ".crash", ".diag"].contains(where: { lower.hasSuffix($0) }) else { return nil }
+
+        if hasDateSuffix(filename, prefix: bundleID) {
+            return Match(
+                confidence: .high, eligibility: .standard,
+                reason: "This report is named for the app's identifier and a date. The app writes it again if needed."
+            )
+        }
+
+        for name in names.union([appName])
+        where name.count >= 4 &&
+            !genericNames.contains(name.lowercased()) &&
+            !otherNames.contains(where: { $0.caseInsensitiveCompare(name) == .orderedSame }) {
+            if hasDateSuffix(filename, prefix: name) {
+                return Match(
+                    confidence: .likely, eligibility: .manual,
+                    reason: "This report is named like the app. Names are not proof of ownership, so check before ticking."
+                )
+            }
+        }
+
+        return nil
     }
 }
 

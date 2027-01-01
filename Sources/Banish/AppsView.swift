@@ -420,6 +420,10 @@ struct AppDetail: View {
                 }
                 HStack(spacing: 8) {
                     if let scan = model.scan, !app.broken {
+                        Button("Reset App…") { model.openReset(app) }
+                            .controlSize(.small)
+                            .disabled(model.busy || model.quitting)
+                            .help("Move caches, logs, saved state and web data to the Trash while keeping the app installed")
                         Button("Clear Caches & Logs…") { model.openCacheCleanup(app) }
                             .controlSize(.small)
                             .disabled(model.busy || model.quitting)

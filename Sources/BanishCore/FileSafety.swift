@@ -286,7 +286,12 @@ public struct PathPolicy: Sendable {
             (.savedState, "Saved Application State"),
             (.web, "HTTPStorages"),
             (.web, "WebKit"),
-            (.launchAgents, "LaunchAgents")
+            (.web, "Cookies"),
+            (.launchAgents, "LaunchAgents"),
+            (.scripts, "Application Scripts"),
+            (.diagnostics, "Logs/DiagnosticReports"),
+            (.diagnostics, "Logs/CrashReporter"),
+            (.diagnostics, "Application Support/CrashReporter")
         ]
         return folders.map { ($0.0, library.appendingPathComponent($0.1)) }
     }

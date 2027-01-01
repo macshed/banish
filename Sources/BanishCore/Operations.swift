@@ -265,9 +265,9 @@ public actor OperationCoordinator {
     }
 
     /// The manifest is on disk before anything moves.
-    private func record(_ title: String, _ plan: [Candidate]) throws {
+    private func record(_ title: String, _ plan: [Candidate], kind: HistoryKind) throws {
         entries.insert(
-            HistoryEntry(id: UUID(), appName: title, date: Date(), items: plan.map { HistoryItem(candidate: $0) }),
+            HistoryEntry(id: UUID(), appName: title, date: Date(), items: plan.map { HistoryItem(candidate: $0) }, kind: kind),
             at: 0
         )
 
@@ -310,7 +310,7 @@ public actor OperationCoordinator {
             throw BanishError.unavailable("\(app.name) is running. Quit it first. Nothing was moved.")
         }
 
-        try record(app.name, plan)
+        try record(app.name, plan, kind: .uninstall)
 
         var appStayed = false
 
@@ -370,7 +370,7 @@ public actor OperationCoordinator {
             throw BanishError.unavailable("An installed app may use one of these items. Scan for leftovers again.")
         }
 
-        try record(title, plan)
+        try record(title, plan, kind: .cleanup)
 
         for index in plan.indices {
             move(plan[index], index: index)
@@ -418,7 +418,64 @@ public actor OperationCoordinator {
             throw BanishError.unavailable("\(app.name) is running. Quit it first. Nothing was moved.")
         }
 
-        try record("Caches and logs — \(app.name)", plan)
+        try record("Caches and logs — \(app.name)", plan, kind: .cleanup)
+
+        for index in plan.indices {
+            move(plan[index], index: index)
+            try save()
+        }
+
+        return entries[0]
+    }
+
+    /// Resets an app that stays installed: moves the selected caches, logs, saved
+    /// state and web data (or opted-in preferences/support) to the Trash. The app
+    /// bundle itself is never in the plan, and nothing moves while it runs.
+    public func executeReset(
+        app: InstalledApp,
+        candidates: [Candidate],
+        selection: Set<String>,
+        isRunning: @Sendable () async -> Bool
+    ) async throws -> HistoryEntry {
+        try begin()
+        defer { busy = false }
+
+        guard !app.protected else {
+            throw BanishError.unsafe("Protected application.")
+        }
+
+        let offered = candidates.filter {
+            ($0.source == .uninstaller || $0.source == .reset) &&
+            $0.bundleID == app.bundleID &&
+            $0.appURL.path == app.url.path &&
+            AppResetPlanner.allowedCategories.contains($0.category) &&
+            $0.eligibility != .blocked &&
+            !AppResetPlanner.looksLikeLicenseOrAccount($0.url)
+        }
+        let plan = RemovalPlanner.make(candidates: offered, selection: selection).map {
+            Candidate(
+                url: $0.url, category: $0.category, confidence: $0.confidence,
+                eligibility: $0.eligibility, reason: $0.reason, bytes: $0.bytes,
+                identity: $0.identity, rootIdentity: $0.rootIdentity,
+                bundleID: $0.bundleID, appURL: $0.appURL, source: .reset)
+        }
+
+        guard !plan.isEmpty, plan.count == selection.count else {
+            throw BanishError.unsafe("The reset selection is invalid.")
+        }
+
+        try FileSafety.verifyAncestors(of: app.url)
+
+        guard try FileSafety.identity(app.url) == app.identity,
+              try AppDiscovery.metadata(at: app.url).id == app.bundleID else {
+            throw BanishError.changed
+        }
+
+        guard await !isRunning() else {
+            throw BanishError.unavailable("\(app.name) is running. Quit it first. Nothing was moved.")
+        }
+
+        try record("Reset \(app.name)", plan, kind: .reset)
 
         for index in plan.indices {
             move(plan[index], index: index)

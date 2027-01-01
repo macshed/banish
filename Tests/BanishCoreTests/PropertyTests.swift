@@ -136,7 +136,7 @@ struct PropertyTests {
                 #expect(match != nil, "\(filename) should match \(id) in \(category.rawValue)")
                 guard let match else { continue }
                 #expect(match.confidence == .high)
-                let expected: Eligibility = [.cache, .logs, .savedState].contains(category) ? .standard : (category == .groups ? .blocked : .manual)
+                let expected: Eligibility = [.cache, .logs, .savedState, .diagnostics].contains(category) ? .standard : (category == .groups ? .blocked : .manual)
                 #expect(match.eligibility == expected, "\(category.rawValue) gave \(match.eligibility)")
                 if expected == .standard {
                     #expect(match.confidence == .high)

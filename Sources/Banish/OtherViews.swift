@@ -200,9 +200,24 @@ struct HistoryRow: View {
         } label: {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(entry.appName).fontWeight(.medium)
-                        .lineLimit(2)
-                        .help(entry.appName)
+                    HStack(spacing: 6) {
+                        Text(entry.appName).fontWeight(.medium)
+                            .lineLimit(2)
+                            .help(entry.appName)
+                        if entry.kind == .reset {
+                            Text("Reset")
+                                .font(.caption2.weight(.medium))
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 1)
+                                .background(.quaternary, in: Capsule())
+                        } else if entry.kind == .cleanup {
+                            Text("Cleanup")
+                                .font(.caption2.weight(.medium))
+                                .padding(.horizontal, 5)
+                                .padding(.vertical, 1)
+                                .background(.quaternary, in: Capsule())
+                        }
+                    }
                     Text(verbatim: String(format: String(localized: "%@ · %lld of %lld in Trash · %@"), entry.date.formatted(date: .abbreviated, time: .shortened), entry.movedCount, entry.items.count, formattedBytes(entry.movedBytes)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
