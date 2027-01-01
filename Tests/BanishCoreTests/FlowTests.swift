@@ -441,6 +441,163 @@ struct RemovalTests {
         #expect(f.exists("Library/Caches/blob"))
     }
 
+    private struct LegacyRecord {
+        let source: String
+        let category: BanishCore.Category
+        let original: String
+        let root: String
+    }
+
+    /// One item of a history entry written the way 0.1's Storage / Junk Cleanup did.
+    private func legacyItem(
+        _ record: LegacyRecord, in f: Fixture
+    ) throws -> (json: String, itemID: UUID) {
+        func encoded(_ value: FileIdentity) throws -> String {
+            String(decoding: try JSONEncoder().encode(value), as: UTF8.self)
+        }
+
+        let original = f.url(record.original)
+        let trash = f.url("Trash/" + original.lastPathComponent)
+        try Data("legacy".utf8).write(to: trash)
+        // The original's parent (a vendor log folder, ByHost, ...) still exists.
+        try FileManager.default.createDirectory(
+            at: original.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: f.url(record.root), withIntermediateDirectories: true)
+        let identity = try FileSafety.identity(trash)
+        let rootIdentity = try FileSafety.identity(f.url(record.root))
+        let itemID = UUID()
+        let json = """
+        {"bytes":6,"bundleID":"\(original.lastPathComponent)",
+        "category":"\(record.category.rawValue)","id":"\(itemID)","identity":\(try encoded(identity)),
+        "message":"Moved to Trash.","original":"\(original.absoluteString)",
+        "outcome":"moved","rootIdentity":\(try encoded(rootIdentity)),"source":"\(record.source)",
+        "trashed":"\(trash.absoluteString)"}
+        """
+        return (json, itemID)
+    }
+
+    /// Writes a history file with one legacy 0.1 entry per record.
+    private func writeLegacyHistory(
+        _ records: [LegacyRecord], in f: Fixture
+    ) throws -> [(entryID: UUID, itemID: UUID, original: String)] {
+        var indexed: [(entryID: UUID, itemID: UUID, original: String)] = []
+        var entries: [String] = []
+
+        for record in records {
+            let item = try legacyItem(record, in: f)
+            let entryID = UUID()
+            indexed.append((entryID, item.itemID, record.original))
+            entries.append("""
+            {"appName":"\(record.source == "junk" ? "Junk Cleanup" : "Storage")","date":700000000,
+            "id":"\(entryID)","items":[\(item.json)]}
+            """)
+        }
+
+        try f.write("Library/Application Support/Banish/history.json",
+                    "[" + entries.joined(separator: ",") + "]")
+        return indexed
+    }
+
+    @Test("Put Back restores legacy 0.1 Storage and Junk records")
+    func legacyStorageRecords() async throws {
+        let f = try Fixture(); defer { f.remove() }
+        let records = [
+            LegacyRecord(source: "junk", category: .cache,
+                         original: "Library/Caches/org.acme.oldcache", root: "Library/Caches"),
+            LegacyRecord(source: "junk", category: .logs,
+                         original: "Library/Logs/org.acme.oldlogs", root: "Library/Logs"),
+            LegacyRecord(source: "storage", category: .logs,
+                         original: "Library/Logs/Acme/org.acme.deeplogs", root: "Library/Logs"),
+            LegacyRecord(source: "storage", category: .preferences,
+                         original: "Library/Preferences/org.acme.prefs.plist",
+                         root: "Library/Preferences"),
+            LegacyRecord(source: "storage", category: .preferences,
+                         original: "Library/Preferences/ByHost/org.acme.byhost.plist",
+                         root: "Library/Preferences/ByHost"),
+            LegacyRecord(source: "storage", category: .support,
+                         original: "Library/Application Support/Acme Old",
+                         root: "Library/Application Support"),
+            LegacyRecord(source: "storage", category: .savedState,
+                         original: "Library/Saved Application State/org.acme.saved.savedState",
+                         root: "Library/Saved Application State"),
+            LegacyRecord(source: "storage", category: .web,
+                         original: "Library/HTTPStorages/org.acme.http", root: "Library/HTTPStorages"),
+            LegacyRecord(source: "storage", category: .web,
+                         original: "Library/WebKit/org.acme.webkit", root: "Library/WebKit")
+        ]
+        let indexed = try writeLegacyHistory(records, in: f)
+        let coordinator = f.coordinator()
+
+        #expect(try await coordinator.history().count == records.count)
+        for item in indexed {
+            try await coordinator.putBack(entryID: item.entryID, itemID: item.itemID)
+            #expect(try String(contentsOf: f.url(item.original), encoding: .utf8) == "legacy")
+        }
+        #expect(try await coordinator.history().allSatisfy {
+            $0.items.allSatisfy { $0.outcome == .restored }
+        })
+    }
+
+    @Test("A legacy entry restores what it can and says clearly what it cannot")
+    func legacyMixedEntry() async throws {
+        let f = try Fixture(); defer { f.remove() }
+
+        let cache = try legacyItem(LegacyRecord(
+            source: "storage", category: .cache,
+            original: "Library/Caches/org.acme.mixed.cache", root: "Library/Caches"), in: f)
+        let prefs = try legacyItem(LegacyRecord(
+            source: "storage", category: .preferences,
+            original: "Library/Preferences/org.acme.mixed.plist", root: "Library/Preferences"), in: f)
+        let missing = try legacyItem(LegacyRecord(
+            source: "storage", category: .web,
+            original: "Library/HTTPStorages/org.acme.mixed.missing", root: "Library/HTTPStorages"), in: f)
+        let goneFolder = try legacyItem(LegacyRecord(
+            source: "storage", category: .logs,
+            original: "Library/Logs/Acme Gone/org.acme.mixed.log", root: "Library/Logs"), in: f)
+        let web = try legacyItem(LegacyRecord(
+            source: "junk", category: .web,
+            original: "Library/WebKit/org.acme.mixed.web", root: "Library/WebKit"), in: f)
+
+        // A newer file now sits where the preferences item came from, and one
+        // Trash item and the vendor log folder have been removed by hand.
+        try f.write("Library/Preferences/org.acme.mixed.plist", "newer")
+        try FileManager.default.removeItem(
+            at: f.url("Trash/org.acme.mixed.missing"))
+        try FileManager.default.removeItem(at: f.url("Library/Logs/Acme Gone"))
+
+        let entryID = UUID()
+        let entry = """
+        {"appName":"Storage","date":700000000,"id":"\(entryID)","items":[
+        \(cache.json),\(prefs.json),\(missing.json),\(goneFolder.json),\(web.json)]}
+        """
+        try f.write("Library/Application Support/Banish/history.json", "[\(entry)]")
+
+        let coordinator = f.coordinator()
+        let failures = try await coordinator.putBackAll(entryID: entryID)
+
+        // What still can be restored is back; nothing was overwritten or recreated.
+        #expect(f.exists("Library/Caches/org.acme.mixed.cache"))
+        #expect(f.exists("Library/WebKit/org.acme.mixed.web"))
+        #expect(try String(contentsOf: f.url("Library/Preferences/org.acme.mixed.plist"),
+                          encoding: .utf8) == "newer")
+        #expect(!f.exists("Library/HTTPStorages/org.acme.mixed.missing"))
+        #expect(!f.exists("Library/Logs/Acme Gone/org.acme.mixed.log"))
+
+        // Every item that could not come back is reported with a clear reason.
+        #expect(failures.count == 3)
+        #expect(failures.contains { $0.contains("already at the original location") })
+        #expect(failures.contains { $0.contains("no longer in the Trash") })
+        #expect(failures.contains { $0.contains("original folder no longer exists") })
+
+        let history = try await coordinator.history()
+        let items = try #require(history.first?.items)
+        #expect(items.first { $0.id == cache.itemID }?.outcome == .restored)
+        #expect(items.first { $0.id == web.itemID }?.outcome == .restored)
+        #expect(items.first { $0.id == prefs.itemID }?.outcome == .moved)
+        #expect(items.first { $0.id == missing.itemID }?.outcome == .unresolved)
+        #expect(items.first { $0.id == goneFolder.itemID }?.outcome == .moved)
+    }
+
     @Test("Removing leftovers records them and can be undone")
     func leftoversRoundTrip() async throws {
         let f = try Fixture(); defer { f.remove() }

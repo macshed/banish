@@ -478,7 +478,14 @@ public actor OperationCoordinator {
         do {
             let root = try policy.authorizedRoot(for: record.original, category: record.category)
 
-            try FileSafety.verifyAncestors(of: record.original)
+            do {
+                try FileSafety.verifyAncestors(of: record.original)
+            } catch let error as POSIXError where error.code == .ENOENT {
+                // Legacy 0.1 records can outlive a vendor folder in Logs or Application Support.
+                throw BanishError.unavailable(
+                    "The original folder no longer exists. Create it, then try again. Nothing was moved."
+                )
+            }
 
             let currentRoot = try FileSafety.identity(root)
 
