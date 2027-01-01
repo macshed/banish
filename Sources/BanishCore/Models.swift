@@ -239,6 +239,7 @@ public enum BanishError: LocalizedError {
     case unsafe(String)
     case changed
     case occupied
+    case destinationOccupied(String)
     case missing
     case emptied
     case unavailable(String)
@@ -251,6 +252,8 @@ public enum BanishError: LocalizedError {
             return "This item changed after scanning. Scan again."
         case .occupied:
             return "Something is already at the original location. Move it aside, then try again. Nothing was overwritten."
+        case .destinationOccupied(let name):
+            return "“\(name)” already exists in the destination folder. Nothing was overwritten."
         case .missing:
             return "The item in the Trash is not the one Banish moved, so it was left alone."
         case .emptied:
