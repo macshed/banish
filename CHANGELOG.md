@@ -18,6 +18,9 @@
   instead of starting empty.
 - `./Scripts/build-app.sh` also copies `dist/banish-cli` and builds `dist/Banish-<version>.dmg`
   with an Applications link and a `.sha256` checksum (`DMG=0` skips it).
+- "Explain this item" (the ⓘ button on any row) shows what happens to it, why it matched, the
+  pinned inode and the checks made right before moving.
+- Deterministic property/fuzz tests for bundle-ID matching and the path allowlist.
 
 ### Fixed
 

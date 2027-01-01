@@ -84,6 +84,9 @@ struct RootView: View {
         .background(Color(nsColor: .windowBackgroundColor))
         .sheet(isPresented: $model.showWelcome) { WelcomeView().environmentObject(model) }
         .sheet(isPresented: $model.showHelp) { HelpView().environmentObject(model) }
+        .sheet(item: $model.explaining) { item in
+            ExplainView(item: item).environmentObject(model)
+        }
         .dropDestination(for: URL.self) { urls, _ in
             guard let app = urls.first(where: { $0.pathExtension.lowercased() == "app" }) else { return false }
             model.open(app)

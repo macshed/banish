@@ -38,7 +38,9 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
   back (⌘Z, or per item) even after relaunching, as long as the Trash has not been emptied.
   History shows totals and can reveal each item in the Trash.
 - **Explains itself**: a first-run welcome and **How Banish Decides** (Help menu, ⌘/) cover what
-  moves, what stays, Put Back and shortcuts. The app never uses the network.
+  moves, what stays, Put Back and shortcuts. The ⓘ button on any item shows why it matched,
+  what will happen to it and which exact object was pinned and checked. The app never uses the
+  network.
 - **Read-only command line**: `banish-cli list | scan <app> | leftovers | history` (add `--json`)
   prints the same facts and never moves or deletes anything.
 
