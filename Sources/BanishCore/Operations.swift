@@ -678,4 +678,165 @@ public actor OperationCoordinator {
             throw error
         }
     }
+
+    /// Restores one trashed item to `<destinationFolder>/<original name>` instead of
+    /// its original location. Uses the same pinned inode move as Put Back, so it
+    /// never overwrites and a swap at the Trash path cannot redirect it.
+    public func restoreToAlternative(entryID: UUID, itemID: UUID, to destinationFolder: URL) throws {
+        try begin()
+        defer { busy = false }
+
+        guard let entry = entries.firstIndex(where: { $0.id == entryID }),
+              let item = entries[entry].items.firstIndex(where: { $0.id == itemID }) else {
+            throw BanishError.missing
+        }
+
+        let record = entries[entry].items[item]
+        guard record.outcome == .moved, let trashed = record.trashed else {
+            throw BanishError.missing
+        }
+
+        do {
+            guard !currentPolicy().coversProtectedItem(record.original) else {
+                throw BanishError.unsafe("You protected this item from removal.")
+            }
+
+            guard FileSafety.isCanonicalPath(destinationFolder),
+                  FileSafety.isCanonicalPath(trashed),
+                  FileSafety.isCanonicalPath(record.original) else {
+                throw BanishError.unsafe("Invalid filesystem path.")
+            }
+
+            let destinationInfo: FileIdentity
+            do {
+                destinationInfo = try FileSafety.identity(destinationFolder)
+            } catch let error as POSIXError where error.code == .ENOENT {
+                throw BanishError.unavailable("The destination folder no longer exists. Nothing was moved.")
+            }
+            guard destinationInfo.directory else {
+                throw BanishError.unsafe("The destination is not a folder. Nothing was moved.")
+            }
+            try FileSafety.verifyAncestors(of: destinationFolder)
+
+            guard trashed.deletingLastPathComponent().path ==
+                    (try trashService.folder(for: record.original)).path else {
+                throw BanishError.unsafe("The recorded item is not in the expected Trash.")
+            }
+
+            // Never restore into the Trash or into the trashed item's own subtree.
+            let folderPath = destinationFolder.path
+            let trashPath = trashed.deletingLastPathComponent().path
+            if folderPath == trashPath || folderPath.hasPrefix(trashPath + "/") ||
+                folderPath == trashed.path || folderPath.hasPrefix(trashed.path + "/") {
+                throw BanishError.unsafe(
+                    "Choose a destination outside the Trash and outside the item being restored. Nothing was moved."
+                )
+            }
+
+            // Pin the item in the Trash before checking it: the rename below names
+            // this object by inode, so a swap at the Trash path cannot move something else.
+            let pinned: Pinned
+            do {
+                try FileSafety.verifyAncestors(of: trashed)
+                pinned = try FileSafety.pin(trashed)
+            } catch let error as POSIXError where error.code == .ENOENT {
+                throw BanishError.emptied
+            } catch let error as POSIXError where error.code == .EPERM || error.code == .EACCES {
+                throw BanishError.unavailable(
+                    "macOS will not let Banish read the Trash. Grant Full Disk Access, or use Put Back in Finder."
+                )
+            }
+
+            guard pinned.identity.samePersisted(as: record.identity),
+                  pinned.isStill(at: trashed) else {
+                throw BanishError.missing
+            }
+
+            // renamex_np cannot move across volumes; say so instead of half-moving.
+            guard pinned.identity.device == destinationInfo.device else {
+                throw BanishError.unavailable(
+                    "Banish can only restore to the same volume as the Trash. Choose a folder on this Mac's startup disk. Nothing was moved."
+                )
+            }
+
+            let target = destinationFolder.appendingPathComponent(record.original.lastPathComponent)
+
+            do {
+                try FileSafety.verifyVacant(target)
+            } catch BanishError.occupied {
+                throw BanishError.destinationOccupied(target.lastPathComponent)
+            }
+
+            entries[entry].items[item].outcome = .restoring
+            try save()
+
+            beforeSystemMove?(pinned.currentPath ?? "")
+
+            let result = pinned.inodePath.withCString { source in
+                target.withUnsafeFileSystemRepresentation { target in
+                    guard let target else { return Int32(-1) }
+                    return renamex_np(source, target, UInt32(RENAME_EXCL))
+                }
+            }
+
+            guard result == 0 else {
+                if errno == EEXIST {
+                    throw BanishError.destinationOccupied(target.lastPathComponent)
+                }
+                throw BanishError.unavailable("macOS could not restore this item: \(String(cString: strerror(errno))).")
+            }
+
+            entries[entry].items[item].outcome = .restored
+            entries[entry].items[item].message = "Restored to \(target.path)"
+            try save()
+        } catch {
+            if entries[entry].items[item].outcome != .restored {
+                if case BanishError.emptied = error {
+                    entries[entry].items[item].outcome = .unresolved
+                } else {
+                    entries[entry].items[item].outcome = .moved
+                }
+                entries[entry].items[item].message = error.localizedDescription
+                try save()
+            }
+            throw error
+        }
+    }
+
+    /// Puts back only the listed items of one removal (for example the app without
+    /// its data). Returns what could not be restored, like `putBackAll`.
+    public func restore(entryID: UUID, subsetOfItemIDs: Set<UUID>) throws -> [String] {
+        try begin()
+        defer { busy = false }
+
+        guard let entry = entries.firstIndex(where: { $0.id == entryID }) else {
+            throw BanishError.missing
+        }
+
+        var failures: [String] = []
+
+        for item in entries[entry].items.indices
+        where subsetOfItemIDs.contains(entries[entry].items[item].id) &&
+              entries[entry].items[item].outcome == .moved {
+            do {
+                try restore(entry, item)
+            } catch {
+                failures.append("\(entries[entry].items[item].original.lastPathComponent): \(error.localizedDescription)")
+            }
+        }
+
+        return failures
+    }
+
+    /// Forgets Banish's removal records. Files in the Trash are never touched.
+    public func clearHistory(keepingTrash: Bool = true) throws {
+        guard keepingTrash else {
+            throw BanishError.unsafe("Banish never removes items from the Trash.")
+        }
+        try begin()
+        defer { busy = false }
+
+        entries = []
+        try save()
+    }
 }

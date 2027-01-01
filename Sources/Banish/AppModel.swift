@@ -968,6 +968,96 @@ final class AppModel: ObservableObject {
         }
     }
 
+    // MARK: - History tools
+
+    /// Puts back only some items of one removal (for example the app without its data).
+    func putBackSubset(_ entry: UUID, itemIDs: Set<UUID>) {
+        guard !busy, !quitting, !itemIDs.isEmpty else { return }
+        busy = true
+        Task {
+            do {
+                let failures = try await operations.restore(entryID: entry, subsetOfItemIDs: itemIDs)
+                if !failures.isEmpty { message = failures.joined(separator: "\n") }
+            } catch {
+                message = error.localizedDescription
+            }
+            busy = false
+            if lastRemoval?.id == entry { lastRemoval = nil }
+            if cacheResult?.id == entry {
+                cacheResult = nil
+                if let app = cacheCleanupApp { scanCaches(for: app) }
+            }
+            reload()
+        }
+    }
+
+    /// Moves a trashed item into a folder the user picks instead of its original location.
+    func restoreToAlternative(_ entry: UUID, item: HistoryItem) {
+        guard !busy, !quitting else { return }
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = false
+        panel.canChooseDirectories = true
+        panel.allowsMultipleSelection = false
+        panel.canCreateDirectories = true
+        panel.prompt = String(localized: "Restore Here")
+        panel.message = String(format: String(localized: "Choose a folder for “%@”. Its original location is left untouched."), item.original.lastPathComponent)
+        panel.directoryURL = policy.home
+        guard panel.runModal() == .OK, let folder = panel.url else { return }
+        busy = true
+        Task {
+            do {
+                try await operations.restoreToAlternative(entryID: entry, itemID: item.id, to: folder)
+                let target = folder.appendingPathComponent(item.original.lastPathComponent)
+                message = String(format: String(localized: "Restored “%@” to %@"), item.original.lastPathComponent, shortPath(target))
+            } catch {
+                message = error.localizedDescription
+            }
+            busy = false
+            if lastRemoval?.id == entry { lastRemoval = nil }
+            if cacheResult?.id == entry {
+                cacheResult = nil
+                if let app = cacheCleanupApp { scanCaches(for: app) }
+            }
+            reload()
+        }
+    }
+
+    /// Saves the whole history as JSON or CSV. The chosen file extension decides the format.
+    func exportHistory(defaultCSV: Bool) {
+        guard !busy, !history.isEmpty else { return }
+        let panel = NSSavePanel()
+        panel.allowedContentTypes = defaultCSV ? [.commaSeparatedText] : [.json]
+        panel.nameFieldStringValue = defaultCSV ? "Banish History.csv" : "Banish History.json"
+        panel.canCreateDirectories = true
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            let csv = url.pathExtension.lowercased() != "json"
+            let text = try (csv ? HistoryExport.csv(history) : HistoryExport.json(history))
+            try Data(text.utf8).write(to: url, options: .atomic)
+            message = String(format: String(localized: "Exported history to %@"), shortPath(url))
+        } catch {
+            message = error.localizedDescription
+        }
+    }
+
+    /// Forgets Banish's removal records only; everything stays in the Trash.
+    func clearHistory() {
+        guard !busy, !quitting else { return }
+        busy = true
+        Task {
+            do {
+                try await operations.clearHistory(keepingTrash: true)
+                message = String(localized: "History cleared. Removed items are still in the Trash.")
+            } catch {
+                message = error.localizedDescription
+            }
+            busy = false
+            lastRemoval = nil
+            lastBatch = nil
+            reload()
+        }
+    }
+
     /// ⌘Z: put back the most recent removal that still has items in the Trash.
     func undoLast() {
         // While typing, ⌘Z undoes text, never a removal.

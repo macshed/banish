@@ -64,7 +64,10 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 - **Undoes**: everything goes to the Trash and is written to a history file first, with a backup
   copy (`history.backup.json`) restored automatically if the history file gets damaged. Put it
   back (⌘Z, or per item) even after relaunching, as long as the Trash has not been emptied.
-  History shows totals and can reveal each item in the Trash.
+  History shows totals and can reveal each item in the Trash. History can be searched and filtered
+  by app or date, exported as CSV/JSON, and cleared without touching the Trash; any moved item can
+  also be **Restore To…** another folder (same volume, never overwrites) or restored by subset
+  (app without data, data without the app, preferences only).
 - **Explains itself**: a first-run welcome and **How Banish Decides** (Help menu, ⌘/) cover what
   moves, what stays, Put Back and shortcuts. The ⓘ button on any item shows why it matched,
   what will happen to it and which exact object was pinned and checked. The app never uses the

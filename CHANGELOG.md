@@ -31,6 +31,13 @@
   bundle size and, after scanning, associated data, caches, total footprint and reclaimable space,
   plus Show in Finder and Copy Info/Bundle ID/Path. Damaged bundles show an explanation instead
   of removal controls.
+- History tools: search by app name or item path, filter by app and date range (last 7 days,
+  last 30 days, this year). Each entry shows the app icon, counts, bytes and how many items are
+  still recoverable in the Trash. Export history as CSV or JSON, and **Clear History** forgets
+  Banish's records only: every file stays in the Trash. Moved items can be put back to their
+  original location or **Restore To…** another folder on the same volume (pinned inode, atomic,
+  never overwrites, refuses a destination inside the Trash). Per-entry restore options cover the
+  app without its data, data without the app, or preferences only.
 - English and Spanish UI strings in `Sources/Banish/Resources/Localizable.xcstrings` (String
   Catalog, 233 keys, checked by `Scripts/check-localization.py`); `Scripts/build-app.sh` copies
   the compiled `en.lproj`/`es.lproj` into `Banish.app`.

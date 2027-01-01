@@ -112,6 +112,8 @@ extension LeftoverSort {
 
 struct HistoryView: View {
     @EnvironmentObject private var model: AppModel
+    @StateObject private var filter = LocalState<HistoryFilter>(HistoryFilter())
+    @StateObject private var confirmClear = LocalState<Bool>(false)
 
     private var summary: String {
         let removals = model.history.count == 1
@@ -121,6 +123,10 @@ struct HistoryView: View {
             ? String(localized: "1 item in the Trash")
             : String(format: String(localized: "%lld items in the Trash"), model.movedTotal)
         return String(format: String(localized: "%@ · %@ · %@"), removals, items, formattedBytes(model.movedBytesTotal))
+    }
+
+    private var entries: [HistoryEntry] {
+        filter.value.apply(to: model.history)
     }
 
     var body: some View {
@@ -134,23 +140,102 @@ struct HistoryView: View {
             }
         } else {
             VStack(spacing: 0) {
-                HStack {
-                    Text(verbatim: summary)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
-                    Spacer()
-                    Button("Undo Last (⌘Z)") { model.undoLast() }
-                        .disabled(model.movedTotal == 0 || model.busy)
+                VStack(spacing: 8) {
+                    HStack(spacing: 8) {
+                        Text(verbatim: summary)
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                            .lineLimit(2)
+                        Spacer()
+                        Menu {
+                            Button("Export as CSV…") { model.exportHistory(defaultCSV: true) }
+                            Button("Export as JSON…") { model.exportHistory(defaultCSV: false) }
+                        } label: {
+                            Label("Export History…", systemImage: "square.and.arrow.up")
+                        }
+                        .fixedSize()
+                        .disabled(model.busy || model.history.isEmpty)
+                        .help("Save a copy of this history as a CSV or JSON file")
+                        Button("Clear History…") { confirmClear.value = true }
+                            .fixedSize()
+                            .disabled(model.busy)
+                            .help("Forget Banish's removal records. Files in the Trash are not deleted.")
+                        Button("Undo Last (⌘Z)") { model.undoLast() }
+                            .fixedSize()
+                            .disabled(model.movedTotal == 0 || model.busy)
+                    }
+                    HStack(spacing: 8) {
+                        TextField("Search history", text: $filter.value.search)
+                            .textFieldStyle(.roundedBorder)
+                            .frame(maxWidth: 240)
+                        Menu {
+                            Picker("App", selection: $filter.value.appName) {
+                                Text("All Apps").tag(String?.none)
+                                ForEach(HistoryFilter.appNames(in: model.history), id: \.self) { name in
+                                    Text(name).tag(String?.some(name))
+                                }
+                            }
+                        } label: {
+                            Label(filter.value.appName ?? String(localized: "All Apps"), systemImage: "app.badge")
+                        }
+                        .menuStyle(.borderlessButton)
+                        .fixedSize()
+                        .help("Show only one app's removals")
+                        Menu {
+                            Picker("Date", selection: $filter.value.range) {
+                                ForEach(HistoryDateRange.allCases) { range in
+                                    Text(range.title).tag(range)
+                                }
+                            }
+                        } label: {
+                            Label(filter.value.range.title, systemImage: "calendar")
+                        }
+                        .menuStyle(.borderlessButton)
+                        .fixedSize()
+                        .help("Show only removals from a date range")
+                        Spacer(minLength: 0)
+                    }
                 }
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
                 Divider()
-                List(model.history) { entry in
-                    HistoryRow(entry: entry, expanded: entry.id == model.history.first?.id)
+                if entries.isEmpty {
+                    EmptyState(
+                        symbol: "line.3.horizontal.decrease.circle",
+                        title: String(localized: "Nothing matches"),
+                        text: String(localized: "No removals match the current search, app or date filter.")
+                    ) {
+                        Button("Clear Filters") { filter.value = HistoryFilter() }
+                    }
+                } else {
+                    List(entries) { entry in
+                        HistoryRow(entry: entry, expanded: entry.id == model.history.first?.id)
+                    }
+                    .listStyle(.inset)
                 }
-                .listStyle(.inset)
             }
+            .confirmationDialog(
+                "Clear history?",
+                isPresented: $confirmClear.value,
+                titleVisibility: .visible
+            ) {
+                Button("Clear History", role: .destructive) { model.clearHistory() }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("This only clears Banish's record of removals. Every removed file stays in the Trash, but Banish will no longer be able to put it back. Export your history first if you want a copy.")
+            }
+        }
+    }
+}
+
+extension HistoryDateRange {
+    var title: String {
+        switch self {
+        case .all: String(localized: "All time")
+        case .last7Days: String(localized: "Last 7 days")
+        case .last30Days: String(localized: "Last 30 days")
+        case .thisYear: String(localized: "This year")
         }
     }
 }
@@ -163,6 +248,22 @@ struct HistoryRow: View {
     init(entry: HistoryEntry, expanded: Bool) {
         self.entry = entry
         _open = StateObject(wrappedValue: LocalState(expanded))
+    }
+
+    private var appURL: URL? {
+        entry.items.first { $0.category == .application }?.original
+    }
+
+    private var trashSummary: String {
+        entry.movedCount == 0
+            ? String(localized: "Nothing left in the Trash")
+            : entry.movedCount == 1
+                ? String(localized: "1 item still in the Trash")
+                : String(format: String(localized: "%lld items still in the Trash"), entry.movedCount)
+    }
+
+    private func movedIDs(where matches: (HistoryItem) -> Bool) -> Set<UUID> {
+        Set(entry.items.filter { $0.outcome == .moved && matches($0) }.map(\.id))
     }
 
     var body: some View {
@@ -193,12 +294,44 @@ struct HistoryRow: View {
                         Button("Put Back") { model.putBack(entry.id, item: item.id) }
                             .disabled(model.busy)
                             .accessibilityLabel(String(format: String(localized: "Put back %@"), item.original.lastPathComponent))
+                        Menu {
+                            Button("Put Back") { model.putBack(entry.id, item: item.id) }
+                            Button("Restore To…") { model.restoreToAlternative(entry.id, item: item) }
+                            Divider()
+                            Button("Show in Trash") { model.revealTrash(item) }
+                        } label: {
+                            Image(systemName: "ellipsis.circle")
+                        }
+                        .menuStyle(.borderlessButton)
+                        .fixedSize()
+                        .disabled(model.busy)
+                        .help("Put Back, Restore To another folder, or Show in Trash")
+                        .accessibilityLabel(String(format: String(localized: "More ways to restore %@"), item.original.lastPathComponent))
                     }
                 }
                 .padding(.vertical, 2)
+                .contextMenu {
+                    if item.outcome == .moved {
+                        Button("Put Back") { model.putBack(entry.id, item: item.id) }
+                            .disabled(model.busy)
+                        Button("Restore To…") { model.restoreToAlternative(entry.id, item: item) }
+                            .disabled(model.busy)
+                        Divider()
+                        Button("Show in Trash") { model.revealTrash(item) }
+                    }
+                }
             }
         } label: {
-            HStack {
+            HStack(spacing: 8) {
+                if let appURL {
+                    FileIcon(url: appURL, size: 28)
+                } else {
+                    Image(systemName: entry.items.first?.category.symbol ?? "shippingbox")
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 28, height: 28)
+                        .accessibilityHidden(true)
+                }
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
                         Text(entry.appName).fontWeight(.medium)
@@ -222,9 +355,42 @@ struct HistoryRow: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .lineLimit(2)
+                    Text(verbatim: trashSummary)
+                        .font(.caption)
+                        .foregroundStyle(entry.movedCount > 0 ? Color.secondary : Color.secondary.opacity(0.8))
+                        .lineLimit(1)
                 }
                 Spacer()
                 if entry.movedCount > 0 {
+                    Menu {
+                        Button("Put Back All") { model.putBack(entry.id) }
+                        Divider()
+                        let appOnly = movedIDs { $0.category == .application }
+                        let dataOnly = movedIDs { $0.category != .application }
+                        let prefsOnly = movedIDs { $0.category == .preferences }
+                        if !appOnly.isEmpty {
+                            Button("Restore App Without Data") {
+                                model.putBackSubset(entry.id, itemIDs: appOnly)
+                            }
+                        }
+                        if !dataOnly.isEmpty {
+                            Button("Restore Data Without App") {
+                                model.putBackSubset(entry.id, itemIDs: dataOnly)
+                            }
+                        }
+                        if !prefsOnly.isEmpty {
+                            Button("Restore Preferences Only") {
+                                model.putBackSubset(entry.id, itemIDs: prefsOnly)
+                            }
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis.circle")
+                    }
+                    .menuStyle(.borderlessButton)
+                    .fixedSize()
+                    .disabled(model.busy)
+                    .help("Restore only the app, only its data, or only its preferences")
+                    .accessibilityLabel(String(format: String(localized: "More restore options for %@"), entry.appName))
                     Button("Put Back All") { model.putBack(entry.id) }
                         .disabled(model.busy)
                         .fixedSize()
