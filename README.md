@@ -80,8 +80,9 @@ right pane.
 
 ## Keyboard
 
-⌘O open an app · ⌘F search · ⌘1/2/3/4 Apps, Leftovers, History, Storage · ⌘⌫ move to Trash ·
-⌘Z put back · ⌘R refresh
+⌘O open an app · ⌘F search · ⌘K command palette · ⌘I app information · ⌘1/2/3/4 Apps,
+Leftovers, History, Storage · ⌘⌫ move to Trash · ⌘Z put back · ⌘R refresh ·
+⌘⇧R rescan selected app · ⌘⇧F reveal in Finder · ⌘⇧C copy app path
 
 ## Open an app for review
 

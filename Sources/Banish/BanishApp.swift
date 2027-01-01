@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 import BanishCore
 
@@ -46,6 +47,31 @@ struct BanishApp: App {
                 Button("Move to Trash…") { model.removeShortcut() }
                     .keyboardShortcut(.delete, modifiers: .command)
             }
+            CommandMenu("Actions") {
+                Button("Command Palette…") { model.showPalette = true }
+                    .keyboardShortcut("k", modifiers: .command)
+                Divider()
+                Button("App Information…") {
+                    if let app = model.selectedApp { model.infoApp = app }
+                }
+                .keyboardShortcut("i", modifiers: .command)
+                .disabled(model.selectedApp == nil)
+                Button("Rescan Selected App") { model.inspect() }
+                    .keyboardShortcut("r", modifiers: [.command, .shift])
+                    .disabled(model.selectedApp == nil)
+                Button("Reveal Selected in Finder") {
+                    if let app = model.selectedApp { model.reveal(app.url) }
+                }
+                .keyboardShortcut("f", modifiers: [.command, .shift])
+                .disabled(model.selectedApp == nil)
+                Button("Copy Selected App Path") {
+                    guard let app = model.selectedApp else { return }
+                    NSPasteboard.general.clearContents()
+                    NSPasteboard.general.setString(app.url.path, forType: .string)
+                }
+                .keyboardShortcut("c", modifiers: [.command, .shift])
+                .disabled(model.selectedApp == nil)
+            }
             CommandGroup(replacing: .help) {
                 Button("How Banish Decides") { model.showHelp = true }
                     .keyboardShortcut("/", modifiers: .command)
@@ -91,6 +117,10 @@ struct RootView: View {
         .background(Color(nsColor: .windowBackgroundColor))
         .sheet(isPresented: $model.showWelcome) { WelcomeView().environmentObject(model) }
         .sheet(isPresented: $model.showHelp) { HelpView().environmentObject(model) }
+        .sheet(isPresented: $model.showPalette) { CommandPaletteView().environmentObject(model) }
+        .sheet(item: $model.infoApp) { app in
+            AppInfoView(app: app).environmentObject(model)
+        }
         .sheet(item: $model.explaining) { item in
             ExplainView(item: item).environmentObject(model)
         }
