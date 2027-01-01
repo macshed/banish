@@ -1,18 +1,25 @@
 # Banish: a Mac app uninstaller you can undo
 
+[![macOS Build and Tests](https://github.com/macshed/banish/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/macshed/banish/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Version 0.3.0 pre-release](https://img.shields.io/badge/version-0.3.0%20pre--release-orange.svg)](CHANGELOG.md)
+
 Banish is a free, open-source Mac app uninstaller for macOS 14 and later. Choose an app, review
 the files Banish found and why they match, then move only the items you select to the Trash. If
 you change your mind, put them back from Banish's history.
 
 SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network access, no permanent deletion.
 
-**[Download Banish 0.2.0-beta.2](https://github.com/macshed/banish/releases/tag/v0.2.0-beta.2)** ·
+**[Download Banish](https://github.com/macshed/banish/releases)** (latest pre-release) ·
 [View all releases](https://github.com/macshed/banish/releases) ·
-[Browse the source](https://github.com/macshed/banish)
+[Browse the source](https://github.com/macshed/banish) ·
+[Static website](website/index.html)
 
-> **Status: pre-release.** Matching, removal and Put Back are tested against fake apps, a fake
-> Library and a fake Trash. They have not yet been exercised on real apps and the real Trash, so
-> keep a backup and read the list before you confirm.
+> **Status: pre-release (0.3.0 in the source tree).** Matching, removal and Put Back are tested
+> against fake apps, a fake Library and a fake Trash. They have not yet been exercised on real
+> apps and the real Trash, so keep a backup and read the list before you confirm. Release builds
+> are ad-hoc signed and not notarized yet; the manual QA steps in [QA.md](QA.md) are **NOT
+> verified** by CI.
 
 ![Reviewing an app's files before removing it](docs/images/review-light.png)
 
@@ -58,9 +65,28 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 - **Finds more leftovers**: cookies (`~/Library/Cookies`), Application Scripts and
   date-stamped crash/diagnostic reports named for the app, alongside caches, logs,
   preferences, saved state and web data.
+- **Reports and dry run**: export an app scan, dry-run plan, removal, storage overview or leftovers as JSON, CSV or self-contained HTML, or copy a redacted JSON with home paths replaced by `~`; turn on **Dry run** to inspect and export without moving anything; filter and sort the file list; and see dates, ownership, permissions and a masked text preview in Explain.
 - **Read-only Storage overview**: see how much space each top-level folder takes in the approved
   Library and application folders, grouped by category, sortable and searchable. Nothing can be
-  removed from this view: use Apps or Leftovers for that.
+  removed from this view: use Apps or Leftovers for that. **Insights** adds read-only breakdowns
+  (apps vs data, rebuildable vs personal, by developer, largest, unused, duplicates, estimates
+  and recovered history), and **Relationships** lists vendor families, shared helpers and
+  duplicate bundle IDs.
+- **Reads Homebrew casks (no `brew` commands)**: apps managed by a Homebrew cask are marked
+  **Homebrew** in their facts, with the cask name and version and a reminder that `brew` updates
+  or removes them while Banish only moves files to the Trash. Caskroom folders are read for
+  metadata; stale casks and broken app links are detected.
+- **Read-only Background Items**: **Background Items…** in an app's detail header (or the Go
+  menu) lists that app's login items, launch agents, launch daemons, privileged helpers and
+  bundled XPC services/helpers, with location, owner and, for user launch agents, whether they
+  are running. System items say they need an administrator and are left in place. There are no
+  removal buttons, and items in `/Library` are only listed.
+- **Sees AI model storage without touching it**: the Storage › AI Models tab lists Ollama, LM Studio,
+  Jan, GPT4All, Hugging Face and MLX model folders with sizes, incomplete downloads, duplicate files
+  and the installed apps that use them. Banish never removes model weights; remove them in the app or Finder.
+- **Sees developer data without touching it**: the Storage › Developer Data tab lists Xcode derived
+  data, archives and simulators, IDE caches and extensions, Docker / OrbStack / VM stores and app
+  containers with sizes. Nothing is ticked or moved, and folders holding `.git`, `.env` or keys stay kept.
 - **Undoes**: everything goes to the Trash and is written to a history file first, with a backup
   copy (`history.backup.json`) restored automatically if the history file gets damaged. Put it
   back (⌘Z, or per item) even after relaunching, as long as the Trash has not been emptied.
@@ -84,9 +110,10 @@ The pictures are drawn offscreen from made-up apps.
 ## Download and install
 
 Download the current pre-release from [GitHub Releases](https://github.com/macshed/banish/releases),
-unzip it and move Banish to Applications. The app is ad-hoc signed and **not notarized**, so
-macOS blocks the first launch; open System Settings › Privacy & Security and choose **Open
-Anyway**. Compare the download with the `.sha256` checksum file next to it.
+unzip it (or open the DMG) and move Banish to Applications. The app is ad-hoc signed and **not
+notarized**, so macOS blocks the first launch; open System Settings › Privacy & Security and
+choose **Open Anyway**. Compare the download with the `.sha256` checksum file next to it. More
+detail: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
 Banish works without Full Disk Access. With it, macOS lets Banish read more app data (such as
 sandbox containers) and the Trash. A container is only offered when its containermanagerd
@@ -159,6 +186,58 @@ backup integrity, leftover scan readiness, size-cache presence, and localization
 from `dist/`. It exits `1` only when the history file is damaged and no readable backup exists.
 `BANISH_VERSION` overrides the version string (`0.3.0` by default).
 
+## Banish compared with dragging an app to the Trash
+
+Behaviour only, no scores or numbers. Both methods move to the Trash; neither deletes permanently.
+
+| | Banish | Dragging an app to the Trash in Finder |
+|---|---|---|
+| Removes the app bundle | Yes | Yes |
+| Shows caches, logs, preferences, containers, support files and launch agents, each with a reason and certainty | Yes, and you choose what to tick | Only the app bundle |
+| Finds leftovers of apps already gone | Yes, nothing preselected | No |
+| Clears caches/logs or resets an app's data while keeping it installed | Yes, nothing preselected, recorded in History | No |
+| Undo after removing | Put Back from History, per item, whole removal/batch, subset or Restore To… another folder, until the Trash is emptied | Finder's Put Back for the app, until the Trash is emptied |
+| History tools | Search/filter, CSV/JSON export, Clear History (records only; files stay in Trash), recoverable-item counts | Not available |
+| Read-only command line | `banish-cli`: list, info, scan, leftovers, history, doctor, version, completions; `--json`; never writes | Not available |
+| Permanently deletes anything | No, Trash only | No, moves to the Trash |
+| Asks for an administrator password | Never | No |
+| Requires Full Disk Access | No, optional | No |
+| Network access, accounts or telemetry | None | None for this action |
+| Source code | Public, MIT licence | Built into macOS |
+| Price | Free | Included with macOS |
+
+## FAQ
+
+- **Does it delete permanently?** No. Everything goes to the Trash and can be put back until you
+  empty it; there is no permanent-delete option.
+- **Does it need Full Disk Access or an admin password?** Never an admin password. Full Disk Access
+  is optional: with it macOS lets Banish verify sandbox containers and read the Trash. See
+  [PRIVACY.md](PRIVACY.md).
+- **Does it use the network?** No. Settings has a Releases link that opens GitHub in your browser;
+  Banish itself has no networking code, accounts, analytics or telemetry.
+- **Why does macOS block the first launch?** Builds are ad-hoc signed and not notarized yet. Use
+  **Open Anyway** in System Settings › Privacy & Security after checking the `.sha256`.
+- **Can I undo after relaunching?** Yes, as long as the Trash has not been emptied and the history
+  file is readable. See [docs/RECOVERY.md](docs/RECOVERY.md).
+
+More in [docs/FAQ.md](docs/FAQ.md) and [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+
+## Documentation
+
+- [docs/FAQ.md](docs/FAQ.md) and [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md): common questions and fixes.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): modules, data flow, security model and tests.
+- [docs/MATCHING.md](docs/MATCHING.md): the exact matching rules, confidence and eligibility.
+- [docs/RECOVERY.md](docs/RECOVERY.md): Trash, history, Put Back, crash recovery and legacy records.
+- [docs/cleanup-rules.md](docs/cleanup-rules.md): how rules work and how to report a missed or wrong match.
+- [PRIVACY.md](PRIVACY.md): what is stored locally and why there is no network access.
+- [SECURITY.md](SECURITY.md): how to report a vulnerability privately and what is in scope.
+- [CONTRIBUTING.md](CONTRIBUTING.md): build, test, conventions, safety invariants and how to change a rule.
+- [docs/ROADMAP.md](docs/ROADMAP.md): what 0.3.0 has, what is planned and what is out of scope.
+- [docs/HOMEBREW.md](docs/HOMEBREW.md): draft Homebrew cask (not published yet; use Releases).
+- [QA.md](QA.md): manual QA walkthrough, every human-only step marked NOT verified.
+- [docs/research.md](docs/research.md): background market and technical research.
+- [Static website](website/index.html): self-contained placeholder page, no scripts or trackers.
+
 ## Build from source
 
 Needs a Swift 6 toolchain (Xcode 16+ or the Command Line Tools).
@@ -172,7 +251,8 @@ swift run banish-cli scan "Blender"    # read-only CLI (list, info, scan, leftov
 ```
 
 `Sources/BanishCore` holds matching, scanning, removal and history, with no UI; `Sources/Banish`
-is the app. Background research is in [docs/research.md](docs/research.md).
+is the app; `Sources/BanishCLI` is the read-only CLI. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+for the file map and data flow. Background research is in [docs/research.md](docs/research.md).
 
 Pushing a tag like `v0.2.0` builds a universal app and publishes it with a checksum. A tag with a
 suffix (`v0.2.0-beta.1`) is published as a pre-release.
@@ -186,6 +266,12 @@ language's `localizations` entries to the JSON by hand; `Scripts/build-app.sh` c
 (`de`), French (`fr`) and Japanese (`ja`) are included. Run
 `python3 Scripts/check-localization.py` to confirm the catalog is valid, every key exists in the
 sources, and every language is complete with matching format specifiers.
+
+## Contributing and security
+
+Contributions are welcome; read [CONTRIBUTING.md](CONTRIBUTING.md) first. Please do not open a
+public issue with exploit details: follow [SECURITY.md](SECURITY.md). Privacy details are in
+[PRIVACY.md](PRIVACY.md).
 
 ## License
 

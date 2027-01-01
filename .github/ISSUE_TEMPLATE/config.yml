@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and general discussion
+    url: https://github.com/macshed/banish/discussions
+    about: Ask a usage question or discuss an idea here when GitHub Discussions is enabled for this repository. For bugs, missed leftovers or wrong detections, please use the issue templates.
+  - name: Report a security vulnerability privately
+    url: https://github.com/macshed/banish/security/advisories/new
+    about: Do not post exploit details or safety bypasses in a public issue. See SECURITY.md.

@@ -103,6 +103,8 @@ public struct InstalledApp: Identifiable, Sendable {
     public var source: AppSource = .direct
     /// A `.app` bundle whose metadata or executable is missing. Listed only.
     public var broken: Bool = false
+    /// True when a Homebrew cask in a Caskroom manages this app.
+    public var isHomebrew: Bool = false
 }
 
 public struct Candidate: Identifiable, Sendable {

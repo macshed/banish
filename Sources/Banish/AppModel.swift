@@ -44,6 +44,21 @@ enum StorageSort: String, CaseIterable, Identifiable {
     }
 }
 
+enum CandidateSort: String, CaseIterable, Identifiable {
+    case category = "Category"
+    case size = "Size"
+    case confidence = "Confidence"
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .category: String(localized: "Category")
+        case .size: String(localized: "Size")
+        case .confidence: String(localized: "Confidence")
+        }
+    }
+}
+
 struct RemovalRequest {
     let app: InstalledApp?
     let plan: [Candidate]
@@ -90,6 +105,10 @@ final class AppModel: ObservableObject {
     @Published var inventoryWarnings: [String] = []
     /// Apps Spotlight knows outside the Applications folders (never removable here).
     @Published private(set) var externalAppCount = 0
+    /// Homebrew casks keyed by the installed app's path (read-only Caskroom metadata).
+    @Published private(set) var brewCasks: [String: BrewCask] = [:]
+    /// Sheet request for the read-only background items list.
+    @Published var backgroundRequest: BackgroundSheetRequest?
 
     @Published var selectedPath: String? {
         didSet {
@@ -101,6 +120,15 @@ final class AppModel: ObservableObject {
     @Published var scan: ScanResult?
     @Published private(set) var scanError: String?
     @Published var selectedIDs = Set<String>()
+    @Published var candidateSearch = ""
+    @Published var candidateSort: CandidateSort = .category
+
+    /// Read-only inspection mode: every removal entry point refuses and explains.
+    @Published var dryRun: Bool {
+        didSet { UserDefaults.standard.set(dryRun, forKey: Self.dryRunKey) }
+    }
+    static let dryRunKey = "banish.dryRun"
+    static let dryRunMessage = String(localized: "Dry run is on: nothing was moved. Turn off Dry run to move items to the Trash.")
 
     /// nil until the first leftovers scan.
     @Published var leftovers: CleanupScanResult?
@@ -116,6 +144,7 @@ final class AppModel: ObservableObject {
     @Published var scanningStorage = false
     @Published var storageSearch = ""
     @Published var storageSort: StorageSort = .size
+    @Published var storageSection: StorageSection = .folders
     @Published private(set) var storageFailed = false
 
     @Published var showWelcome = !UserDefaults.standard.bool(forKey: "banish.welcomeSeen")
@@ -216,6 +245,7 @@ final class AppModel: ObservableObject {
             filters = saved
         }
         groupByDeveloper = defaults.bool(forKey: Self.groupKey)
+        self.dryRun = UserDefaults.standard.bool(forKey: Self.dryRunKey)
         protectedItems = ProtectedItems.load(policy: policy).paths
     }
 
@@ -310,6 +340,46 @@ final class AppModel: ObservableObject {
 
     var plan: [Candidate] {
         RemovalPlanner.make(candidates: scan?.candidates ?? [], selection: selectedIDs)
+    }
+
+    /// The scan's candidates after the AppDetail filter and sort.
+    var displayedCandidates: [Candidate] {
+        let query = candidateSearch.trimmingCharacters(in: .whitespacesAndNewlines)
+        let indexed = (scan?.candidates ?? []).enumerated().filter { _, item in
+            guard !query.isEmpty else { return true }
+            return item.url.lastPathComponent.localizedCaseInsensitiveContains(query)
+                || item.url.path.localizedCaseInsensitiveContains(query)
+                || item.reason.localizedCaseInsensitiveContains(query)
+                || item.category.rawValue.localizedCaseInsensitiveContains(query)
+        }
+        func group(_ item: Candidate) -> Int {
+            if item.category == .application { return 0 }
+            if item.preselected { return 1 }
+            return item.eligibility == .blocked ? 3 : 2
+        }
+        func confidenceRank(_ item: Candidate) -> Int {
+            if item.eligibility == .blocked { return 3 }
+            switch item.confidence {
+            case .high: return 0
+            case .likely: return 1
+            case .review: return 2
+            }
+        }
+        return indexed.sorted { left, right in
+            switch candidateSort {
+            case .category:
+                let l = group(left.element), r = group(right.element)
+                return l != r ? l < r : left.offset < right.offset
+            case .size:
+                let l = left.element.bytes ?? -1, r = right.element.bytes ?? -1
+                return l != r ? l > r : left.offset < right.offset
+            case .confidence:
+                let l = confidenceRank(left.element), r = confidenceRank(right.element)
+                if l != r { return l < r }
+                let lb = left.element.bytes ?? -1, rb = right.element.bytes ?? -1
+                return lb != rb ? lb > rb : left.offset < right.offset
+            }
+        }.map(\.element)
     }
 
     var leftoverPlan: [Candidate] {
@@ -528,18 +598,28 @@ final class AppModel: ObservableObject {
 
         loadTask = Task {
             let work = Task.detached(priority: .userInitiated) {
-                try AppDiscovery(policy: policy).load()
+                let result = try AppDiscovery(policy: policy).load()
+                let brew = BrewInventory.scan(applicationRoots: policy.applicationRoots)
+                let casks = result.apps.reduce(into: [String: BrewCask]()) { found, app in
+                    guard !app.protected, let cask = brew.cask(for: app) else { return }
+                    found[app.url.path] = cask
+                }
+                return (result, casks)
             }
             do {
-                let result = try await withTaskCancellationHandler {
+                let loaded = try await withTaskCancellationHandler {
                     try await work.value
                 } onCancel: {
                     work.cancel()
                 }
+                let result = loaded.0
+                let casks = loaded.1
                 guard !Task.isCancelled else { return }
                 let old = Dictionary(apps.map { ($0.url.path, $0) }, uniquingKeysWith: { a, _ in a })
+                brewCasks = casks
                 apps = result.apps.map {
                     var app = $0
+                    app.isHomebrew = casks[app.url.path] != nil
                     if let previous = old[app.url.path], previous.identity == app.identity {
                         app.bytes = previous.bytes
                     }
@@ -622,6 +702,7 @@ final class AppModel: ObservableObject {
         scan = nil
         scanError = nil
         selectedIDs = []
+        candidateSearch = ""
         guard let app = selectedApp else { return }
         let policy = scanningPolicy
         let protected = ProtectedItems(paths: policy.protectedPaths)
@@ -685,6 +766,7 @@ final class AppModel: ObservableObject {
 
     func requestRemoval() {
         guard !busy, !quitting, !loading, !confirming, !quitPrompt else { return }
+        if dryRun { message = Self.dryRunMessage; return }
         if tab == .leftovers {
             let plan = leftoverPlan
             guard !scanningLeftovers, !plan.isEmpty else { return }
@@ -722,6 +804,7 @@ final class AppModel: ObservableObject {
     }
 
     func remove(_ request: RemovalRequest) {
+        if dryRun { message = Self.dryRunMessage; return }
         guard !busy, !quitting else { return }
         let selection = Set(request.plan.map(\.id))
         perform(request) {
@@ -841,6 +924,7 @@ final class AppModel: ObservableObject {
     func requestBatchRemoval() {
         guard !busy, !quitting, !loading, !confirming, !quitPrompt,
               !batchConfirming, !batchQuitPrompt, !scanningBatch else { return }
+        if dryRun { message = Self.dryRunMessage; return }
         let request = batchItems
         guard !request.isEmpty else { return }
         batchRequest = request
@@ -884,6 +968,7 @@ final class AppModel: ObservableObject {
     }
 
     func removeBatch() {
+        if dryRun { message = Self.dryRunMessage; return }
         guard !busy, !quitting else { return }
         let request = batchRequest
         guard !request.isEmpty else { return }
@@ -1155,6 +1240,7 @@ final class AppModel: ObservableObject {
     }
 
     func requestCacheCleanup() {
+        if dryRun { message = Self.dryRunMessage; return }
         guard !busy, !quitting, !cacheScanning, let app = cacheCleanupApp else { return }
         guard !isRunning(app) else {
             message = "\(app.name) is running. Quit it first. Nothing was moved."
@@ -1165,6 +1251,7 @@ final class AppModel: ObservableObject {
     }
 
     func removeCaches() {
+        if dryRun { message = Self.dryRunMessage; return }
         guard !busy, !quitting, let app = cacheCleanupApp else { return }
         let plan = cachePlan
         guard !plan.isEmpty else { return }
@@ -1389,6 +1476,13 @@ final class AppModel: ObservableObject {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
             NSWorkspace.shared.open(url)
         }
+    }
+
+    // MARK: - Background items (read-only)
+
+    func openBackgroundItems(for app: InstalledApp?) {
+        guard !busy, !quitting else { return }
+        backgroundRequest = BackgroundSheetRequest(app: app)
     }
 
     func reveal(_ url: URL) {

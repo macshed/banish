@@ -8,6 +8,28 @@
   ⌘I App Information (with Copy Info / Bundle ID / Path), ⌘⇧R rescan selected app, ⌘⇧F reveal
   in Finder, ⌘⇧C copy app path. Fixed the batch **Select…** button staying in English under other
   languages (now es/de/fr/ja too).
+- **AI Models** tab in Storage (read-only): detects Ollama (`~/.ollama/models`), LM Studio
+  (`~/.lmstudio/models`, `~/.cache/lm-studio/models`), Jan, GPT4All, Hugging Face (`~/.cache/huggingface/hub`,
+  MLX repos classified by name), the MLX cache and loose `.gguf` files only inside those folders (plus
+  optional `banish.modelDirectories` defaults), with allocated sizes, incomplete downloads
+  (`.part`/`.download`/`.tmp`/`-partial`/incomplete markers), duplicate name+size files across groups
+  and `usedBy` attribution from installed Ollama / LM Studio / Jan / GPT4All or the shared Hugging
+  Face / MLX label. Nothing is ticked or removed; model weights are never touched, and removing an AI
+  app never offers model folders as leftovers.
+- **Developer Data** tab in Storage (read-only): `DeveloperData` + `AppProfiles` list sizes and notes
+  for JetBrains IDEs, VS Code / Cursor / Windsurf (including `~/.vscode`-style extensions), Xcode
+  DerivedData / Archives / CoreSimulator devices, Android Studio, Docker, OrbStack, VMware, Unity,
+  Epic / Unreal, Steam and Discord, Slack, Teams, Zoom, Spotify, Dropbox, OneDrive, Google Drive,
+  Notion, Figma and Obsidian. Every entry has `removable == false`; Parallels and anything under
+  Documents, Desktop, Downloads, iCloud Drive or CloudStorage are never read or listed.
+- Hardening: `PathPolicy.isNeverRemovablePath` now also refuses `~/Library/Developer`,
+  `~/Library/CloudStorage`, `~/Library/Application Support/Steam`, `~/.vscode`, `~/.cache`,
+  `~/.ollama`, `~/.lmstudio`, `~/jan` and `~/.orbstack`; `PathPolicy.containsProtectedContent`
+  (direct children only, at most 200 entries, symlinks not followed) makes `FootprintScanner` report
+  a matched folder holding `.git`, `.env`, `id_rsa*`, `*.p12`, `*.mobileprovision`, `*.pem` or
+  `*.key` as **Kept** ("Contains protected files (.git, keys or credentials), so it stays.").
+- Storage's new tabs add 28 UI keys to `Localizable.xcstrings` with es, de, fr and ja translations
+  (catalog now 261 keys, checked by `Scripts/check-localization.py`).
 - Protected items: right-click a candidate in Apps, Leftovers or cache cleanup (or use **Protect
   App** in the app header / right-click an app) to keep it — and anything inside a protected
   folder — out of every removal, Put Back and leftover cleanup. The list lives in
@@ -38,6 +60,33 @@
   original location or **Restore To…** another folder on the same volume (pinned inode, atomic,
   never overwrites, refuses a destination inside the Trash). Per-entry restore options cover the
   app without its data, data without the app, or preferences only.
+- Reports and exports: **Export…** on an app scan (scan report or the ticked dry-run plan as
+  JSON, CSV or self-contained HTML with inline CSS), **Export Report…** on each History entry
+  and removal result, **Export Overview…** in Storage and **Export Leftovers…** in Leftovers,
+  plus **Copy Redacted Report** (JSON with the home folder, `/Users/<name>` and any user name
+  replaced by `~`; reports never include serial numbers or hostnames). Files are written
+  locally; nothing is uploaded.
+- Dry run: **Dry run (nothing moves)** in the Apps sidebar, Go ▸ Dry Run, or `banish.dryRun`.
+  While on, a banner says nothing will be moved and removal, batch and cache cleanup entry
+  points refuse with a message instead of moving anything; the selected plan can still be
+  exported to review.
+- App scan filter and sort: filter the file list by name, path or reason and sort by Category,
+  Size or Confidence.
+- Explain this item now shows file information (created/modified date, owner and group,
+  permissions, folder contents count and first names), **Show in Finder**, and a redacted
+  read-only preview of small plist, JSON and plain-text files (password/token/secret/key/
+  credential values masked). Right-click any file row to copy its path, name or size.
+- Read-only Homebrew awareness: `BrewInventory` reads Caskroom metadata from `/opt/homebrew`,
+  `/usr/local`, `HOMEBREW_PREFIX` or injected roots (no `brew` subprocess ever runs), maps casks
+  and receipts to app paths, flags stale casks and broken app symlinks, and exposes
+  `homebrewAppPaths(policy:)`. Homebrew-managed apps are marked **Homebrew** in their facts with a
+  note naming the cask and version and pointing to `brew` in Terminal for updates/removal.
+- Read-only Background Items sheet: **Background Items…** in the Apps detail header (and Go menu)
+  lists the selected app's or the whole Mac's login items, launch agents, launch daemons,
+  privileged helpers and app-bundled helpers (`Contents/Library/LoginItems`, `Contents/XPCServices`,
+  `Contents/Helpers`), with owner, location, running state for user launch agents (one read-only
+  `launchctl list` call), plain-English purpose, Show in Finder and Open Login Items Settings.
+  `/Library` items require an administrator and are left in place; nothing is removed or unloaded.
 - English and Spanish UI strings in `Sources/Banish/Resources/Localizable.xcstrings` (String
   Catalog, 233 keys, checked by `Scripts/check-localization.py`); `Scripts/build-app.sh` copies
   the compiled `en.lproj`/`es.lproj` into `Banish.app`.
@@ -108,6 +157,19 @@
 - "Explain this item" (the ⓘ button on any row) shows what happens to it, why it matched, the
   pinned inode and the checks made right before moving.
 - Deterministic property/fuzz tests for bundle-ID matching and the path allowlist.
+- Storage **Insights** (read-only, Storage tab › Folders | Insights | Relationships): application
+  storage vs associated data, rebuildable vs personal data, usage by developer and category,
+  largest apps and data folders, large-cache/support flags (explicit heuristic: > 1 GB and > 50%
+  of the app’s footprint, or top decile when the owner is unknown), unused apps in 30/90/180/365
+  day buckets (`lastUsed` older or never recorded), duplicate copies, a clearly labelled
+  reclaimable estimate, recovered history by month, and notes on allocated size/APFS clones and
+  iCloud Drive (read-only detection of `~/Library/CloudStorage`, never scanned). Pure and tested
+  in `StorageInsights.swift`.
+- **Relationships** (read-only): vendor families, cross-owned helper identifiers and duplicate
+  bundle IDs derived from installed app metadata, each with a plain-English explanation
+  (`SharedDependencies.swift`). Nothing here removes or changes anything.
+- Community docs (`CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`, `docs/`), GitHub issue and PR
+  templates, and a static no-JS placeholder website in `website/`.
 
 ### Fixed
 

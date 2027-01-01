@@ -1,6 +1,64 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%1$@ share the vendor prefix “%2$@”, so they are probably made by the same developer. Banish does not treat them as depending on each other; removing one only removes files that belong to it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ teilen sich das Entwicklerpräfix „%2$@“, stammen also wahrscheinlich vom selben Entwickler. Banish behandelt sie nicht als voneinander abhängig; das Entfernen einer App entfernt nur Dateien, die zu ihr gehören."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ comparten el prefijo de desarrollador «%2$@», así que probablemente sean del mismo desarrollador. Banish no considera que dependan entre sí; eliminar una solo elimina archivos que le pertenecen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ partagent le préfixe de développeur « %2$@ », ils sont donc probablement du même développeur. Banish ne les considère pas comme dépendants l’un de l’autre ; supprimer l’une ne supprime que les fichiers qui lui appartiennent."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ は開発元プレフィックス「%2$@」を共有しており、同じ開発元の可能性があります。Banish はこれらを相互依存とはみなしません。一方を削除しても、そのアプリに属するファイルだけが削除されます。"
+          }
+        }
+      }
+    },
+    "%1$@ ships a helper bundle with the identifier “%2$@”, which is also how %3$@ is identified. Removing one may affect the other, so check what the scan lists before removing either.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ enthält ein Helfer-Bundle mit der ID „%2$@“, die auch %3$@ identifiziert. Das Entfernen des einen kann das andere beeinträchtigen; prüfe die Scan-Liste, bevor du eines entfernst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ incluye un paquete ayudante con el identificador «%2$@», que también identifica a %3$@. Eliminar uno puede afectar al otro; revisa lo que muestra el análisis antes de eliminar cualquiera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ inclut un bundle d’assistant avec l’identifiant « %2$@ », qui identifie aussi %3$@. Supprimer l’un peut affecter l’autre ; vérifiez ce que liste l’analyse avant d’en supprimer un."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ には ID「%2$@」のヘルパーバンドルが含まれており、これは %3$@ の識別子でもあります。一方を削除すると他方に影響する可能性があるため、削除する前にスキャン結果を確認してください。"
+          }
+        }
+      }
+    },
     "%@ is in the Trash": {
       "extractionState": "manual",
       "localizations": {
@@ -175,6 +233,35 @@
         }
       }
     },
+    "%@ · %@ in AI model folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ in KI-Modellordnern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ en carpetas de modelos de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ dans les dossiers de modèles d’IA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI モデルフォルダ: %@ · %@"
+          }
+        }
+      }
+    },
     "%@ · %@ in approved Library folders": {
       "extractionState": "manual",
       "localizations": {
@@ -200,6 +287,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ · %@（許可された Library フォルダ内）"
+          }
+        }
+      }
+    },
+    "%@ · %@ in developer data": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ in Entwicklerdaten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ en datos de desarrollo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ dans les données de développement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発者データ: %@ · %@"
           }
         }
       }
@@ -378,6 +494,35 @@
         }
       }
     },
+    "%lld apps · %@ app · %@ data": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Apps · %@ App · %@ Daten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld apps · %@ app · %@ datos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld apps · %@ app · %@ données"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個のアプリ · アプリ %@ · データ %@"
+          }
+        }
+      }
+    },
     "%lld apps. macOS’s own apps are hidden.": {
       "extractionState": "manual",
       "localizations": {
@@ -407,6 +552,93 @@
         }
       }
     },
+    "%lld copies in different model folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Kopien in verschiedenen Modellordnern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld copias en distintas carpetas de modelos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld copies dans différents dossiers de modèles"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "異なるモデルフォルダに %lld 個のコピー"
+          }
+        }
+      }
+    },
+    "%lld copies · %@ redundant": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Kopien · %@ überflüssig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld copias · %@ redundante"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld copies · %@ redondant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 個のコピー · 冗長 %@"
+          }
+        }
+      }
+    },
+    "%lld files": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Dateien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld archivos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ファイル"
+          }
+        }
+      }
+    },
     "%lld folders": {
       "extractionState": "manual",
       "localizations": {
@@ -432,6 +664,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 個のフォルダ"
+          }
+        }
+      }
+    },
+    "%lld incomplete": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld unvollständig"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld incompletos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld incomplets"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完了 %lld 件"
+          }
+        }
+      }
+    },
+    "%lld incomplete files": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld unvollständige Dateien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld archivos incompletos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers incomplets"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完了のファイル %lld 件"
           }
         }
       }
@@ -639,6 +929,93 @@
         }
       }
     },
+    "%lld removals · %lld items moved": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Entfernungen · %lld Elemente verschoben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld eliminaciones · %lld elementos movidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld suppressions · %lld éléments déplacés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 回の削除 · %lld 個の項目を移動"
+          }
+        }
+      }
+    },
+    "%lld stale · %lld never opened": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld inaktiv · %lld nie geöffnet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sin uso · %lld nunca abiertas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld inactives · %lld jamais ouvertes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 件が未使用 · %lld 件が未起動"
+          }
+        }
+      }
+    },
+    "%lld%% of %@’s footprint": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% des Speicherbedarfs von %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% del espacio de %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% de l’empreinte de %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%% は %@ の使用量に占める割合"
+          }
+        }
+      }
+    },
     ", created %@": {
       "extractionState": "manual",
       "localizations": {
@@ -693,6 +1070,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 個のアプリ"
+          }
+        }
+      }
+    },
+    "1 file": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Datei"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 archivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 fichier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ファイル"
           }
         }
       }
@@ -871,6 +1277,64 @@
         }
       }
     },
+    "A Library/CloudStorage folder exists on this Mac and is never scanned.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf diesem Mac gibt es einen Ordner „Library/CloudStorage“, der nie gescannt wird."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En este Mac existe una carpeta Library/CloudStorage que nunca se analiza."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un dossier Library/CloudStorage existe sur ce Mac et n’est jamais analysé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この Mac には Library/CloudStorage フォルダがあり、スキャンされません。"
+          }
+        }
+      }
+    },
+    "AI Models": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Modelle"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelos de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèles d’IA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI モデル"
+          }
+        }
+      }
+    },
     "Anything that may hold your data (preferences, Application Support, containers, web data) waits for you to tick it.": {
       "extractionState": "manual",
       "localizations": {
@@ -1016,6 +1480,35 @@
         }
       }
     },
+    "Applications": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anwendungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applications"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリケーション"
+          }
+        }
+      }
+    },
     "Apps": {
       "extractionState": "manual",
       "localizations": {
@@ -1070,6 +1563,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS の一部であるアプリと Banish 自体です。"
+          }
+        }
+      }
+    },
+    "Associated data": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugehörige Daten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos asociados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données associées"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "関連データ"
           }
         }
       }
@@ -1157,6 +1679,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Banish は履歴を読み取れなかったため、何も移動しません。%@"
+          }
+        }
+      }
+    },
+    "Banish never removes model weights. These folders are shown read-only; remove them in the app or in Finder.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish entfernt niemals Modellgewichte. Diese Ordner werden schreibgeschützt angezeigt; entferne sie in der App oder im Finder."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish nunca elimina pesos de modelos. Estas carpetas se muestran en solo lectura; elimínalas en la app o en el Finder."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish ne supprime jamais les poids de modèles. Ces dossiers sont affichés en lecture seule ; supprimez-les dans l’app ou dans le Finder."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish はモデルの重みを削除しません。これらのフォルダは読み取り専用で表示されます。アプリまたは Finder で削除してください。"
           }
         }
       }
@@ -1306,6 +1857,93 @@
         }
       }
     },
+    "By category": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Kategorie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por categoría"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par catégorie"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カテゴリ別"
+          }
+        }
+      }
+    },
+    "By developer": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Entwickler"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por desarrollador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par développeur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発元別"
+          }
+        }
+      }
+    },
+    "By month": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach Monat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por mes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par mois"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月別"
+          }
+        }
+      }
+    },
     "Caches": {
       "extractionState": "manual",
       "localizations": {
@@ -1360,6 +1998,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "キャッシュとログのクリーンアップ"
+          }
+        }
+      }
+    },
+    "Caches, logs, saved state, web": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches, Protokolle, gesicherter Zustand, Web"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cachés, registros, estado guardado, web"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches, journaux, état enregistré, web"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュ、ログ、保存済み状態、Web"
           }
         }
       }
@@ -1770,6 +2437,64 @@
         }
       }
     },
+    "Could not look for AI models": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Modelle konnten nicht gesucht werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron buscar modelos de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de rechercher les modèles d’IA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI モデルを検索できませんでした"
+          }
+        }
+      }
+    },
+    "Could not look for developer data": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwicklerdaten konnten nicht gesucht werden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron buscar datos de desarrollo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de rechercher les données de développement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発者データを検索できませんでした"
+          }
+        }
+      }
+    },
     "Could not measure storage": {
       "extractionState": "manual",
       "localizations": {
@@ -1857,6 +2582,93 @@
         }
       }
     },
+    "Cross-owned helpers": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fremdgenutzte Helfer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayudantes compartidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assistants partagés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有ヘルパー"
+          }
+        }
+      }
+    },
+    "Data not attributable to a developer: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keinem Entwickler zuzuordnende Daten: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos no atribuibles a un desarrollador: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données non attribuables à un développeur : %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発元に帰属しないデータ: %@"
+          }
+        }
+      }
+    },
+    "Derived data, simulators, IDE caches and containers appear here read-only when their app is installed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgeleitete Daten, Simulatoren, IDE-Caches und Container erscheinen hier schreibgeschützt, wenn ihre App installiert ist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los datos derivados, simuladores, cachés de IDE y contenedores aparecen aquí en solo lectura cuando su app está instalada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les données dérivées, simulateurs, caches d’IDE et conteneurs apparaissent ici en lecture seule lorsque leur app est installée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "派生データ、シミュレータ、IDE のキャッシュ、コンテナは、対応するアプリがインストールされている場合にここへ読み取り専用で表示されます。"
+          }
+        }
+      }
+    },
     "Developer": {
       "extractionState": "manual",
       "localizations": {
@@ -1882,6 +2694,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "開発元"
+          }
+        }
+      }
+    },
+    "Developer Data": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwicklerdaten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos de desarrollo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données de développement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発者データ"
           }
         }
       }
@@ -1915,6 +2756,64 @@
         }
       }
     },
+    "Duplicate bundle identifiers": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doppelte Bundle-IDs"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identificadores de paquete duplicados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifiants de bundle en double"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重複したバンドル ID"
+          }
+        }
+      }
+    },
+    "Duplicate copies": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doppelte Kopien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias duplicadas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies en double"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重複コピー"
+          }
+        }
+      }
+    },
     "Eligibility": {
       "extractionState": "manual",
       "localizations": {
@@ -1944,6 +2843,35 @@
         }
       }
     },
+    "Estimate only: non-protected apps plus caches, logs, saved state and web storage that belong to them. It is not a promise of space freed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur eine Schätzung: ungeschützte Apps plus Caches, Protokolle, gesicherter Zustand und Web-Speicher, die zu ihnen gehören. Es ist keine Zusage über den freigegebenen Speicher."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo es una estimación: apps no protegidas más cachés, registros, estado guardado y almacenamiento web que les pertenecen. No garantiza el espacio que se liberará."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simple estimation : applications non protégées plus caches, journaux, état enregistré et stockage web qui leur appartiennent. Ce n’est pas une promesse d’espace libéré."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "あくまで推定です。保護されていないアプリと、それらに属するキャッシュ、ログ、保存済み状態、Web ストレージの合計で、空き容量の保証ではありません。"
+          }
+        }
+      }
+    },
     "Every file shows why it matched and how sure Banish is.": {
       "extractionState": "manual",
       "localizations": {
@@ -1969,6 +2897,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "各ファイルについて、一致した理由と Banish の確信度が表示されます。"
+          }
+        }
+      }
+    },
+    "Every non-protected app was used recently.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede ungeschützte App wurde kürzlich verwendet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las apps no protegidas se usaron recientemente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les applications non protégées ont été utilisées récemment."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保護されていないアプリはすべて最近使用されています。"
           }
         }
       }
@@ -2259,6 +3216,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ のファイルを検索中…"
+          }
+        }
+      }
+    },
+    "Folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpetas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フォルダ"
           }
         }
       }
@@ -2581,6 +3567,35 @@
         }
       }
     },
+    "Helper of %@ · matches %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helfer von %@ · passt zu %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayudante de %@ · coincide con %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Assistant de %@ · correspond à %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のヘルパー · %@ と一致"
+          }
+        }
+      }
+    },
     "High": {
       "extractionState": "manual",
       "localizations": {
@@ -2722,6 +3737,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "アプリを検査できない場合、リストが完成するまで残存ファイルの削除は無効のままです。"
+          }
+        }
+      }
+    },
+    "Insights": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einblicke"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インサイト"
           }
         }
       }
@@ -2900,6 +3944,93 @@
         }
       }
     },
+    "Large caches and support folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Große Caches und Support-Ordner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cachés y carpetas de soporte grandes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caches et dossiers de support volumineux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大きなキャッシュとサポートフォルダ"
+          }
+        }
+      }
+    },
+    "Largest applications": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größte Apps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicaciones más grandes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applications les plus volumineuses"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最も大きいアプリ"
+          }
+        }
+      }
+    },
+    "Largest data folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größte Datenordner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpetas de datos más grandes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers de données les plus volumineux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最も大きいデータフォルダ"
+          }
+        }
+      }
+    },
     "Largest first": {
       "extractionState": "manual",
       "localizations": {
@@ -3012,6 +4143,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "残存ファイル"
+          }
+        }
+      }
+    },
+    "Leftovers have not been scanned yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überreste wurden noch nicht gescannt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no se han analizado los restos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les restes n’ont pas encore été analysés."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイルはまだスキャンされていません。"
           }
         }
       }
@@ -3132,6 +4292,35 @@
         }
       }
     },
+    "Looking for AI models…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KI-Modelle werden gesucht…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando modelos de IA…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche de modèles d’IA…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI モデルを検索中…"
+          }
+        }
+      }
+    },
     "Looking for apps…": {
       "extractionState": "manual",
       "localizations": {
@@ -3186,6 +4375,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "キャッシュとログを検索中…"
+          }
+        }
+      }
+    },
+    "Looking for developer data…": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwicklerdaten werden gesucht…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando datos de desarrollo…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche de données de développement…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発者データを検索中…"
           }
         }
       }
@@ -3273,6 +4491,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "Library フォルダを測定中…"
+          }
+        }
+      }
+    },
+    "Model folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modellordner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carpetas de modelos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dossiers de modèles"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モデルフォルダ"
+          }
+        }
+      }
+    },
+    "Models and caches from Ollama, LM Studio, Jan, GPT4All, Hugging Face and MLX appear here, read-only.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelle und Caches von Ollama, LM Studio, Jan, GPT4All, Hugging Face und MLX erscheinen hier, schreibgeschützt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los modelos y cachés de Ollama, LM Studio, Jan, GPT4All, Hugging Face y MLX aparecen aquí, en solo lectura."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les modèles et caches d’Ollama, LM Studio, Jan, GPT4All, Hugging Face et MLX apparaissent ici, en lecture seule."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ollama、LM Studio、Jan、GPT4All、Hugging Face、MLX のモデルとキャッシュがここに読み取り専用で表示されます。"
           }
         }
       }
@@ -3391,6 +4667,64 @@
         }
       }
     },
+    "Needs attention": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beachtenswert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requiere atención"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À vérifier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要確認"
+          }
+        }
+      }
+    },
+    "Never removed": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird nie entfernt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca se elimina"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jamais supprimé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "削除されません"
+          }
+        }
+      }
+    },
     "Never touched: macOS’s own apps, Documents/Desktop/Downloads, shared containers, symlinks.": {
       "extractionState": "manual",
       "localizations": {
@@ -3416,6 +4750,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "一切触れないもの：macOS 純正のアプリ、書類/デスクトップ/ダウンロード、共有コンテナ、シンボリックリンク。"
+          }
+        }
+      }
+    },
+    "No AI models found": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine KI-Modelle gefunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron modelos de IA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun modèle d’IA trouvé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI モデルが見つかりません"
           }
         }
       }
@@ -3478,6 +4841,64 @@
         }
       }
     },
+    "No apps measured yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Apps gemessen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no se han medido apps."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune application mesurée pour l’instant."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリはまだ測定されていません。"
+          }
+        }
+      }
+    },
+    "No app’s helper identifier matches another installed app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Helfer-ID keiner App passt zu einer anderen installierten App."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El identificador de ayudante de ninguna app coincide con otra app instalada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’identifiant d’assistant d’aucune application ne correspond à une autre application installée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "他のインストール済みアプリと一致するヘルパー ID はありません。"
+          }
+        }
+      }
+    },
     "No caches, logs, preferences or saved state from a missing app were found.": {
       "extractionState": "manual",
       "localizations": {
@@ -3507,6 +4928,64 @@
         }
       }
     },
+    "No developer data found": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Entwicklerdaten gefunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron datos de desarrollo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune donnée de développement trouvée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発者データが見つかりません"
+          }
+        }
+      }
+    },
+    "No duplicate bundle identifiers were found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine doppelten Bundle-IDs gefunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron identificadores de paquete duplicados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun identifiant de bundle en double trouvé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重複したバンドル ID は見つかりませんでした。"
+          }
+        }
+      }
+    },
     "No folder matches “%@”.": {
       "extractionState": "manual",
       "localizations": {
@@ -3532,6 +5011,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "「%@」に一致するフォルダはありません。"
+          }
+        }
+      }
+    },
+    "No folder stands out by the heuristic below.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Ordner fällt nach der folgenden Heuristik auf."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna carpeta destaca según la heurística siguiente."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun dossier ne ressort selon l’heuristique ci-dessous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以下の判定基準に該当するフォルダはありません。"
           }
         }
       }
@@ -3623,6 +5131,64 @@
         }
       }
     },
+    "No measured folders yet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine gemessenen Ordner."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todavía no hay carpetas medidas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun dossier mesuré pour l’instant."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定済みのフォルダはまだありません。"
+          }
+        }
+      }
+    },
+    "No orphaned application data was found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine verwaisten App-Daten gefunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron datos huérfanos de aplicaciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune donnée orpheline d’application trouvée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "孤立したアプリデータは見つかりませんでした。"
+          }
+        }
+      }
+    },
     "No other files were found in your Library.": {
       "extractionState": "manual",
       "localizations": {
@@ -3706,6 +5272,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "一致する削除可能な残存ファイルはありません。「保持項目を表示」をオンにすると、Banish が残したものと理由を確認できます。"
+          }
+        }
+      }
+    },
+    "No shared relationships found": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine gemeinsamen Beziehungen gefunden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron relaciones compartidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune relation partagée trouvée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有関係は見つかりませんでした"
+          }
+        }
+      }
+    },
+    "No two installed apps share a vendor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine zwei installierten Apps teilen sich einen Entwickler."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguna dos apps instaladas comparten desarrollador."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune deux applications installées ne partagent un développeur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じ開発元のアプリは 2 つ以上ありません。"
+          }
+        }
+      }
+    },
+    "No vendor families, overlapping helper identifiers or duplicate bundle identifiers were found among the installed apps.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter den installierten Apps wurden keine Entwicklerfamilien, überschneidenden Helfer-IDs oder doppelten Bundle-IDs gefunden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron familias de desarrollador, identificadores de ayudante superpuestos ni identificadores de paquete duplicados entre las apps instaladas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune famille de développeur, aucun identifiant d’assistant commun ni identifiant de bundle en double n’a été trouvé parmi les applications installées."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストール済みアプリに、同じ開発元のグループ、重複するヘルパー ID、重複したバンドル ID は見つかりませんでした。"
           }
         }
       }
@@ -4435,6 +6088,64 @@
         }
       }
     },
+    "Open in Apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Apps öffnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en Apps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans Apps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「Apps」で開く"
+          }
+        }
+      }
+    },
+    "Orphaned application data": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwaiste App-Daten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos huérfanos de aplicaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données orphelines d’applications"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "孤立したアプリデータ"
+          }
+        }
+      }
+    },
     "Path": {
       "extractionState": "manual",
       "localizations": {
@@ -4460,6 +6171,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "パス"
+          }
+        }
+      }
+    },
+    "Personal data": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persönliche Daten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos personales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données personnelles"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "個人データ"
           }
         }
       }
@@ -4493,6 +6233,64 @@
         }
       }
     },
+    "Potential and recovered space": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möglicher und zurückgewonnener Speicher"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espacio potencial y recuperado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace potentiel et récupéré"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "潜在的な空き容量と回復済み容量"
+          }
+        }
+      }
+    },
+    "Potentially reclaimable": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potenziell freigebbar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potencialmente recuperable"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potentiellement récupérable"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "回復可能な容量"
+          }
+        }
+      }
+    },
     "Preferences": {
       "extractionState": "manual",
       "localizations": {
@@ -4518,6 +6316,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "環境設定"
+          }
+        }
+      }
+    },
+    "Preferences, support, containers, groups": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen, Support, Container, Gruppen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferencias, soporte, contenedores, grupos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préférences, support, conteneurs, groupes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "環境設定、サポート、コンテナ、グループ"
           }
         }
       }
@@ -4812,6 +6639,64 @@
         }
       }
     },
+    "Read-only insights: nothing here can be removed.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur-Lese-Einblicke: Hier kann nichts entfernt werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Análisis de solo lectura: aquí no se puede eliminar nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse en lecture seule : rien ne peut être supprimé ici."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取り専用のインサイトです。ここから削除できるものはありません。"
+          }
+        }
+      }
+    },
+    "Read-only: Banish never removes developer data or virtual machines. Remove them in Finder or in the app; caches and derived data are rebuilt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schreibgeschützt: Banish entfernt niemals Entwicklerdaten oder virtuelle Maschinen. Entferne sie im Finder oder in der App; Caches und abgeleitete Daten werden neu erstellt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lectura: Banish nunca elimina datos de desarrollo ni máquinas virtuales. Elimínalos en el Finder o en la app; las cachés y los datos derivados se reconstruyen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture seule : Banish ne supprime jamais les données de développement ni les machines virtuelles. Supprimez-les dans le Finder ou dans l’app ; les caches et données dérivées sont reconstruits."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取り専用: Banish は開発者データや仮想マシンを削除しません。Finder またはアプリで削除してください。キャッシュと派生データは再生成されます。"
+          }
+        }
+      }
+    },
     "Read-only: nothing here can be removed from this view — use Apps or Leftovers.": {
       "extractionState": "manual",
       "localizations": {
@@ -4841,6 +6726,93 @@
         }
       }
     },
+    "Read-only: these relationships are derived from bundle identifiers and helper lists. Nothing here changes what Banish can remove.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Lesen: Diese Beziehungen stammen aus Bundle-IDs und Helferlisten. Nichts hiervon ändert, was Banish entfernen kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lectura: estas relaciones se derivan de los identificadores de paquete y las listas de ayudantes. Nada de esto cambia lo que Banish puede eliminar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture seule : ces relations sont déduites des identifiants de bundle et des listes d’assistants. Rien ici ne change ce que Banish peut supprimer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取り専用: これらの関係はバンドル ID とヘルパー一覧から導かれます。Banish が削除できる内容は変わりません。"
+          }
+        }
+      }
+    },
+    "Rebuildable data": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellbare Daten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos reconstruibles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données régénérables"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再生成可能なデータ"
+          }
+        }
+      }
+    },
+    "Recovered with Banish": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Banish zurückgewonnen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperado con Banish"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupéré avec Banish"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish で回復した容量"
+          }
+        }
+      }
+    },
     "Refresh": {
       "extractionState": "manual",
       "localizations": {
@@ -4866,6 +6838,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "更新"
+          }
+        }
+      }
+    },
+    "Relationships": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beziehungen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaciones"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relations"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "関係"
           }
         }
       }
@@ -5247,6 +7248,35 @@
         }
       }
     },
+    "Scan Leftovers": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überreste scannen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizar restos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyser les restes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイルをスキャン"
+          }
+        }
+      }
+    },
     "Search apps (⌘F)": {
       "extractionState": "manual",
       "localizations": {
@@ -5445,6 +7475,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "選択…"
+          }
+        }
+      }
+    },
+    "Shared": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geteilt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partagé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有"
           }
         }
       }
@@ -5797,6 +7856,35 @@
         }
       }
     },
+    "Sizes show disk space allocated. Clones and compressed files may share blocks, so totals are estimates; logical file size can differ.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Größen zeigen den zugewiesenen Speicherplatz. Klone und komprimierte Dateien können Blöcke teilen, daher sind Summen Schätzungen; die logische Dateigröße kann abweichen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los tamaños muestran el espacio asignado en disco. Los clones y archivos comprimidos pueden compartir bloques, así que los totales son estimaciones; el tamaño lógico puede variar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tailles indiquent l’espace disque alloué. Les clones et fichiers compressés peuvent partager des blocs, les totaux sont donc des estimations ; la taille logique peut différer."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サイズはディスクに割り当てられた容量です。クローンや圧縮ファイルはブロックを共有する場合があるため、合計は推定値であり、論理サイズとは異なることがあります。"
+          }
+        }
+      }
+    },
     "Some files may be missing from this list.": {
       "extractionState": "manual",
       "localizations": {
@@ -5913,6 +8001,35 @@
         }
       }
     },
+    "Stale means Spotlight’s last-used date is older than the bucket. Never opened means no last-used date was recorded. Protected apps are left out.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inaktiv bedeutet, dass das Letztverwendet-Datum von Spotlight älter als der Zeitraum ist. Nie geöffnet bedeutet, dass kein Letztverwendet-Datum erfasst wurde. Geschützte Apps bleiben außen vor."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin uso significa que la fecha de último uso de Spotlight es anterior al intervalo. Nunca abiertas significa que no se registró fecha de último uso. Las apps protegidas quedan fuera."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inactives signifie que la date de dernière utilisation de Spotlight est antérieure à la période. Jamais ouvertes signifie qu’aucune date de dernière utilisation n’a été enregistrée. Les applications protégées sont exclues."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未使用とは、Spotlight の最終使用日が期間より前であることを意味します。未起動とは、最終使用日が記録されていないことを意味します。保護されたアプリは除外されます。"
+          }
+        }
+      }
+    },
     "Stop choosing apps": {
       "extractionState": "manual",
       "localizations": {
@@ -5967,6 +8084,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "ストレージ"
+          }
+        }
+      }
+    },
+    "Storage at a glance": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher auf einen Blick"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Almacenamiento de un vistazo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stockage en un coup d’œil"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレージの概要"
           }
         }
       }
@@ -6087,6 +8233,122 @@
         }
       }
     },
+    "The developer folders could not be read this time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Entwicklerordner konnten diesmal nicht gelesen werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron leer las carpetas de desarrollo esta vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dossiers de développement n’ont pas pu être lus cette fois."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今回は開発者フォルダを読み取れませんでした。"
+          }
+        }
+      }
+    },
+    "The heuristic: a Caches or Application Support folder over 1 GB that takes more than half of that app’s footprint (app plus its data), or, when the owner is unknown, is in the top 10% of data folders by size.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Heuristik: ein Caches- oder Application-Support-Ordner mit über 1 GB, der mehr als die Hälfte des Speicherbedarfs dieser App (App plus ihre Daten) ausmacht oder, wenn der Besitzer unbekannt ist, zu den größten 10 % der Datenordner gehört."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La heurística: una carpeta de Caches o Application Support de más de 1 GB que ocupa más de la mitad del espacio de esa app (app más sus datos) o, si se desconoce el propietario, está en el 10 % de carpetas de datos más grandes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’heuristique : un dossier Caches ou Application Support de plus de 1 GB qui occupe plus de la moitié de l’empreinte de cette application (application plus ses données) ou, si le propriétaire est inconnu, figure dans les 10 % des dossiers de données les plus volumineux."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "判定基準: 1 GB を超える Caches または Application Support のフォルダで、そのアプリの使用量（アプリ本体とデータ）の半分以上を占めるもの。所有者が不明な場合は、データフォルダのサイズ上位 10% に入るもの。"
+          }
+        }
+      }
+    },
+    "The model folders could not be read this time.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Modellordner konnten diesmal nicht gelesen werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron leer las carpetas de modelos esta vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dossiers de modèles n’ont pas pu être lus cette fois."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今回はモデルフォルダを読み取れませんでした。"
+          }
+        }
+      }
+    },
+    "These copies share the bundle identifier “%1$@”: %2$@. They use the same preferences and data folders, so removing one app’s data can affect the other copy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Kopien teilen sich die Bundle-ID „%1$@“: %2$@. Sie nutzen dieselben Einstellungen und Datenordner, daher kann das Entfernen der Daten einer App die andere Kopie beeinträchtigen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estas copias comparten el identificador de paquete «%1$@»: %2$@. Usan las mismas preferencias y carpetas de datos, así que eliminar los datos de una app puede afectar a la otra copia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces copies partagent l’identifiant de bundle « %1$@ » : %2$@. Elles utilisent les mêmes préférences et dossiers de données ; supprimer les données d’une application peut donc affecter l’autre copie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "これらのコピーはバンドル ID「%1$@」を共有しています: %2$@。同じ環境設定とデータフォルダを使うため、一方のアプリのデータを削除すると他方のコピーに影響する可能性があります。"
+          }
+        }
+      }
+    },
     "This item is no longer in the Trash (it may have been emptied).": {
       "extractionState": "manual",
       "localizations": {
@@ -6141,6 +8403,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "自動でチェック済み：完全に一致し、アプリが再作成します。残したい場合はチェックを外してください。"
+          }
+        }
+      }
+    },
+    "Total measured": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insgesamt gemessen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total medido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total mesuré"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測定合計"
           }
         }
       }
@@ -6232,6 +8523,64 @@
         }
       }
     },
+    "Unused apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ungenutzte Apps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps sin uso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applications inutilisées"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未使用のアプリ"
+          }
+        }
+      }
+    },
+    "Unused for %lld+ days": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit %lld+ Tagen ungenutzt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin uso durante %lld+ días"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inutilisée depuis %lld+ jours"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 日以上未使用"
+          }
+        }
+      }
+    },
     "Updates are installed by downloading the next release; Banish does not update itself.": {
       "extractionState": "manual",
       "localizations": {
@@ -6286,6 +8635,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用 %@"
+          }
+        }
+      }
+    },
+    "Used by: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwendet von: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usado por: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé par : %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用元: %@"
+          }
+        }
+      }
+    },
+    "Vendor families": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwicklerfamilien"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Familias de desarrollador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Familles de développeur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開発元グループ"
           }
         }
       }
@@ -6609,6 +9016,35 @@
         }
       }
     },
+    "and %lld more developers": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "und %lld weitere Entwickler"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "y %lld desarrolladores más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "et %lld autres développeurs"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "他 %lld 件の開発元"
+          }
+        }
+      }
+    },
     "development build": {
       "extractionState": "manual",
       "localizations": {
@@ -6634,6 +9070,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "開発ビルド"
+          }
+        }
+      }
+    },
+    "iCloud Drive and other cloud folders live in ~/Library/CloudStorage, outside Banish’s roots and never scanned. Cloud-only files use no local space here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive und andere Cloud-Ordner liegen in ~/Library/CloudStorage, außerhalb der Banish-Wurzeln, und werden nie gescannt. Nur in der Cloud gespeicherte Dateien belegen hier keinen lokalen Speicher."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive y otras carpetas en la nube están en ~/Library/CloudStorage, fuera de las raíces de Banish y nunca se analizan. Los archivos solo en la nube no ocupan espacio local aquí."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive et les autres dossiers cloud se trouvent dans ~/Library/CloudStorage, hors des racines de Banish et ne sont jamais analysés. Les fichiers uniquement dans le cloud n’occupent aucun espace local ici."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive などのクラウドフォルダは ~/Library/CloudStorage にあり、Banish の対象外でスキャンされません。クラウドのみのファイルはここではローカル容量を使いません。"
           }
         }
       }
@@ -6692,6 +9157,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "アプリ"
+          }
+        }
+      }
+    },
+    "top decile of data folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oberstes Zehntel der Datenordner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "decil superior de carpetas de datos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "décile supérieur des dossiers de données"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "データフォルダの上位 10%"
           }
         }
       }

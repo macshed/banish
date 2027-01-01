@@ -8,6 +8,26 @@ struct StorageView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            Picker("Storage view", selection: $model.storageSection) {
+                ForEach(StorageSection.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
+            .padding(.top, 10)
+            .padding(.bottom, 4)
+            switch model.storageSection {
+            case .folders: folders
+            case .insights: StorageInsightsView()
+            case .relationships: StorageRelationshipsView()
+            case .models, .developer: ModelDataSection(section: model.storageSection)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var folders: some View {
+        VStack(spacing: 0) {
             HStack(spacing: 8) {
                 TextField("Search storage", text: $model.storageSearch)
                     .textFieldStyle(.roundedBorder)
@@ -18,6 +38,17 @@ struct StorageView: View {
                 .pickerStyle(.menu)
                 .frame(maxWidth: 170)
                 Spacer()
+                if let groups = model.storage, !groups.isEmpty {
+                    let report = ScanReport.storage(groups)
+                    Menu("Export Overview…") {
+                        Button("JSON…") { ReportExporter.export(report, preferred: .json, model: model) }
+                        Button("CSV…") { ReportExporter.export(report, preferred: .csv, model: model) }
+                        Divider()
+                        Button("Copy Redacted Report") { ReportExporter.copyRedacted(report, model: model) }
+                    }
+                    .fixedSize()
+                    .help("Export the storage overview as a local JSON or CSV file")
+                }
                 Button("Scan") { model.loadStorage() }
                     .disabled(model.scanningStorage)
                 if model.scanningStorage { ProgressView().controlSize(.small) }

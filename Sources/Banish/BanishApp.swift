@@ -44,6 +44,11 @@ struct BanishApp: App {
                 Divider()
                 Button("Refresh") { model.refresh() }
                     .keyboardShortcut("r", modifiers: .command)
+                Toggle("Dry Run (nothing moves)", isOn: $model.dryRun)
+                Divider()
+                Divider()
+                Button("Background Items…") { model.openBackgroundItems(for: model.selectedApp) }
+                Divider()
                 Button("Move to Trash…") { model.removeShortcut() }
                     .keyboardShortcut(.delete, modifiers: .command)
             }
@@ -106,6 +111,10 @@ struct RootView: View {
                 Banner(text: model.inventoryWarnings.joined(separator: " "))
                     .padding(8)
             }
+            if model.dryRun {
+                Banner(text: String(localized: "Dry run: nothing will be moved. Export the report to review."), symbol: "eye")
+                    .padding(8)
+            }
 
             switch model.tab {
             case .apps: AppsView()
@@ -130,6 +139,9 @@ struct RootView: View {
         .onOpenURL { ReviewRouter.shared.submit(url: $0) }
         .sheet(item: $model.resetApp) { app in
             ResetAppView(app: app).environmentObject(model)
+        }
+        .sheet(item: $model.backgroundRequest) { request in
+            BackgroundItemsView(app: request.app).environmentObject(model)
         }
         .dropDestination(for: URL.self) { urls, _ in
             guard let app = urls.first(where: { $0.pathExtension.lowercased() == "app" }) else { return false }
