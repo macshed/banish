@@ -125,6 +125,17 @@
 - Move the exact selection shown in the confirmation, including after waiting for an app to quit.
 - Show scan errors with a retry button and give leftover removals their own result with Put Back.
 
+### Tests
+
+- Reliability and edge-case suites (`ReliabilityTests.swift`, `EdgeCaseTests.swift`): Unicode
+  names (NFC/NFD, CJK, emoji), near-`PATH_MAX` paths and spaces, hard links, symlinked apps and
+  data, chmod-000 folders, interrupted pending/restoring history recovery, corrupt history with
+  and without backup, history permissions, concurrent removals, cancelled scans, renamed and
+  duplicated apps, and Banish protecting its own bundle.
+- `Scripts/check-safety.sh` static source scan (only `SystemTrash` calls `trashItem`; no
+  permanent deletion, `Process` or privilege escalation outside the documented allowlist), run
+  by `Scripts/qa.sh`; `Scripts/perf.sh` records build/test/CLI timings, RSS and bundle/DMG sizes.
+
 ### Changed
 
 - Version is now `0.3.0` (`Resources/Info.plist`; release tags still override it via `VERSION`).

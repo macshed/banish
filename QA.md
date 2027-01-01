@@ -32,6 +32,18 @@ What this proves:
 - `BANISH_RENDER=<dir>` still renders the screenshot screens offscreen.
 - `Scripts/check-localization.py` confirms `Localizable.xcstrings` is valid JSON, every key
   exists in the UI sources and every entry is translated (English source, Spanish included).
+- `Scripts/check-safety.sh` scans `Sources/BanishCore` and `Sources/Banish` and fails if
+  anything but `SystemTrash` calls `trashItem`, if `removeItem`/`unlink`/`rmdir` is used
+  anywhere except `Render.swift`'s temp-home cleanup, if `Process` is used outside
+  `Operations.swift`, or if `sudo`/raw `rm`/`osascript` appears.
+- Reliability and edge-case suites (`Tests/BanishCoreTests/ReliabilityTests.swift`,
+  `EdgeCaseTests.swift`) cover Unicode names (NFC/NFD, CJK, emoji), deeply nested paths,
+  spaces, hard links, symlinked apps/folders, chmod-000 folders, interrupted history
+  recovery, corrupt history with and without backup, concurrent removals, cancelled scans,
+  renamed apps, duplicate copies and Banish protecting itself.
+- `Scripts/perf.sh` records cold release build time (`PERF_SKIP_BUILD=1` skips it),
+  `dist/Banish.app`/DMG size, `swift test` duration and `banish-cli` wall time + peak RSS.
+  Idle memory/CPU, GPU use and UI timing are manual and are not estimated.
 
 What it **cannot** prove: real Trash behaviour, real app removal, Finder/Gatekeeper launch,
 VoiceOver, or the GUI itself. Those are below.
@@ -160,3 +172,21 @@ VoiceOver, or the GUI itself. Those are below.
 - [ ] Symlinks and their targets are never followed; special files and other volumes are never touched.
 - [ ] No `com.apple.*` launch agent is ever unloaded or disabled.
 - [ ] An item changed after scanning is left alone; Put Back never overwrites.
+
+## Part 11: Reliability edge cases (manual only)
+
+Automated coverage for these lives in `ReliabilityTests.swift` and `EdgeCaseTests.swift`;
+the cases below are what only a real Mac, real Trash and real Finder can show.
+
+| ID | Steps | Expected | Result |
+|----|-------|----------|--------|
+| Q-120 | In the disposable account, copy a disposable app to `~/Applications/Café ☕️.app` (or a CJK/emoji name), create `~/Library/Caches/<bundle-id>` and a name-matched `~/Library/Application Support/Café ☕️`, then scan. | App appears with its Unicode name; exact-ID cache is ticked; name-matched folder is unticked (Manual). Remove and Put Back: names, contents and Finder/Trash display are intact. | [ ] |
+| Q-121 | Make a disposable app's cache folder contain ~40 nested folders and a data folder with spaces; scan, remove, Put Back. | Size is shown, no path error; everything goes to and returns from the Trash intact. | [ ] |
+| Q-122 | Inside a disposable app's cache folder, hard-link a file (`ln a b`) and also link it to a file in `~/Documents`. Separately make `~/Library/Caches/<bundle-id>` itself a hard link to a file. | Folder size counts the linked bytes once. Removing the folder leaves the `~/Documents` link readable; Put Back restores it. The top-level hard-linked cache file is not offered and both links stay. | [ ] |
+| Q-123 | Symlink an app into `~/Applications` and symlink `~/Library/Caches/<bundle-id>` to a folder in `~/Documents`. Scan and remove. | Symlinked app stub is not listed; symlinked cache row is not offered (warning shown); the target folder and its files are untouched. | [ ] |
+| Q-124 | In the disposable account, `chmod 000` a subfolder of a disposable app's cache and `chmod 000` its `~/Library/Logs/<bundle-id>` folder. Scan and try to remove. | Scan does not crash: partial size or Unknown for those rows. The unreadable top-level folder is reported as stayed/failed; nothing outside the Trash is deleted. Restore `chmod 755` afterwards. | [ ] |
+| Q-125 | Remove a disposable app with several items and Force Quit Banish right after confirming (or Force Quit during Put Back). Relaunch and open History. | Each item is resolved from what is actually on disk: moved items can be put back, the app already back is shown restored, missing items are unresolved with a reason. No duplicates, nothing lost. | [ ] |
+| Q-126 | Start removing a large disposable app, then immediately press Put Back or start a second removal before it finishes. | The second action is disabled or refused with "Another operation is in progress." Only one history entry exists and both actions never interleave. | [ ] |
+| Q-127 | Rename a disposable app bundle in `~/Applications` and give it a new `CFBundleName` (leave the old-name folder in `~/Library/Application Support`). Scan it. | Exact-ID cache/preferences are still matched by bundle ID; the new-name folder is offered unticked (Manual); the old-name folder is not offered and stays for Leftovers. | [ ] |
+| Q-128 | In the disposable account, make `history.json` and `history.backup.json` both invalid (or remove both), relaunch and try to remove a disposable app. | Banish reports it cannot read history and moves nothing; both files are left as they were, not silently replaced with an empty history. | [ ] |
+| Q-129 | Remove a disposable app; create a file at one item's original path, use Put Back on that single item; move the obstruction away and retry; then empty the Trash and Put Back. | Occupied item is refused, existing file untouched, and the item stays restorable: retry succeeds. After emptying the Trash, Put Back reports the item is no longer in the Trash and History shows it unresolved. | [ ] |
