@@ -85,6 +85,7 @@ struct RootView: View {
             case .apps: AppsView()
             case .leftovers: LeftoversView()
             case .history: HistoryView()
+            case .storage: StorageView()
             }
         }
         .background(Color(nsColor: .windowBackgroundColor))

@@ -120,6 +120,9 @@ enum Render {
         model.tab = .leftovers
         await settle()
         try await shot("leftovers")
+        model.tab = .storage
+        await settle()
+        try await shot("storage")
         model.tab = .apps
         model.requestRemoval()
         model.confirming = false
