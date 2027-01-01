@@ -34,6 +34,9 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 - **Finds leftovers** of apps that are already gone. Nothing there is ticked for you. Search
   them, group them by bundle ID or developer, sort by largest or name, and reveal kept items
   when you want to see what was left alone and why.
+- **Clears caches and logs without uninstalling**: on any app, **Clear Caches & Logs…** offers
+  only caches and logs named exactly for that app (or its own helpers), ticks nothing for you,
+  refuses while the app is running, records the move in History and can be put back.
 - **Undoes**: everything goes to the Trash and is written to a history file first, with a backup
   copy (`history.backup.json`) restored automatically if the history file gets damaged. Put it
   back (⌘Z, or per item) even after relaunching, as long as the Trash has not been emptied.

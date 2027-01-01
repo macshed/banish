@@ -4,6 +4,8 @@
 
 ### Added
 
+- Clear caches and logs for an app that stays installed: exact identifiers only, nothing
+  preselected, running apps blocked, recorded in History with Put Back.
 - Put Back for legacy 0.1 Storage and Junk Cleanup records across the folders those tools used
   (Caches, Logs, Preferences including ByHost, Application Support, Saved Application State,
   HTTPStorages, WebKit). Anything that cannot be restored is reported with a clear reason, and

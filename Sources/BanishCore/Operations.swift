@@ -380,6 +380,54 @@ public actor OperationCoordinator {
         return entries[0]
     }
 
+    /// Clears caches and logs of an app that stays installed. Exact identifiers
+    /// only, nothing preselected, and nothing moves while the app is running.
+    public func executeCacheCleanup(
+        app: InstalledApp,
+        candidates: [Candidate],
+        selection: Set<String>,
+        isRunning: @Sendable () async -> Bool
+    ) async throws -> HistoryEntry {
+        try begin()
+        defer { busy = false }
+
+        guard !app.protected else {
+            throw BanishError.unsafe("Protected application.")
+        }
+
+        let plan = RemovalPlanner.make(candidates: candidates, selection: selection)
+
+        guard !plan.isEmpty,
+              plan.allSatisfy({
+                  $0.source == .cacheCleanup &&
+                  $0.bundleID == app.bundleID &&
+                  $0.appURL.path == app.url.path &&
+                  ($0.category == .cache || $0.category == .logs)
+              }) else {
+            throw BanishError.unsafe("The selection is invalid.")
+        }
+
+        try FileSafety.verifyAncestors(of: app.url)
+
+        guard try FileSafety.identity(app.url) == app.identity,
+              try AppDiscovery.metadata(at: app.url).id == app.bundleID else {
+            throw BanishError.changed
+        }
+
+        guard await !isRunning() else {
+            throw BanishError.unavailable("\(app.name) is running. Quit it first. Nothing was moved.")
+        }
+
+        try record("Caches and logs — \(app.name)", plan)
+
+        for index in plan.indices {
+            move(plan[index], index: index)
+            try save()
+        }
+
+        return entries[0]
+    }
+
     private func move(_ candidate: Candidate, index: Int) {
         func finish(_ outcome: ItemOutcome, _ message: String) {
             entries[0].items[index].outcome = outcome

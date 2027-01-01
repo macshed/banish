@@ -93,6 +93,9 @@ struct RootView: View {
         .sheet(item: $model.explaining) { item in
             ExplainView(item: item).environmentObject(model)
         }
+        .sheet(item: $model.cacheCleanupApp) { app in
+            CacheCleanupSheet(app: app).environmentObject(model)
+        }
         .dropDestination(for: URL.self) { urls, _ in
             guard let app = urls.first(where: { $0.pathExtension.lowercased() == "app" }) else { return false }
             model.open(app)

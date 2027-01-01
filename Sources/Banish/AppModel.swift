@@ -54,6 +54,15 @@ final class AppModel: ObservableObject {
     @Published var showHelp = false
     @Published var explaining: Candidate?
 
+    // Caches and logs of a kept app, scanned on demand in a sheet.
+    @Published var cacheCleanupApp: InstalledApp?
+    @Published var cacheScan: ScanResult?
+    @Published var cacheSelection = Set<String>()
+    @Published var cacheScanning = false
+    @Published var cacheError: String?
+    @Published var cacheConfirming = false
+    @Published var cacheResult: HistoryEntry?
+
     @Published var history: [HistoryEntry] = []
     @Published var lastRemoval: HistoryEntry?
     @Published var busy = false
@@ -71,6 +80,7 @@ final class AppModel: ObservableObject {
     private var sizeTask: Task<Void, Never>?
     private var loadTask: Task<Void, Never>?
     private var leftoversTask: Task<Void, Never>?
+    private var cacheTask: Task<Void, Never>?
     private var started = false
 
     init(policy: PathPolicy = PathPolicy(), operations: OperationCoordinator? = nil, notifier: RemovalNotifying? = nil) {
@@ -117,6 +127,10 @@ final class AppModel: ObservableObject {
 
     var keptLeftoverCount: Int {
         leftovers?.candidates.filter { $0.eligibility == .blocked }.count ?? 0
+    }
+
+    var cachePlan: [Candidate] {
+        RemovalPlanner.make(candidates: cacheScan?.candidates ?? [], selection: cacheSelection)
     }
 
     func visibleLeftovers() -> [Candidate] {
@@ -425,6 +439,10 @@ final class AppModel: ObservableObject {
             }
             busy = false
             if lastRemoval?.id == entry { lastRemoval = nil }
+            if cacheResult?.id == entry {
+                cacheResult = nil
+                if let app = cacheCleanupApp { scanCaches(for: app) }
+            }
             reload()
         }
     }
@@ -442,6 +460,102 @@ final class AppModel: ObservableObject {
     /// Puts back the most recent removal without the text-editing check, for the menu bar.
     func putBackLast() {
         if let entry = history.first(where: { $0.movedCount > 0 }) { putBack(entry.id) }
+    }
+
+    // MARK: - Caches and logs of a kept app
+
+    func openCacheCleanup(_ app: InstalledApp) {
+        guard !busy, !quitting else { return }
+        cacheCleanupApp = app
+        scanCaches(for: app)
+    }
+
+    func closeCacheCleanup() {
+        cacheTask?.cancel()
+        cacheCleanupApp = nil
+        cacheScan = nil
+        cacheSelection = []
+        cacheError = nil
+        cacheResult = nil
+        cacheScanning = false
+    }
+
+    func scanCaches(for app: InstalledApp) {
+        guard !busy, !quitting else { return }
+        cacheTask?.cancel()
+        cacheScanning = true
+        cacheScan = nil
+        cacheSelection = []
+        cacheError = nil
+        cacheResult = nil
+        let policy = policy
+        let inventory = apps
+        cacheTask = Task {
+            let work = Task.detached(priority: .userInitiated) {
+                try await CacheCleanupScanner(policy: policy).scan(app, inventory: inventory)
+            }
+            do {
+                let result = try await withTaskCancellationHandler {
+                    try await work.value
+                } onCancel: {
+                    work.cancel()
+                }
+                guard !Task.isCancelled else { return }
+                cacheScan = result
+                cacheScanning = false
+            } catch is CancellationError {
+                cacheScanning = false
+            } catch {
+                guard !Task.isCancelled else { return }
+                cacheError = error.localizedDescription
+                cacheScanning = false
+            }
+        }
+    }
+
+    func requestCacheCleanup() {
+        guard !busy, !quitting, !cacheScanning, let app = cacheCleanupApp else { return }
+        guard !isRunning(app) else {
+            message = "\(app.name) is running. Quit it first. Nothing was moved."
+            return
+        }
+        guard !cachePlan.isEmpty else { return }
+        cacheConfirming = true
+    }
+
+    func removeCaches() {
+        guard !busy, !quitting, let app = cacheCleanupApp else { return }
+        let plan = cachePlan
+        guard !plan.isEmpty else { return }
+        let selection = Set(plan.map(\.id))
+        let ids = app.helperIDs.union([app.bundleID])
+        busy = true
+        Task {
+            var done: HistoryEntry?
+            do {
+                done = try await operations.executeCacheCleanup(
+                    app: app, candidates: plan, selection: selection,
+                    isRunning: {
+                        await MainActor.run {
+                            NSWorkspace.shared.runningApplications.contains {
+                                !$0.isTerminated && ids.contains($0.bundleIdentifier ?? "")
+                            }
+                        }
+                    })
+            } catch {
+                message = error.localizedDescription
+            }
+            busy = false
+            if let done {
+                cacheResult = done
+                cacheSelection = []
+                if let notice = RemovalNoticeBuilder.make(
+                    appName: nil, movedCount: done.movedCount, movedBytes: done.movedBytes) {
+                    notifier.postRemoval(notice)
+                }
+            }
+            reload()
+        }
     }
 
     // MARK: - Leftovers
