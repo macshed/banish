@@ -51,6 +51,13 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 - **Clears caches and logs without uninstalling**: on any app, **Clear Caches & Logs…** offers
   only caches and logs named exactly for that app (or its own helpers), ticks nothing for you,
   refuses while the app is running, records the move in History and can be put back.
+- **Resets an app without uninstalling**: **Reset App…** moves caches, logs, saved state and
+  web data to the Trash (Preferences and Application Support only when ticked). The app
+  stays, licenses and accounts are excluded by default, a running app is refused, the reset
+  is recorded in History with Put Back, and the app can be reopened afterwards.
+- **Finds more leftovers**: cookies (`~/Library/Cookies`), Application Scripts and
+  date-stamped crash/diagnostic reports named for the app, alongside caches, logs,
+  preferences, saved state and web data.
 - **Read-only Storage overview**: see how much space each top-level folder takes in the approved
   Library and application folders, grouped by category, sortable and searchable. Nothing can be
   removed from this view: use Apps or Leftovers for that.

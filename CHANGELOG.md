@@ -54,6 +54,19 @@
   a leftover. The Apps footer shows how many were found; nothing is removed from there.
 - Clear caches and logs for an app that stays installed: exact identifiers only, nothing
   preselected, running apps blocked, recorded in History with Put Back.
+- Reset an app without uninstalling it: **Reset App…** in an app's header moves its
+  caches, logs, saved state and web storage to the Trash, with Preferences and Application
+  Support only when explicitly ticked. The app bundle, launch agents, blocked items and
+  paths whose name contains licence/account are never included; a running app is refused;
+  the move is recorded in History as a Reset entry (history entries now store an optional
+  `kind`, and older history still decodes), Put Back works, and “Reopen <app> after
+  resetting” is on by default.
+- More leftover categories: cookies (`~/Library/Cookies/<id>.binarycookies`), Application
+  Scripts (`~/Library/Application Scripts/<id>`), and diagnostic/crash reports
+  (`~/Library/Logs/DiagnosticReports`, `~/Library/Logs/CrashReporter`,
+  `~/Library/Application Support/CrashReporter/<id>.plist`), matched by exact identifier
+  or an identifier/app-name prefix followed by a date. They appear in the app scan,
+  Leftovers and Put Back; shared group containers are still never offered.
 - Read-only Storage overview (Apps / Leftovers / History / Storage): measures the approved
   Library and application folders via `StorageScan` (reusing `PathPolicy` and `FileSafety`),
   grouped by category with size and item count, searchable and sortable by size or name, with

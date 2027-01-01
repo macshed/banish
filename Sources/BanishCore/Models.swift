@@ -11,6 +11,8 @@ public enum Category: String, Codable, CaseIterable, Sendable {
     case savedState = "Saved Application State"
     case web = "Web Storage"
     case launchAgents = "Launch Agents"
+    case scripts = "Application Scripts"
+    case diagnostics = "Diagnostic Reports"
 
     public var symbol: String {
         switch self {
@@ -24,6 +26,8 @@ public enum Category: String, Codable, CaseIterable, Sendable {
         case .savedState: return "macwindow"
         case .web: return "globe"
         case .launchAgents: return "bolt"
+        case .scripts: return "applescript"
+        case .diagnostics: return "ladybug"
         }
     }
 }
@@ -34,6 +38,7 @@ public enum ScanSource: String, Codable, Sendable {
     case junk
     case orphan
     case cacheCleanup
+    case reset
 }
 
 public enum Confidence: String, Codable, Sendable {
@@ -203,11 +208,21 @@ public struct HistoryItem: Codable, Identifiable, Sendable {
     }
 }
 
+/// What a history record was: a removal, an app reset or leftovers/caches cleanup.
+/// Optional on the record so history written before `kind` existed still decodes.
+public enum HistoryKind: String, Codable, Sendable {
+    case uninstall
+    case reset
+    case cleanup
+}
+
 public struct HistoryEntry: Codable, Identifiable, Sendable {
     public let id: UUID
     public let appName: String
     public let date: Date
     public var items: [HistoryItem]
+    /// nil for records written before kinds were stored.
+    public var kind: HistoryKind? = nil
 
     public var movedCount: Int {
         items.filter { $0.outcome == .moved }.count

@@ -133,6 +133,16 @@ final class AppModel: ObservableObject {
     @Published var cacheConfirming = false
     @Published var cacheResult: HistoryEntry?
 
+    // Reset of a kept app, scanned on demand in a sheet.
+    @Published var resetApp: InstalledApp?
+    @Published var resetScan: ScanResult?
+    @Published var resetSelection = Set<String>()
+    @Published var resetScanning = false
+    @Published var resetError: String?
+    @Published var resetConfirming = false
+    @Published var resetResult: HistoryEntry?
+    @Published var resetReopen = true
+
     @Published var history: [HistoryEntry] = []
     @Published var lastRemoval: HistoryEntry?
     @Published var busy = false
@@ -167,6 +177,7 @@ final class AppModel: ObservableObject {
     private var loadTask: Task<Void, Never>?
     private var leftoversTask: Task<Void, Never>?
     private var cacheTask: Task<Void, Never>?
+    private var resetTask: Task<Void, Never>?
     private var storageTask: Task<Void, Never>?
     private var spotlightTask: Task<Void, Never>?
     private var trashWatchTask: Task<Void, Never>?
@@ -311,6 +322,15 @@ final class AppModel: ObservableObject {
 
     var cachePlan: [Candidate] {
         RemovalPlanner.make(candidates: cacheScan?.candidates ?? [], selection: cacheSelection)
+    }
+
+    /// What the Reset sheet may offer (never the app, launch agents or blocked items).
+    var resetAvailable: [Candidate] {
+        AppResetPlanner.available(candidates: resetScan?.candidates ?? [])
+    }
+
+    var resetPlan: [Candidate] {
+        RemovalPlanner.make(candidates: resetAvailable, selection: resetSelection)
     }
 
     func visibleLeftovers() -> [Candidate] {
@@ -940,6 +960,10 @@ final class AppModel: ObservableObject {
                 cacheResult = nil
                 if let app = cacheCleanupApp { scanCaches(for: app) }
             }
+            if resetResult?.id == entry {
+                resetResult = nil
+                if let app = resetApp { scanForReset(app) }
+            }
             reload()
         }
     }
@@ -1078,6 +1102,122 @@ final class AppModel: ObservableObject {
                 cacheSelection = []
                 if let notice = RemovalNoticeBuilder.make(
                     appName: nil, movedCount: done.movedCount, movedBytes: done.movedBytes) {
+                    notifier.postRemoval(notice)
+                }
+            }
+            reload()
+        }
+    }
+
+    // MARK: - Reset an installed app
+
+    func openReset(_ app: InstalledApp) {
+        guard !busy, !quitting else { return }
+        resetReopen = true
+        resetApp = app
+        scanForReset(app)
+    }
+
+    func closeReset() {
+        resetTask?.cancel()
+        resetApp = nil
+        resetScan = nil
+        resetSelection = []
+        resetError = nil
+        resetResult = nil
+        resetScanning = false
+    }
+
+    func scanForReset(_ app: InstalledApp) {
+        guard !busy, !quitting else { return }
+        resetTask?.cancel()
+        resetScanning = true
+        resetScan = nil
+        resetSelection = []
+        resetError = nil
+        resetResult = nil
+        let policy = policy
+        let inventory = apps
+        resetTask = Task {
+            let work = Task.detached(priority: .userInitiated) {
+                try await FootprintScanner(policy: policy).scan(app, inventory: inventory)
+            }
+            do {
+                let result = try await withTaskCancellationHandler {
+                    try await work.value
+                } onCancel: {
+                    work.cancel()
+                }
+                guard !Task.isCancelled else { return }
+                resetScan = result
+                resetSelection = Set(AppResetPlanner.make(
+                    candidates: result.candidates,
+                    categories: AppResetPlanner.defaultCategories).map(\.id))
+                resetScanning = false
+            } catch is CancellationError {
+                resetScanning = false
+            } catch {
+                guard !Task.isCancelled else { return }
+                resetError = error.localizedDescription
+                resetScanning = false
+            }
+        }
+    }
+
+    /// Ticks or unticks every offered item of one category.
+    func setResetCategory(_ category: BanishCore.Category, selected: Bool) {
+        for item in resetAvailable where item.category == category {
+            if selected { resetSelection.insert(item.id) } else { resetSelection.remove(item.id) }
+        }
+    }
+
+    func resetCategorySelected(_ category: BanishCore.Category) -> Bool {
+        let items = resetAvailable.filter { $0.category == category }
+        return !items.isEmpty && items.allSatisfy { resetSelection.contains($0.id) }
+    }
+
+    func requestReset() {
+        guard !busy, !quitting, !resetScanning, let app = resetApp else { return }
+        guard !resetPlan.isEmpty else { return }
+        guard !isRunning(app) else {
+            message = "\(app.name) is running. Quit it first. Nothing was moved."
+            return
+        }
+        resetConfirming = true
+    }
+
+    func performReset() {
+        guard !busy, !quitting, let app = resetApp, let scan = resetScan else { return }
+        let plan = resetPlan
+        guard !plan.isEmpty else { return }
+        let selection = Set(plan.map(\.id))
+        let ids = app.helperIDs.union([app.bundleID])
+        let reopen = resetReopen
+        busy = true
+        Task {
+            var done: HistoryEntry?
+            do {
+                done = try await operations.executeReset(
+                    app: app, candidates: scan.candidates, selection: selection,
+                    isRunning: {
+                        await MainActor.run {
+                            NSWorkspace.shared.runningApplications.contains {
+                                !$0.isTerminated && ids.contains($0.bundleIdentifier ?? "")
+                            }
+                        }
+                    })
+            } catch {
+                message = error.localizedDescription
+            }
+            busy = false
+            if let done {
+                resetResult = done
+                resetSelection = []
+                if reopen, !app.protected {
+                    NSWorkspace.shared.open(app.url)
+                }
+                if let notice = RemovalNoticeBuilder.make(
+                    appName: app.name, movedCount: done.movedCount, movedBytes: done.movedBytes) {
                     notifier.postRemoval(notice)
                 }
             }

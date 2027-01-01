@@ -101,6 +101,17 @@ public struct OrphanScanner: Sendable {
                     token = String(token.dropLast(11))
                 } else if category == .web, token.hasSuffix(".binarycookies") {
                     token = String(token.dropLast(14))
+                } else if category == .diagnostics {
+                    if token.hasSuffix(".plist") {
+                        token = String(token.dropLast(6))
+                    } else if let range = token.range(
+                        of: #"[-_]\d{4}-\d{2}-\d{2}"#, options: .regularExpression) {
+                        token = String(token[..<range.lowerBound])
+                        // Name-based reports (App-2024-…) are not identifiers.
+                        guard token.contains(".") else { continue }
+                    } else {
+                        continue
+                    }
                 }
 
                 let lower = token.lowercased()

@@ -47,6 +47,7 @@ struct ExplainView: View {
         case .storage: return String(localized: "Storage explorer (0.1 history)")
         case .junk: return String(localized: "Junk scan (0.1 history)")
         case .cacheCleanup: return String(localized: "Caches & logs cleanup")
+        case .reset: return String(localized: "App reset")
         }
     }
 
