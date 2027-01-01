@@ -47,6 +47,12 @@
 
 ### Fixed
 
+- Overlapping apps never move the same path twice: two copies of one app removed one after the
+  other keep shared data until the last copy goes, a batch plus a later Leftovers cleanup record
+  every moved path exactly once, and an app whose helper identifier matches another installed
+  app leaves that app's files alone.
+- Size measurement stops immediately when a refresh or scan is cancelled, and a cancelled pass
+  reports no further sizes.
 - Verify container and group-container ownership from containermanagerd's metadata
   (`MCMMetadataIdentifier` in `.com.apple.containermanagerd.metadata.plist` or `Container.plist`)
   instead of trusting the folder name; a missing or different identifier keeps the container.
