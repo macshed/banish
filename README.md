@@ -62,6 +62,15 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 - **Read-only Storage overview**: see how much space each top-level folder takes in the approved
   Library and application folders, grouped by category, sortable and searchable. Nothing can be
   removed from this view: use Apps or Leftovers for that.
+- **Reads Homebrew casks (no `brew` commands)**: apps managed by a Homebrew cask are marked
+  **Homebrew** in their facts, with the cask name and version and a reminder that `brew` updates
+  or removes them while Banish only moves files to the Trash. Caskroom folders are read for
+  metadata; stale casks and broken app links are detected.
+- **Read-only Background Items**: **Background Items…** in an app's detail header (or the Go
+  menu) lists that app's login items, launch agents, launch daemons, privileged helpers and
+  bundled XPC services/helpers, with location, owner and, for user launch agents, whether they
+  are running. System items say they need an administrator and are left in place. There are no
+  removal buttons, and items in `/Library` are only listed.
 - **Undoes**: everything goes to the Trash and is written to a history file first, with a backup
   copy (`history.backup.json`) restored automatically if the history file gets damaged. Put it
   back (⌘Z, or per item) even after relaunching, as long as the Trash has not been emptied.
