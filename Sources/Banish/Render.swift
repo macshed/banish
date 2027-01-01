@@ -138,5 +138,12 @@ enum Render {
         model.tab = .history
         await settle()
         try await shot("history")
+        model.tab = .storage
+        model.storageSection = .insights
+        await settle()
+        try await shot("insights")
+        model.storageSection = .relationships
+        await settle()
+        try await shot("relationships")
     }
 }

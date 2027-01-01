@@ -8,6 +8,25 @@ struct StorageView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            Picker("Storage view", selection: $model.storageSection) {
+                ForEach(StorageSection.allCases) { Text($0.title).tag($0) }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .fixedSize()
+            .padding(.top, 10)
+            .padding(.bottom, 4)
+            switch model.storageSection {
+            case .folders: folders
+            case .insights: StorageInsightsView()
+            case .relationships: StorageRelationshipsView()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var folders: some View {
+        VStack(spacing: 0) {
             HStack(spacing: 8) {
                 TextField("Search storage", text: $model.storageSearch)
                     .textFieldStyle(.roundedBorder)

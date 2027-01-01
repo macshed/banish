@@ -61,7 +61,10 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 - **Reports and dry run**: export an app scan, dry-run plan, removal, storage overview or leftovers as JSON, CSV or self-contained HTML, or copy a redacted JSON with home paths replaced by `~`; turn on **Dry run** to inspect and export without moving anything; filter and sort the file list; and see dates, ownership, permissions and a masked text preview in Explain.
 - **Read-only Storage overview**: see how much space each top-level folder takes in the approved
   Library and application folders, grouped by category, sortable and searchable. Nothing can be
-  removed from this view: use Apps or Leftovers for that.
+  removed from this view: use Apps or Leftovers for that. **Insights** adds read-only breakdowns
+  (apps vs data, rebuildable vs personal, by developer, largest, unused, duplicates, estimates
+  and recovered history), and **Relationships** lists vendor families, shared helpers and
+  duplicate bundle IDs.
 - **Reads Homebrew casks (no `brew` commands)**: apps managed by a Homebrew cask are marked
   **Homebrew** in their facts, with the cask name and version and a reminder that `brew` updates
   or removes them while Banish only moves files to the Trash. Caskroom folders are read for
