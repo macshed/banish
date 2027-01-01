@@ -13,10 +13,10 @@ struct StorageView: View {
                     .textFieldStyle(.roundedBorder)
                     .frame(maxWidth: 240)
                 Picker("Sort by", selection: $model.storageSort) {
-                    ForEach(StorageSort.allCases) { Text($0.rawValue).tag($0) }
+                    ForEach(StorageSort.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.menu)
-                .frame(maxWidth: 140)
+                .frame(maxWidth: 170)
                 Spacer()
                 Button("Scan") { model.loadStorage() }
                     .disabled(model.scanningStorage)
@@ -30,14 +30,14 @@ struct StorageView: View {
                 if groups.isEmpty {
                     EmptyState(
                         symbol: "internaldrive",
-                        title: "Nothing to measure",
-                        text: "No folders were found in the Library folders Banish is allowed to read."
+                        title: String(localized: "Nothing to measure"),
+                        text: String(localized: "No folders were found in the Library folders Banish is allowed to read.")
                     ) {}
                 } else if visible.isEmpty {
                     EmptyState(
                         symbol: "line.3.horizontal.decrease.circle",
-                        title: "Nothing matches",
-                        text: "No folder matches “\(model.storageSearch)”."
+                        title: String(localized: "Nothing matches"),
+                        text: String(format: String(localized: "No folder matches “%@”."), model.storageSearch)
                     ) {}
                 } else {
                     storageList(visible)
@@ -46,8 +46,8 @@ struct StorageView: View {
             } else if model.storageFailed {
                 EmptyState(
                     symbol: "exclamationmark.triangle",
-                    title: "Could not measure storage",
-                    text: "The Library folders could not be read this time."
+                    title: String(localized: "Could not measure storage"),
+                    text: String(localized: "The Library folders could not be read this time.")
                 ) {
                     Button("Scan Again") { model.loadStorage() }
                 }
@@ -65,7 +65,7 @@ struct StorageView: View {
         }
         return List {
             ForEach(sections, id: \.0) { category, items in
-                Section("\(category.rawValue) · \(formattedBytes(items.reduce(0) { $0 + $1.bytes }))") {
+                Section(String(format: String(localized: "%@ · %@"), String(localized: String.LocalizationValue(category.rawValue)), formattedBytes(items.reduce(0) { $0 + $1.bytes }))) {
                     ForEach(items) { group in
                         StorageRow(group: group)
                     }
@@ -75,16 +75,20 @@ struct StorageView: View {
         .listStyle(.inset)
     }
 
+    private func groupCount(_ count: Int) -> String {
+        count == 1 ? String(localized: "1 folder") : String(format: String(localized: "%lld folders"), count)
+    }
+
     private func readOnlyFooter(groups: [StorageGroup]) -> some View {
         VStack(spacing: 0) {
             Divider()
             HStack {
-                Text("\(groups.count) folder\(groups.count == 1 ? "" : "s") · \(formattedBytes(groups.reduce(0) { $0 + $1.bytes })) in approved Library folders")
+                Text(verbatim: String(format: String(localized: "%@ · %@ in approved Library folders"), groupCount(groups.count), formattedBytes(groups.reduce(0) { $0 + $1.bytes })))
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .monospacedDigit()
                 Spacer()
-                Text("Read-only: nothing here can be removed from this view — use Apps or Leftovers.")
+                Text(String(localized: "Read-only: nothing here can be removed from this view — use Apps or Leftovers."))
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -113,7 +117,7 @@ struct StorageRow: View {
                     .textSelection(.enabled)
             }
             Spacer()
-            Text("\(group.itemCount) item\(group.itemCount == 1 ? "" : "s")")
+            Text(verbatim: group.itemCount == 1 ? String(localized: "1 item") : String(format: String(localized: "%lld items"), group.itemCount))
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
@@ -129,7 +133,7 @@ struct StorageRow: View {
             }
             .buttonStyle(.borderless)
             .help("Show in Finder")
-            .accessibilityLabel("Show \(group.name) in Finder")
+            .accessibilityLabel(String(format: String(localized: "Show %@ in Finder"), group.name))
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)

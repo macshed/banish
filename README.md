@@ -100,6 +100,15 @@ is the app. Background research is in [docs/research.md](docs/research.md).
 Pushing a tag like `v0.2.0` builds a universal app and publishes it with a checksum. A tag with a
 suffix (`v0.2.0-beta.1`) is published as a pre-release.
 
+## Localization
+
+UI strings live in `Sources/Banish/Resources/Localizable.xcstrings` (Xcode String Catalog, source
+language English). To add a language, open the catalog in Xcode and add a localization, or add the
+language's `localizations` entries to the JSON by hand; `Scripts/build-app.sh` copies the compiled
+`*.lproj` folders into `Banish.app/Contents/Resources`. Spanish (`es`) is included. Run
+`python3 Scripts/check-localization.py` to confirm the catalog is valid and every key exists in the
+sources.
+
 ## License
 
 [MIT](LICENSE)
