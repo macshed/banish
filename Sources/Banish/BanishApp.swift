@@ -14,6 +14,7 @@ enum Launcher {
 }
 
 struct BanishApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = AppModel()
 
     var body: some Scene {
@@ -21,6 +22,7 @@ struct BanishApp: App {
             RootView()
                 .environmentObject(model)
                 .frame(minWidth: 820, minHeight: 520)
+                .background(WindowRegistration())
                 .onAppear { model.start() }
         }
         .defaultSize(width: 1000, height: 680)
@@ -52,6 +54,10 @@ struct BanishApp: App {
 
         Settings {
             SettingsView().environmentObject(model)
+        }
+
+        MenuBarExtra("Banish", systemImage: "trash") {
+            MenuBarView().environmentObject(model)
         }
     }
 }
@@ -126,6 +132,8 @@ struct RootView: View {
 
 struct SettingsView: View {
     @EnvironmentObject private var model: AppModel
+    @StateObject private var notifyOnRemoval = LocalState(
+        UserDefaults.standard.object(forKey: UserNotificationPoster.enabledKey) as? Bool ?? true)
 
     private var version: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "development build"
@@ -140,6 +148,14 @@ struct SettingsView: View {
                 Button("Open Full Disk Access Settings") { model.openFullDiskAccess() }
                 Button("Show Banish in Finder") { model.reveal(Bundle.main.bundleURL) }
             }
+            Divider()
+            Toggle("Notify when a removal finishes", isOn: Binding(
+                get: { notifyOnRemoval.value },
+                set: { value in
+                    notifyOnRemoval.value = value
+                    UserDefaults.standard.set(value, forKey: UserNotificationPoster.enabledKey)
+                }
+            ))
             Divider()
             HStack {
                 Button("How Banish Decides") { model.showHelp = true }
