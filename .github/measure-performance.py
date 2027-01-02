@@ -18,9 +18,15 @@ def timed(args, env):
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True, timeout=180,
     )
     rss = re.search(r"^\s*(\d+)\s+maximum resident set size", result.stderr, re.M)
-    if not rss:
-        raise RuntimeError("macOS time did not report peak RSS.")
-    return int(rss[1]), round((time.monotonic() - start) * 1000), result.stdout
+    cpu = re.search(r"([\d.]+)\s+user\s+([\d.]+)\s+sys", result.stderr)
+    if not rss or not cpu:
+        raise RuntimeError("macOS time did not report peak RSS and CPU time.")
+    return {
+        "rss": int(rss[1]),
+        "elapsed_ms": round((time.monotonic() - start) * 1000),
+        "cpu_ms": round((float(cpu[1]) + float(cpu[2])) * 1000),
+        "stdout": result.stdout,
+    }
 
 
 def code_bytes(binary):
@@ -38,24 +44,24 @@ def main():
     app, cli = binaries / "Banish", binaries / "banish-cli"
     with tempfile.TemporaryDirectory(prefix="banish-metrics-") as temp:
         home = Path(temp)
-        env = {**os.environ, "HOME": temp, "CFFIXED_USER_HOME": temp}
+        env = {**os.environ, "HOME": temp, "CFFIXED_USER_HOME": temp, "LC_ALL": "C"}
         rss = []
         for _ in range(5):
-            peak, _, answer = timed([cli, "list", "--json"], env)
-            if not isinstance(json.loads(answer), list):
+            timing = timed([cli, "list", "--json"], env)
+            if not isinstance(json.loads(timing["stdout"]), list):
                 raise RuntimeError("Banish list did not return an application list.")
-            rss.append(peak)
+            rss.append(timing["rss"])
         output = home / "screens"
-        render_peak, render_ms, _ = timed([app], {**env, "BANISH_RENDER": str(output)})
+        render = timed([app], {**env, "BANISH_RENDER": str(output)})
         screens = sorted(path.name for path in output.glob("*.png") if path.stat().st_size)
         if not screens:
             raise RuntimeError("Banish offscreen fixture rendered no screenshots.")
-    print(json.dumps({"screens": screens, "metrics": {
+    print(json.dumps({"screens": screens, "render_elapsed_ms": render["elapsed_ms"], "metrics": {
         "app_text_bytes": code_bytes(app),
         "cli_text_bytes": code_bytes(cli),
         "cli_peak_rss_bytes": statistics.median(rss),
-        "render_peak_rss_bytes": render_peak,
-        "render_elapsed_ms": render_ms,
+        "render_peak_rss_bytes": render["rss"],
+        "render_cpu_ms": render["cpu_ms"],
     }}))
 
 

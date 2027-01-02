@@ -17,4 +17,4 @@ The entry must differ from the comparison commit. `max_increase` is a maximum de
 
 The `regression-*` artifacts contain values for both commits and the assessment. The `nightly-audit` artifact includes review findings and may contain `cleanup.patch`, a small reduction that applies cleanly to the audited commit. Apply the patch on its own PR to run feature and performance checks.
 
-The benchmark records release executable text bytes, median CLI peak RSS, and peak RSS, elapsed time, and screenshot coverage for the native offscreen UI fixture. Memory and elapsed-time results describe those workloads. Offscreen screenshots do not measure display frame drops.
+The benchmark records release executable text bytes, median CLI peak RSS, and peak RSS, CPU time, and screenshot coverage for the native offscreen UI fixture. Fixture wall time is recorded for diagnosis because it includes deliberate waits and scheduler delays. Memory and elapsed-time results describe those workloads. Offscreen screenshots do not measure display frame drops.

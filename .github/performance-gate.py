@@ -22,7 +22,7 @@ TOLERANCE = {
     "dashboard_gzip_bytes": (0, 0),
     "cli_peak_rss_bytes": (2 * 1024**2, 0.10),
     "render_peak_rss_bytes": (8 * 1024**2, 0.10),
-    "render_elapsed_ms": (1000, 0.12),
+    "render_cpu_ms": (1500, 0.20),
     "idle_footprint_bytes": (2 * 1024**2, 0.12),
     "scroll_p95_ms": (4, 0.20),
     "slow_frame_pct": (2, 0.25),
