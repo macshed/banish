@@ -22,6 +22,7 @@
   <link rel="icon" type="image/png" href="images/banish-icon.png">
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -31,6 +32,7 @@
         <img src="images/banish-icon.png" width="36" height="36" alt="">Banish
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#demo">Demo</a>
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
         <a href="#screenshots">Screenshots</a>
@@ -42,6 +44,7 @@
         <details class="mobile-nav">
           <summary>Menu</summary>
           <nav aria-label="Main navigation">
+            <a href="#demo">Demo</a>
             <a href="#features">Features</a>
             <a href="#how">How it works</a>
             <a href="#screenshots">Screenshots</a>
@@ -69,7 +72,7 @@
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg>
             Download for macOS
           </a>
-          <a class="btn secondary" href="https://github.com/macshed/banish">View on GitHub</a>
+          <a class="btn secondary" href="#demo">Try the demo</a>
         </div>
         <p class="hero-meta">Free &amp; open source <span aria-hidden="true">·</span> macOS 14+ <span aria-hidden="true">·</span> <a href="#download">Public beta</a></p>
         <figure class="hero-preview">
@@ -91,6 +94,106 @@
         <li>Works offline</li>
       </ul>
     </div>
+
+
+    <section class="page-section demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
+        <h2 id="demo-title">Try Banish.</h2>
+        <p class="lede">Review an app or check its leftovers, move sample files to the demo Trash, then put them back.</p>
+        <noscript><p class="demo-fallback">Enable JavaScript for the sample demo, or <a href="#screenshots">see the screenshots</a>.</p></noscript>
+        <div class="demo-stage" data-demo hidden>
+          <div class="demo-window">
+            <div class="demo-toolbar">
+              <div class="demo-modes" role="group" aria-label="Demo mode">
+                <button type="button" aria-controls="demo-review" aria-pressed="true">Review an app</button>
+                <button type="button" aria-controls="demo-leftovers" aria-pressed="false">Find leftovers</button>
+              </div>
+              <span>Sample files only</span>
+            </div>
+            <form class="demo-form" id="demo-review" aria-labelledby="demo-review-title">
+              <div class="demo-selection">
+                <h3 id="demo-review-title" tabindex="-1">Sketchpad</h3>
+                <p class="demo-hint">Select the files you want to move. Exact matches are already selected.</p>
+                <fieldset class="demo-files">
+                  <legend class="sr-only">Sample files for Sketchpad</legend>
+                  <label class="demo-file">
+                    <input type="checkbox" data-size="42.1" checked>
+                    <span><strong class="demo-file-name">Sketchpad.app</strong><small>Selected application bundle.</small></span>
+                    <span class="demo-size">42.1 MB</span>
+                  </label>
+                  <label class="demo-file">
+                    <input type="checkbox" data-size="12" checked>
+                    <span><strong class="demo-file-name">Sketchpad caches</strong><small>The cache name exactly matches the bundle identifier.</small></span>
+                    <span class="demo-size">12 MB</span>
+                  </label>
+                  <label class="demo-file">
+                    <input type="checkbox" data-size="0.1">
+                    <span><strong class="demo-file-name">Sketchpad preferences</strong><small>This file can contain your settings.</small></span>
+                    <span class="demo-size">0.1 MB</span>
+                  </label>
+                  <label class="demo-file">
+                    <input type="checkbox" data-size="8" disabled>
+                    <span><strong class="demo-file-name">Shared Brush Library</strong><small>Another installed app uses this folder.</small></span>
+                    <span class="demo-protected">Kept</span>
+                  </label>
+                </fieldset>
+                <div class="demo-actions">
+                  <output class="demo-total" aria-live="polite"></output>
+                  <button class="btn demo-primary" type="submit" disabled>Move to demo Trash</button>
+                </div>
+                <p class="demo-status" role="status" hidden></p>
+              </div>
+              <div class="demo-result" hidden>
+                <h3 tabindex="-1">Moved to the demo Trash</h3>
+                <ul class="demo-moved"></ul>
+                <div class="demo-actions">
+                  <button class="btn secondary demo-reset" type="reset">Start over</button>
+                  <button class="btn demo-primary demo-restore" type="button">Put Back</button>
+                </div>
+              </div>
+            </form>
+            <form class="demo-form" id="demo-leftovers" aria-labelledby="demo-leftovers-title" hidden>
+              <div class="demo-selection">
+                <h3 id="demo-leftovers-title" tabindex="-1">OldTool Viewer</h3>
+                <p class="demo-hint">This app is already gone. Choose which remaining files to move.</p>
+                <fieldset class="demo-files">
+                  <legend class="sr-only">Sample files for OldTool Viewer</legend>
+                  <label class="demo-file">
+                    <input type="checkbox" data-size="5">
+                    <span><strong class="demo-file-name">Viewer caches</strong><small>The app is gone. This cache can be rebuilt.</small></span>
+                    <span class="demo-size">5 MB</span>
+                  </label>
+                  <label class="demo-file">
+                    <input type="checkbox" data-size="0.1">
+                    <span><strong class="demo-file-name">Viewer preferences</strong><small>This preferences file could contain personal settings.</small></span>
+                    <span class="demo-size">0.1 MB</span>
+                  </label>
+                  <label class="demo-file">
+                    <input type="checkbox" data-size="8" disabled>
+                    <span><strong class="demo-file-name">Shared Viewer Support</strong><small>Another installed app uses this folder.</small></span>
+                    <span class="demo-protected">Kept</span>
+                  </label>
+                </fieldset>
+                <div class="demo-actions">
+                  <output class="demo-total" aria-live="polite"></output>
+                  <button class="btn demo-primary" type="submit" disabled>Move to demo Trash</button>
+                </div>
+                <p class="demo-status" role="status" hidden></p>
+              </div>
+              <div class="demo-result" hidden>
+                <h3 tabindex="-1">Moved to the demo Trash</h3>
+                <ul class="demo-moved"></ul>
+                <div class="demo-actions">
+                  <button class="btn secondary demo-reset" type="reset">Start over</button>
+                  <button class="btn demo-primary demo-restore" type="button">Put Back</button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <p class="demo-caption">This demo runs in your browser and makes no changes to your files.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="page-section" id="how" aria-labelledby="how-title">
       <div class="wrap">
