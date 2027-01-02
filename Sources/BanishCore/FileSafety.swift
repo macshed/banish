@@ -429,6 +429,68 @@ public struct PathPolicy: Sendable {
         throw BanishError.unsafe("Outside the approved Library folders.")
     }
 
+    /// The deepest approved Library root that contains `url` as a strict
+    /// descendant. Used only by the read-only Large Files cleanup, which moves
+    /// individual regular files nested inside those roots.
+    public func storageRoot(for url: URL, category: Category) throws -> URL {
+        guard category != .application, FileSafety.isCanonicalPath(url) else {
+            throw BanishError.unsafe("Invalid filesystem path.")
+        }
+        guard let root = roots
+            .filter({ $0.0 == category && url.path.hasPrefix($0.1.path + "/") })
+            .map(\.1)
+            .max(by: { $0.path.count < $1.path.count }) else {
+            throw BanishError.unsafe("Outside the approved Library folders.")
+        }
+        return root
+    }
+
+    /// Root used when restoring a history item. Large-file cleanups restore
+    /// files nested below an approved root; everything else keeps the strict
+    /// top-level rule.
+    public func historyRoot(for url: URL, category: Category, source: ScanSource?) throws -> URL {
+        if source == .storage { return try storageRoot(for: url, category: category) }
+        return try authorizedRoot(for: url, category: category)
+    }
+
+    /// Validates a Large Files item: a regular file strictly inside an approved
+    /// Library root, unchanged since the scan, not protected and not a protected
+    /// nested name. Returns the pinned object so the move uses the inode itself.
+    public func validateStorageFile(_ candidate: Candidate) throws -> Pinned {
+        guard candidate.source == .storage, candidate.eligibility == .manual,
+              candidate.bundleID.isEmpty else {
+            throw BanishError.unsafe("The large-file selection is invalid.")
+        }
+        let url = candidate.url
+        let root = try storageRoot(for: url, category: candidate.category)
+        guard candidate.appURL.path == root.path else {
+            throw BanishError.unsafe("Outside the approved Library folders.")
+        }
+        guard !Self.isProtectedName(url.lastPathComponent),
+              !Self.isProtectedFileName(url.lastPathComponent) else {
+            throw BanishError.unsafe("This item is protected.")
+        }
+        guard !coversProtectedItem(url) else {
+            throw BanishError.unsafe("You protected this item from removal.")
+        }
+        guard !isNeverRemovablePath(url) else {
+            throw BanishError.unsafe("Banish never removes items from your Documents, Desktop, Downloads, Pictures, Music, Movies, iCloud Drive or the Trash.")
+        }
+        try FileSafety.verifyAncestors(of: url)
+        let currentRoot = try FileSafety.identity(root)
+        guard currentRoot.directory, currentRoot.samePersisted(as: candidate.rootIdentity) else {
+            throw BanishError.unsafe("The Library folder has changed.")
+        }
+        let pinned = try FileSafety.pin(url)
+        guard !pinned.identity.directory,
+              pinned.identity == candidate.identity,
+              pinned.identity.device == currentRoot.device,
+              pinned.isStill(at: url) else {
+            throw BanishError.changed
+        }
+        return pinned
+    }
+
     /// Checks the candidate and returns the object pinned by an open descriptor.
     /// The move must use the returned object, not the path, so a swap between the
     /// check and the move cannot redirect it.

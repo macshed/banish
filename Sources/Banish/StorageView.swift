@@ -13,7 +13,7 @@ struct StorageView: View {
                 VStack(alignment: .leading, spacing: DS.Space.xs) {
                     Text(Tab.storage.title)
                         .font(.dsPageTitle)
-                    Text(String(localized: "What takes space in your Library. Read-only — nothing here can be removed."))
+                    Text(String(localized: "What takes space in your Library. Everything here is read-only except Large Files, which can move files to the Trash."))
                         .font(.dsMeta)
                         .foregroundStyle(Palette.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)

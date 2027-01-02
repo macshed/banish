@@ -71,6 +71,7 @@ enum CandidateSort: String, CaseIterable, Identifiable {
 struct RemovalRequest {
     let app: InstalledApp?
     let plan: [Candidate]
+    var largeFiles = false
 }
 
 struct BatchResult {
@@ -800,6 +801,14 @@ final class AppModel: ObservableObject {
         }
     }
 
+    func requestLargeFileRemoval(_ plan: [Candidate]) {
+        guard !busy, !quitting, !loading, !confirming, !quitPrompt else { return }
+        if dryRun { message = Self.dryRunMessage; return }
+        guard !plan.isEmpty else { return }
+        removalRequest = RemovalRequest(app: nil, plan: plan, largeFiles: true)
+        confirming = true
+    }
+
     func quitSelected(_ request: RemovalRequest) {
         guard let app = request.app, !busy, !quitting else { return }
         quitting = true
@@ -827,6 +836,11 @@ final class AppModel: ObservableObject {
         guard !busy, !quitting else { return }
         let selection = Set(request.plan.map(\.id))
         perform(request) {
+            if request.largeFiles {
+                return try await self.operations.executeLargeFileCleanup(
+                    title: String(localized: "Large Files"), candidates: request.plan,
+                    selection: selection)
+            }
             guard let app = request.app else {
                 return try await self.operations.executeCleanup(
                     title: "Leftovers", candidates: request.plan, selection: selection)

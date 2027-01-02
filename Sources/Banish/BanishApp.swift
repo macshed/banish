@@ -291,7 +291,9 @@ struct RootView: View {
         guard let request = model.removalRequest else { return String(localized: "Move to Trash?") }
         let plan = request.plan
         let size = formattedBytes(plan.compactMap(\.bytes).reduce(0, +))
-        let name = request.app?.name ?? String(localized: "Leftovers")
+        let name = request.app?.name ?? (request.largeFiles
+            ? String(localized: "Large Files")
+            : String(localized: "Leftovers"))
         let items = plan.count == 1
             ? String(localized: "1 item")
             : String(format: String(localized: "%lld items"), plan.count)

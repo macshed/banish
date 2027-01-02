@@ -639,35 +639,6 @@
         }
       }
     },
-    "%lld files · %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld archivos · %@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld Dateien · %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld fichiers · %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld ファイル · %@"
-          }
-        }
-      }
-    },
     "%lld folders": {
       "extractionState": "manual",
       "localizations": {
@@ -1164,16 +1135,16 @@
     "1 file": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "1 Datei"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "1 archivo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Datei"
           }
         },
         "fr": {
@@ -1563,6 +1534,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "ルールを追加"
+          }
+        }
+      }
+    },
+    "All Listed": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos los de la lista"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle aufgeführten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les fichiers listés"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一覧のすべて"
           }
         }
       }
@@ -7915,35 +7915,6 @@
         }
       }
     },
-    "Read-only: nothing here can be removed. Open a file in Finder to remove it yourself.": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo lectura: aquí no se puede eliminar nada. Abre un archivo en Finder para eliminarlo tú mismo."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nur Lesen: Hier kann nichts entfernt werden. Öffne eine Datei im Finder, um sie selbst zu entfernen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lecture seule : rien ne peut être supprimé ici. Ouvrez un fichier dans le Finder pour le supprimer vous-même."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "読み取り専用：ここからは何も削除できません。削除するには Finder でファイルを開いてください。"
-          }
-        }
-      }
-    },
     "Read-only: these relationships are derived from bundle identifiers and helper lists. Nothing here changes what Banish can remove.": {
       "extractionState": "manual",
       "localizations": {
@@ -9828,6 +9799,35 @@
         }
       }
     },
+    "Tick files to move them to the Trash.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca archivos para moverlos a la Papelera."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markiere Dateien, um sie in den Papierkorb zu verschieben."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cochez des fichiers pour les déplacer dans la Corbeille."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルにチェックを入れるとゴミ箱に移動します。"
+          }
+        }
+      }
+    },
     "Ticked for you: it matched exactly and the app rebuilds it. Untick it if you want to keep it.": {
       "extractionState": "manual",
       "localizations": {
@@ -10379,31 +10379,31 @@
         }
       }
     },
-    "What takes space in your Library. Read-only — nothing here can be removed.": {
+    "What takes space in your Library. Everything here is read-only except Large Files, which can move files to the Trash.": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Was in deiner Library Platz belegt. Nur lesen – hier kann nichts entfernt werden."
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lo que ocupa espacio en tu Library. Solo lectura: aquí no se puede eliminar nada."
+            "value": "Lo que ocupa espacio en tu Library. Aquí todo es de solo lectura salvo Archivos grandes, que puede mover archivos a la Papelera."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was in deiner Library Platz belegt. Hier ist alles schreibgeschützt außer Große Dateien, wo Dateien in den Papierkorb verschoben werden können."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce qui occupe de la place dans votre Library. Lecture seule — rien ne peut être supprimé ici."
+            "value": "Ce qui occupe de l’espace dans votre Library. Tout est en lecture seule ici, sauf Fichiers volumineux, qui peut déplacer des fichiers vers la Corbeille."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Library で容量を使っているもの。読み取り専用で、ここからは何も削除できません。"
+            "value": "Library で容量を使っているものです。ここでは「大きなファイル」以外は読み取り専用です。「大きなファイル」はファイルをゴミ箱に移動できます。"
           }
         }
       }

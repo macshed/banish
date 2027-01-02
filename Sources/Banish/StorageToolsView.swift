@@ -176,13 +176,14 @@ private struct SpaceMapTileView: View {
 
 // MARK: - Large Files
 
-/// Read-only list of files above a size threshold inside the Library folders
-/// Banish can read. Finding a file shows where it is; removal stays manual.
+/// Lists files above a size threshold inside the Library folders Banish can
+/// read. Ticked files move to the Trash through History, so they can be put back.
 struct LargeFilesView: View {
     @EnvironmentObject private var model: AppModel
     @StateObject private var files = LocalState<[LargeFile]?>(nil)
     @StateObject private var scanning = LocalState(false)
     @StateObject private var threshold = LocalState<Int64>(50_000_000)
+    @StateObject private var selected = LocalState<Set<String>>([])
     @StateObject private var work = LocalState<Task<Void, Never>?>(nil)
 
     private static let thresholds: [Int64] = [50_000_000, 100_000_000, 500_000_000, 1_000_000_000]
@@ -196,7 +197,22 @@ struct LargeFilesView: View {
         }
     }
 
+    private var plan: [Candidate] {
+        guard let files = files.value, !selected.value.isEmpty else { return [] }
+        return LargeFiles(policy: model.policy).candidates(for: files, selection: selected.value)
+    }
+
     var body: some View {
+        if let done = model.lastRemoval, done.items.first?.source == .storage {
+            RemovalResult(entry: done) {
+                model.lastRemoval = nil
+            }
+        } else {
+            main
+        }
+    }
+
+    private var main: some View {
         VStack(spacing: 0) {
             HStack(spacing: DS.Space.md) {
                 Picker("Show files larger than", selection: $threshold.value) {
@@ -209,10 +225,23 @@ struct LargeFilesView: View {
                 .controlSize(.small)
                 .fixedSize()
                 .help("Show files larger than")
+                Menu {
+                    Button("All Listed") {
+                        selected.value = Set((files.value ?? []).map(\.url.path))
+                    }
+                    Button("Nothing") { selected.value = [] }
+                } label: {
+                    Label("Select", systemImage: "checklist")
+                        .font(.callout)
+                }
+                .menuStyle(.borderlessButton)
+                .fixedSize()
+                .disabled((files.value ?? []).isEmpty || model.busy || model.quitting)
+                .help("Tick or untick all listed files")
                 Spacer(minLength: DS.Space.md)
                 if scanning.value { ProgressView().controlSize(.small) }
                 Button("Scan Again") { load() }
-                    .disabled(scanning.value)
+                    .disabled(scanning.value || model.busy || model.quitting)
                     .fixedSize()
             }
             .padding(.horizontal, DS.Layout.pagePadding)
@@ -230,12 +259,15 @@ struct LargeFilesView: View {
                     }
                 } else {
                     List(files) { file in
-                        LargeFileRow(file: file)
+                        LargeFileRow(
+                            file: file,
+                            selection: $selected.value,
+                            disabled: model.busy || model.quitting)
                     }
                     .listStyle(.inset)
                     .scrollContentBackground(.hidden)
                     .environment(\.defaultMinListRowHeight, DS.Layout.rowMinHeight)
-                    footer(files)
+                    removeBar(files)
                 }
             } else {
                 VStack(spacing: DS.Space.md) {
@@ -249,38 +281,67 @@ struct LargeFilesView: View {
         }
         .onAppear { if files.value == nil && !scanning.value { load() } }
         .onChange(of: threshold.value) { _, _ in load() }
+        .onChange(of: model.lastRemoval?.id) { _, newValue in
+            if newValue == nil, files.value != nil { load() }
+        }
         .onDisappear { work.value?.cancel() }
     }
 
-    private func footer(_ files: [LargeFile]) -> some View {
-        let total = files.reduce(Int64(0)) { $0 + $1.bytes }
+    private func removeBar(_ files: [LargeFile]) -> some View {
+        let plan = plan
+        let selectedBytes = plan.compactMap(\.bytes).reduce(Int64(0), +)
+        let totalBytes = files.reduce(Int64(0)) { $0 + $1.bytes }
+        let line: String
+        if plan.isEmpty {
+            let count = files.count == 1
+                ? String(localized: "1 file")
+                : String(format: String(localized: "%lld files"), files.count)
+            line = "\(count) · \(formattedBytes(totalBytes))"
+        } else {
+            let count = plan.count == 1
+                ? String(localized: "1 item")
+                : String(format: String(localized: "%lld items"), plan.count)
+            line = "\(count) · \(formattedBytes(selectedBytes))"
+        }
+        let note = plan.isEmpty
+            ? String(localized: "Tick files to move them to the Trash.")
+            : (model.dryRun
+               ? String(localized: "Dry run: nothing will be moved.")
+               : String(localized: "Goes to the Trash. You can put it back."))
         return VStack(spacing: 0) {
             Divider()
-            HStack(spacing: DS.Space.md) {
-                Label {
-                    Text(verbatim: String(format: String(localized: "%lld files · %@"), files.count, formattedBytes(total)))
-                        .font(.callout)
-                        .foregroundStyle(Palette.textSecondary)
+            HStack(spacing: DS.Space.lg) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: line)
+                        .font(.callout.weight(.semibold))
                         .monospacedDigit()
-                } icon: {
-                    Image(systemName: "lock")
-                        .font(.caption)
-                        .foregroundStyle(Palette.textSecondary)
-                }
-                Spacer(minLength: DS.Space.md)
-                Text("Read-only: nothing here can be removed. Open a file in Finder to remove it yourself.")
+                    Label {
+                        Text(verbatim: note)
+                    } icon: {
+                        Image(systemName: model.dryRun ? "eye" : "arrow.uturn.backward")
+                            .font(.caption)
+                    }
                     .font(.caption)
                     .foregroundStyle(Palette.textSecondary)
-                    .multilineTextAlignment(.trailing)
-                    .lineLimit(2)
+                }
+                Spacer(minLength: DS.Space.md)
+                if model.busy || model.quitting { ProgressView().controlSize(.small) }
+                Button("Move to Trash…") { model.requestLargeFileRemoval(plan) }
+                    .buttonStyle(.borderedProminent)
+                    .tint(Palette.danger)
+                    .controlSize(.large)
+                    .disabled(plan.isEmpty || model.dryRun || model.busy || model.quitting || model.loading)
             }
             .padding(.horizontal, DS.Layout.pagePadding)
-            .padding(.vertical, DS.Space.lg)
+            .padding(.vertical, DS.Space.md)
+            .background(.bar)
+            .overlay(alignment: .top) { Divider() }
         }
     }
 
     private func load() {
         work.value?.cancel()
+        selected.value = []
         scanning.value = true
         let policy = model.policy
         let limit = threshold.value
@@ -296,9 +357,23 @@ struct LargeFilesView: View {
 private struct LargeFileRow: View {
     @EnvironmentObject private var model: AppModel
     let file: LargeFile
+    @Binding var selection: Set<String>
+    let disabled: Bool
 
     var body: some View {
-        HStack(spacing: DS.Space.md) {
+        HStack(spacing: DS.Space.sm) {
+            Toggle(isOn: Binding(
+                get: { selection.contains(file.url.path) },
+                set: { on in
+                    if on { selection.insert(file.url.path) } else { selection.remove(file.url.path) }
+                }
+            )) {
+                Text(verbatim: file.url.lastPathComponent)
+            }
+            .toggleStyle(.checkbox)
+            .labelsHidden()
+            .disabled(disabled)
+            .accessibilityLabel(Text(verbatim: file.url.lastPathComponent))
             FileIcon(url: file.url, size: 20)
             VStack(alignment: .leading, spacing: 1) {
                 Text(file.url.lastPathComponent)
