@@ -23,6 +23,7 @@ struct StorageView: View {
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
+                .controlSize(.small)
                 .fixedSize()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -32,6 +33,9 @@ struct StorageView: View {
             Divider()
             switch model.storageSection {
             case .folders: folders
+            case .map: StorageMapView()
+            case .largeFiles: LargeFilesView()
+            case .background: BackgroundItemsSection()
             case .insights: StorageInsightsView()
             case .relationships: StorageRelationshipsView()
             case .models, .developer: ModelDataSection(section: model.storageSection)

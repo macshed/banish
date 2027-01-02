@@ -76,6 +76,13 @@ enum Render {
         try file("Library/Containers/\(id)/data", megabytes: 3)
         try file("Library/Caches/net.oldtool.viewer/cache", megabytes: 5)
         try file("Library/Preferences/net.oldtool.viewer.plist", megabytes: 0.01)
+        try file("Library/Application Support/Orbital/backup.bin", megabytes: 60)
+        try write("Library/LaunchAgents/org.example.tunebox.agent.plist", PropertyListSerialization.data(
+            fromPropertyList: [
+                "Label": "org.example.tunebox.agent",
+                "ProgramArguments": [home.appendingPathComponent("Applications/Tunebox.app/Contents/MacOS/bin").path],
+                "RunAtLoad": true
+            ], format: .xml, options: 0))
         try fm.createDirectory(at: home.appendingPathComponent("Trash"), withIntermediateDirectories: true)
         try fm.createDirectory(at: home.appendingPathComponent("Library/Application Support"), withIntermediateDirectories: true)
 
@@ -133,6 +140,16 @@ enum Render {
         model.tab = .storage
         await settle()
         try await shot("storage")
+        model.storageSection = .map
+        await settle()
+        try await shot("storage-map")
+        model.storageSection = .largeFiles
+        await settle()
+        try await shot("large-files")
+        model.storageSection = .background
+        await settle()
+        try await shot("background")
+        model.storageSection = .folders
         model.tab = .apps
         model.selectedPath = model.apps.first { $0.bundleID == id }?.url.path
         await settle()

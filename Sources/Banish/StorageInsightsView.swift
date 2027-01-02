@@ -3,20 +3,26 @@ import BanishCore
 
 enum StorageSection: String, CaseIterable, Identifiable {
     case folders = "Folders"
+    case map = "Map"
+    case largeFiles = "Large Files"
+    case background = "Background"
     case insights = "Insights"
     case relationships = "Relationships"
     case models = "AI Models"
-    case developer = "Developer Data"
+    case developer = "Developer"
 
     var id: Self { self }
 
     var title: String {
         switch self {
         case .folders: String(localized: "Folders")
+        case .map: String(localized: "Map")
+        case .largeFiles: String(localized: "Large Files")
+        case .background: String(localized: "Background")
         case .insights: String(localized: "Insights")
         case .relationships: String(localized: "Relationships")
         case .models: String(localized: "AI Models")
-        case .developer: String(localized: "Developer Data")
+        case .developer: String(localized: "Developer")
         }
     }
 }
