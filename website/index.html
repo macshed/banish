@@ -856,7 +856,7 @@
             <ul class="legend" aria-label="How to read this list">
               <li><span class="chip chip-certain">Certain</span> ticked for you</li>
               <li><span class="chip chip-exact">Exact match</span> and <span class="chip chip-likely">Likely</span> wait for you</li>
-              <li><span class="chip chip-kept"><svg class="ic ic-xs" aria-hidden="true"><use href="#i-lock"/></svg>Kept</span> never removed</li>
+              <li><span class="chip chip-kept">Kept</span> never removed</li>
             </ul>
 
             <ul class="file-list" data-moves aria-label="Files found for the sample app Sketchpad">
@@ -996,7 +996,7 @@
                 <div class="file-label">
                   <input class="file-box" type="checkbox" disabled aria-label="Group Containers — kept, cannot be removed">
                   <span class="file-main">
-                    <span class="file-head"><span class="file-cat">Group Containers</span> <span class="chip chip-kept"><svg class="ic ic-xs" aria-hidden="true"><use href="#i-lock"/></svg>Kept</span> <span class="file-size">Not sized</span></span>
+                    <span class="file-head"><span class="file-cat">Group Containers</span> <span class="chip chip-kept">Kept</span> <span class="file-size">Not sized</span></span>
                     <code class="file-path">~/Library/Group Containers/group.org.example.sketchpad.shared</code>
                     <span class="file-why">Shared with another installed app, so it stays.</span>
                   </span>
@@ -1006,7 +1006,7 @@
                 <div class="file-label">
                   <input class="file-box" type="checkbox" disabled aria-label="Containers — kept, cannot be removed">
                   <span class="file-main">
-                    <span class="file-head"><span class="file-cat">Containers</span> <span class="chip chip-kept"><svg class="ic ic-xs" aria-hidden="true"><use href="#i-lock"/></svg>Kept</span> <span class="file-size">Not sized</span></span>
+                    <span class="file-head"><span class="file-cat">Containers</span> <span class="chip chip-kept">Kept</span> <span class="file-size">Not sized</span></span>
                     <code class="file-path">~/Library/Containers/com.example.sketchpad</code>
                     <span class="file-why">The container metadata says it belongs to com.example.sketchpad, not org.example.sketchpad, so it stays.</span>
                   </span>
@@ -1016,7 +1016,7 @@
                 <div class="file-label">
                   <input class="file-box" type="checkbox" disabled aria-label="Logs — protected by you, cannot be removed">
                   <span class="file-main">
-                    <span class="file-head"><span class="file-cat">Logs</span> <span class="chip chip-kept"><svg class="ic ic-xs" aria-hidden="true"><use href="#i-lock"/></svg>Kept</span> <span class="file-size">Not sized</span></span>
+                    <span class="file-head"><span class="file-cat">Logs</span> <span class="chip chip-kept">Kept</span> <span class="file-size">Not sized</span></span>
                     <code class="file-path">~/Library/Logs/Sketchpad</code>
                     <span class="file-why">You protected this item, so it stays.</span>
                   </span>
@@ -1035,25 +1035,45 @@
         <div class="section-head">
           <p class="eyebrow">Screenshots</p>
           <h2 id="screenshots-title">Made-up apps, real interface.</h2>
-          <p class="lede">Every screenshot is rendered offscreen from made-up apps and a fake Library — never from anyone’s real Applications folder. Only the review view was captured in both light and dark; the other two exist in light only.</p>
+          <p class="lede">Every screenshot is rendered offscreen from made-up apps and a fake Library — never from anyone’s real Applications folder. Each is captured in light and dark, and follows your system appearance.</p>
         </div>
 
-        <figure class="shot">
+        <figure class="shot shot-lead">
           <picture>
             <source srcset="../docs/images/review-dark.png" media="(prefers-color-scheme: dark)">
-            <img src="../docs/images/review-light.png" width="2000" height="1320" alt="Banish’s app detail view for the made-up app Sketchpad, listing its app bundle, caches, logs, preferences, Application Support and container with certainty labels and reasons.">
+            <img src="../docs/images/review-light.png" width="2000" height="1320" alt="Banish’s Review view for the made-up app Sketchpad: sidebar, a 62.6 MB total footprint with bundle size, associated data, caches and reclaimable space, and each file labelled Certain, Exact match or Likely with its reason.">
           </picture>
-          <figcaption><strong>Review.</strong> Sketchpad’s files, each labelled Certain, Exact match or Likely with the reason. This is the only screenshot with a dark version, and it follows your system appearance.</figcaption>
+          <figcaption><strong>Review.</strong> Sketchpad’s footprint in the native interface: app facts, reclaimable space, and each file labelled Certain, Exact match or Likely with the reason. Only certain items are ticked for you.</figcaption>
         </figure>
 
         <div class="shot-grid">
           <figure class="shot">
-            <img src="../docs/images/leftovers-light.png" width="2000" height="1320" alt="The Leftovers tab listing files of apps that are gone, grouped by bundle identifier, with nothing preselected.">
-            <figcaption><span class="shot-tag">Light only</span> <strong>Leftovers</strong> of an app that is already gone. Nothing is ticked for you. Captured in light appearance only; no dark version exists.</figcaption>
+            <picture>
+              <source srcset="../docs/images/leftovers-dark.png" media="(prefers-color-scheme: dark)">
+              <img src="../docs/images/leftovers-light.png" width="2000" height="1320" alt="The Leftovers view listing Caches and Preferences files of an app that is gone, grouped by bundle identifier, labelled Unsure with nothing ticked.">
+            </picture>
+            <figcaption><strong>Leftovers</strong> of an app that is already gone. Each match is labelled Unsure and nothing is ticked for you.</figcaption>
           </figure>
           <figure class="shot">
-            <img src="../docs/images/removed-light.png" width="2000" height="1320" alt="The result after a removal, showing items in the Trash and a Put Back button.">
-            <figcaption><span class="shot-tag">Light only</span> <strong>After removal.</strong> The items are in the Trash, with Put Back right there. Captured in light appearance only; no dark version exists.</figcaption>
+            <picture>
+              <source srcset="../docs/images/removed-dark.png" media="(prefers-color-scheme: dark)">
+              <img src="../docs/images/removed-light.png" width="2000" height="1320" alt="The Apps view after a removal: Sketchpad is in the Trash, with Put Back (⌘Z), Export… and Done buttons.">
+            </picture>
+            <figcaption><strong>After removal.</strong> Sketchpad is in the Trash and nothing was deleted permanently, with Put Back (⌘Z) right there.</figcaption>
+          </figure>
+          <figure class="shot">
+            <picture>
+              <source srcset="../docs/images/history-dark.png" media="(prefers-color-scheme: dark)">
+              <img src="../docs/images/history-light.png" width="2000" height="1320" alt="The History view showing a recorded Sketchpad removal with three items still in the Trash, Put Back All, Undo Last (⌘Z), and per-item Put Back buttons and ⋯ menus.">
+            </picture>
+            <figcaption><strong>History.</strong> Each removal is recorded locally first; search or filter by date, and put back an item, a whole removal or a batch — even after a relaunch — until you empty the Trash.</figcaption>
+          </figure>
+          <figure class="shot">
+            <picture>
+              <source srcset="../docs/images/storage-dark.png" media="(prefers-color-scheme: dark)">
+              <img src="../docs/images/storage-light.png" width="2000" height="1320" alt="The Storage view with Folders, Insights, Relationships, AI Models and Developer Data tabs, showing a read-only overview of Library folders.">
+            </picture>
+            <figcaption><strong>Storage.</strong> Read-only folders, insights, relationships, AI models and developer data — nothing here can be removed.</figcaption>
           </figure>
         </div>
       </div>
@@ -1084,7 +1104,7 @@
             <dd><strong>Your call, with less proof.</strong> Named like the app, matching only an identifier prefix, or a dated crash report named like the app. Names are not proof of ownership, so Banish asks you to check.</dd>
           </div>
           <div class="level">
-            <dt><span class="chip chip-kept"><svg class="ic ic-xs" aria-hidden="true"><use href="#i-lock"/></svg>Kept</span></dt>
+            <dt><span class="chip chip-kept">Kept</span></dt>
             <dd><strong>Never moved.</strong> Group containers shared with another installed app or unclaimed by the app’s signature, containers whose metadata doesn’t match, anything you protected, and other apps’ files. Blocked items cannot be ticked.</dd>
           </div>
         </dl>
@@ -1106,9 +1126,9 @@
             <h3>Find what’s left behind</h3>
             <ul class="plain">
               <li>Sort your apps by size, longest unused, name, install date or developer; search names, bundle IDs, paths, developers and Team IDs; filter by running, recently installed, unused, Intel-only, duplicates, Homebrew, App Store or unsigned.</li>
-              <li>App facts cover architecture, minimum macOS, signature, sandbox status, install source, bundle size, associated data, caches and reclaimable space. Damaged bundles are listed as protected, with an explanation.</li>
+              <li>App facts cover architecture, minimum macOS, signature, sandbox status, install source, bundle size, associated data, caches and reclaimable space. Damaged bundles are never touched: Banish lists them and explains why instead.</li>
               <li><strong>Leftovers</strong> finds caches, logs, preferences, saved state, web data, cookies, Application Scripts and dated crash reports of apps that are already gone — with nothing ticked. Apps installed outside Applications are never called leftovers.</li>
-              <li><strong>Storage overview</strong>, <strong>Insights</strong>, <strong>Relationships</strong> and <strong>Background Items</strong> are read-only: they show what is there and never move anything.</li>
+              <li><strong>Storage</strong> — Folders, Insights, Relationships, AI Models and Developer Data — and the <strong>Background Items</strong> sheet are read-only: they show what is there and never move anything.</li>
             </ul>
           </article>
 
@@ -1144,7 +1164,7 @@
             <h3>Common families, handled with care</h3>
             <ul class="plain">
               <li>Data profiles for Office, Adobe, browsers, Electron apps, JetBrains, VMs, game launchers, and VPN, antivirus and driver families add plain-English notes and a few unticked hints.</li>
-              <li>Licences, profiles, saves, VMs, Docker volumes and AI models are protected data and are never removed. AI model storage and developer data appear in read-only tabs.</li>
+              <li>Licences, profiles, saves, VMs, Docker volumes and AI models are protected data and are never removed. AI model storage and developer data appear in read-only tabs under Storage.</li>
               <li>Homebrew casks are labelled with a reminder that <code>brew</code> updates or removes them. Banish never runs <code>brew</code>.</li>
             </ul>
           </article>
@@ -1229,7 +1249,7 @@
               </tr>
               <tr>
                 <th scope="row">Finds leftovers of apps that are already gone</th>
-                <td class="yes">Yes, in the Leftovers tab (nothing preselected)</td>
+                <td class="yes">Yes, in the Leftovers view (nothing preselected)</td>
                 <td>No</td>
               </tr>
               <tr>
@@ -1338,7 +1358,7 @@
           </details>
           <details data-faq-item>
             <summary>Which apps can Banish remove?<svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="faq-answer"><p>Apps in <code>/Applications</code> or <code>~/Applications</code>, including one folder deep. Apps that are part of macOS and Banish itself are protected. Apps elsewhere are not removable; move them to Applications first. A damaged or incomplete bundle is listed as protected with an explanation rather than offered for removal.</p></div>
+            <div class="faq-answer"><p>Apps in <code>/Applications</code> or <code>~/Applications</code>, including one folder deep. Apps that are part of macOS and Banish itself are protected. Apps elsewhere are not removable; move them to Applications first. A damaged or incomplete bundle is listed with an explanation rather than offered for removal.</p></div>
           </details>
           <details data-faq-item>
             <summary>Will it remove every file an app ever created?<svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
@@ -1354,7 +1374,7 @@
           </details>
           <details data-faq-item>
             <summary>Can I protect an app or file so Banish never touches it?<svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-            <div class="faq-answer"><p>Yes. Right-click a candidate or an app (or use Protect App in its header) to keep it, and anything inside a protected folder, out of every removal, Put Back and leftover cleanup. Manage the list in Settings (⌘,). Documents, Desktop, Downloads, Pictures, Music, Movies, iCloud Drive and the Trash are always refused, protected or not.</p></div>
+            <div class="faq-answer"><p>Yes. Right-click a candidate or an app, or use More › Protect App in the app’s detail view, to keep it — and anything inside a protected folder — out of every removal, Put Back and leftover cleanup. Manage the list in Settings (⌘,). Documents, Desktop, Downloads, Pictures, Music, Movies, iCloud Drive and the Trash are always refused, protected or not.</p></div>
           </details>
           <details data-faq-item>
             <summary>Can I open an app in Banish from Finder?<svg class="ic chev" aria-hidden="true"><use href="#i-chevron"/></svg></summary>

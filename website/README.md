@@ -54,14 +54,21 @@ resolve from the file path.
 
 ## Image paths and publishing notes
 
-- Screenshots are referenced as `../docs/images/review-light.png`, `review-dark.png` (via
-  `<picture>` and `prefers-color-scheme`), `leftovers-light.png` and `removed-light.png`.
-- Only the review view exists in both appearances. `leftovers-light.png` and `removed-light.png`
-  are light-only captures; the page labels them as light-only in their captions and does not fake a
-  dark version. Screenshots are rendered offscreen from made-up apps.
+- Screenshots live in `../docs/images/` and are rendered offscreen by the app
+  (`BANISH_RENDER=<folder> swift run Banish`) from made-up apps and a fake Library — never from
+  real apps or a real Library. The page shows five views in both appearances through `<picture>`
+  and `prefers-color-scheme`:
+  - `review-{light,dark}.png` (lead)
+  - `leftovers-{light,dark}.png`
+  - `removed-{light,dark}.png`
+  - `history-{light,dark}.png`
+  - `storage-{light,dark}.png`
+- The palette and components follow the app's design system: neutral macOS surfaces, graphite
+  controls, capsule status badges with a dot, white/grey Review checkboxes, and hairline borders.
+  The only warm accent is the hand-drawn "undo" swoosh and the sample-kicker dot.
 - If the site is later published with GitHub Pages set to serve the `website/` folder as its root,
   those `../docs/images` paths will not resolve outside the published root; either publish from a
-  branch/subfolder that keeps `docs/images` available, or copy the four PNGs next to the page and
+  branch/subfolder that keeps `docs/images` available, or copy the PNGs next to the page and
   update the paths.
 - Social preview meta tags (`og:image`, `twitter:image`) currently use the relative path
   `../docs/images/review-light.png` as a placeholder. Most social networks want an absolute URL
