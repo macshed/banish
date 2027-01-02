@@ -94,10 +94,10 @@ enum Render {
 
         func settle() async { try? await Task.sleep(nanoseconds: 1_200_000_000) }
 
-        func shot(_ name: String) async throws {
+        func shot(_ name: String, @ViewBuilder root: @escaping () -> some View) async throws {
             for (suffix, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
                 window.appearance = NSAppearance(named: appearance)
-                let view = NSHostingView(rootView: RootView().environmentObject(model))
+                let view = NSHostingView(rootView: AnyView(root().environmentObject(model)))
                 view.sizingOptions = []
                 window.contentView = view
                 window.setContentSize(NSSize(width: 1000, height: 660))
@@ -110,6 +110,10 @@ enum Render {
                 try image.representation(using: .png, properties: [:])?
                     .write(to: folder.appendingPathComponent("\(name)-\(suffix).png"))
             }
+        }
+
+        func shot(_ name: String) async throws {
+            try await shot(name) { RootView() }
         }
 
         model.refresh()
@@ -130,6 +134,8 @@ enum Render {
         await settle()
         try await shot("storage")
         model.tab = .apps
+        model.selectedPath = model.apps.first { $0.bundleID == id }?.url.path
+        await settle()
         model.requestRemoval()
         model.confirming = false
         if let request = model.removalRequest { model.remove(request) }
@@ -145,5 +151,21 @@ enum Render {
         model.storageSection = .relationships
         await settle()
         try await shot("relationships")
+        try await shot("settings") {
+            SettingsView()
+                .frame(width: 1000, height: 660)
+                .background(Palette.canvas)
+        }
+        try await shot("palette") {
+            ZStack {
+                Palette.canvas
+                CommandPaletteView()
+                    .background(Palette.raised)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Palette.hairline.opacity(0.7), lineWidth: 0.5))
+                    .shadow(color: .black.opacity(0.18), radius: 24, y: 8)
+            }
+            .frame(width: 1000, height: 660)
+        }
     }
 }
