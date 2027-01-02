@@ -4,6 +4,18 @@
 
 ### Added
 
+- **Native UI refresh**: a design system (`DesignSystem.swift`: spacing, radii, semantic
+  light/dark colours, type scale, status badges) applied across the app. The top segmented
+  tab strip became a source-list sidebar with sections, a Dry-run switch and Help; each main
+  section has a page heading and consistent search, sort and filter controls. The app detail
+  header now shows identity, key facts and total footprint with a four-up summary card and a
+  collapsible Details section; actions moved into Export / More / Show in Finder / Copy menus
+  so no button gets crushed at the minimum window size. File rows use certainty badges with
+  reasons, paths and sizes aligned; empty, loading and error states share one layout. Settings
+  is a grouped macOS form. The window gains a toolbar (Search, Refresh, Help), ⌘F focuses the
+  search field of the visible section, the ticked count animates, and motion respects Reduce
+  Motion. All existing actions, reasons and confirmations stay reachable; new strings are in
+  `Localizable.xcstrings` with es/de/fr/ja translations.
 - Command palette (⌘K): type to run a command or jump to any app. New menu shortcuts:
   ⌘I App Information (with Copy Info / Bundle ID / Path), ⌘⇧R rescan selected app, ⌘⇧F reveal
   in Finder, ⌘⇧C copy app path. Fixed the batch **Select…** button staying in English under other
