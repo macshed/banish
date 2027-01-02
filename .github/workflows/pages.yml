@@ -27,21 +27,23 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
-      - name: Check the page's images exist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Build and check the website
+        working-directory: website
         run: |
-          python3 - <<'PY'
-          import re, pathlib
-          site = pathlib.Path("website")
-          html = (site / "index.html").read_text()
-          refs = set(re.findall(r'(?:src|srcset)="(images/[^"]+)"', html))
-          missing = [r for r in sorted(refs) if not (site / r).is_file()]
-          if missing:
-              raise SystemExit(f"missing images: {missing}")
-          print(f"ok: {len(refs)} images")
-          PY
+          npm ci --ignore-scripts
+          npm run check
+          npm run build
+          test -s dist/index.html
+          test -s dist/images/coast.webp
+          test -s dist/images/banish-monochrome.png
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: website
+          path: website/dist
       - id: deployment
         uses: actions/deploy-pages@v5
