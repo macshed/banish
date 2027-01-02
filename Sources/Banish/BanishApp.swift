@@ -22,11 +22,11 @@ struct BanishApp: App {
         Window("Banish", id: "main") {
             RootView()
                 .environmentObject(model)
-                .frame(minWidth: 820, minHeight: 520)
+                .frame(minWidth: 920, minHeight: 560)
                 .background(WindowRegistration())
                 .onAppear { model.start() }
         }
-        .defaultSize(width: 1000, height: 680)
+        .defaultSize(width: 1040, height: 700)
         .commands {
             CommandGroup(replacing: .newItem) {
                 Button("Open App…") { model.chooseApp() }
@@ -94,35 +94,53 @@ struct BanishApp: App {
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var tabSelection: Binding<Tab?> {
+        Binding(
+            get: { model.tab },
+            set: { value in if let value { model.tab = value } }
+        )
+    }
 
     var body: some View {
-        VStack(spacing: 0) {
-            Picker("Section", selection: $model.tab) {
-                ForEach(Tab.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .fixedSize()
-            .padding(8)
+        HStack(spacing: 0) {
+            sidebar
+                .frame(width: DS.Layout.sidebarIdeal)
+                .background(Palette.sidebar)
             Divider()
-
-            if !model.inventoryWarnings.isEmpty {
-                Banner(text: model.inventoryWarnings.joined(separator: " "))
-                    .padding(8)
-            }
-            if model.dryRun {
-                Banner(text: String(localized: "Dry run: nothing will be moved. Export the report to review."), symbol: "eye")
-                    .padding(8)
-            }
-
-            switch model.tab {
-            case .apps: AppsView()
-            case .leftovers: LeftoversView()
-            case .history: HistoryView()
-            case .storage: StorageView()
+            detail
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .background {
+            Button("Find") { model.requestSearchFocus() }
+                .keyboardShortcut("f", modifiers: .command)
+                .opacity(0)
+                .accessibilityHidden(true)
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .primaryAction) {
+                Button {
+                    model.requestSearchFocus()
+                } label: {
+                    Label("Search", systemImage: "magnifyingglass")
+                }
+                .help("Focus the search field in this section (⌘F)")
+                Button {
+                    model.refresh()
+                } label: {
+                    Label("Refresh", systemImage: "arrow.clockwise")
+                }
+                .disabled(model.loading || model.busy || model.quitting)
+                .help("Refresh apps, leftovers and storage (⌘R)")
+                Button {
+                    model.showHelp = true
+                } label: {
+                    Label("How Banish Decides", systemImage: "questionmark.circle")
+                }
+                .help("How Banish Decides (⌘/)")
             }
         }
-        .background(Color(nsColor: .windowBackgroundColor))
         .sheet(isPresented: $model.showWelcome) { WelcomeView().environmentObject(model) }
         .sheet(isPresented: $model.showHelp) { HelpView().environmentObject(model) }
         .sheet(isPresented: $model.showPalette) { CommandPaletteView().environmentObject(model) }
@@ -197,6 +215,78 @@ struct RootView: View {
         }
     }
 
+    private var sidebar: some View {
+        VStack(spacing: 0) {
+            List(selection: tabSelection) {
+                ForEach(Tab.allCases) { tab in
+                    Label(tab.title, systemImage: tab.symbol)
+                        .font(.body)
+                        .padding(.vertical, 4)
+                        .tag(tab)
+                }
+            }
+            .listStyle(.sidebar)
+            .scrollContentBackground(.hidden)
+            .environment(\.defaultMinListRowHeight, 36)
+            sidebarFooter
+        }
+    }
+
+    private var sidebarFooter: some View {
+        VStack(alignment: .leading, spacing: DS.Space.md) {
+            Divider()
+            Toggle(isOn: $model.dryRun) {
+                Label(String(localized: "Dry run"), systemImage: "eye")
+                    .font(.callout)
+            }
+            .toggleStyle(.switch)
+            .controlSize(.small)
+            .help("Dry run: nothing will be moved. Export the report to review.")
+            Button {
+                model.showHelp = true
+            } label: {
+                Label(String(localized: "How Banish Decides"), systemImage: "questionmark.circle")
+                    .font(.callout)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(Palette.textSecondary)
+            .help("How Banish Decides")
+        }
+        .padding(.horizontal, DS.Space.lg)
+        .padding(.top, DS.Space.md)
+        .padding(.bottom, DS.Space.lg)
+    }
+
+    private var detail: some View {
+        VStack(spacing: 0) {
+            if !model.inventoryWarnings.isEmpty {
+                Banner(text: model.inventoryWarnings.joined(separator: " "))
+                    .padding(.horizontal, DS.Layout.pagePadding)
+                    .padding(.top, DS.Space.lg)
+                    .transition(.opacity)
+            }
+            if model.dryRun {
+                Banner(text: String(localized: "Dry run: nothing will be moved. Export the report to review."), symbol: "eye")
+                    .padding(.horizontal, DS.Layout.pagePadding)
+                    .padding(.top, DS.Space.lg)
+                    .transition(.opacity)
+            }
+            Group {
+                switch model.tab {
+                case .apps: AppsView()
+                case .leftovers: LeftoversView()
+                case .history: HistoryView()
+                case .storage: StorageView()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .background(Palette.canvas)
+        .dsAnimation(DS.Motion.standard, value: model.dryRun, reduceMotion: reduceMotion)
+    }
+
     private var confirmTitle: String {
         guard let request = model.removalRequest else { return String(localized: "Move to Trash?") }
         let plan = request.plan
@@ -236,78 +326,96 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Text("Full Disk Access").font(.headline)
-            Text(String(localized: "Banish works without it. macOS may then hide or refuse some app data, such as sandbox containers, and the Trash. To allow it: open the settings below, press +, choose Banish, then quit and reopen Banish."))
-                .fixedSize(horizontal: false, vertical: true)
-            HStack {
-                Button("Open Full Disk Access Settings") { model.openFullDiskAccess() }
-                Button("Show Banish in Finder") { model.reveal(Bundle.main.bundleURL) }
-            }
-            Divider()
-            Toggle("Notify when a removal finishes", isOn: Binding(
-                get: { notifyOnRemoval.value },
-                set: { value in
-                    notifyOnRemoval.value = value
-                    UserDefaults.standard.set(value, forKey: UserNotificationPoster.enabledKey)
+        Form {
+            Section {
+                Text(String(localized: "Banish works without it. macOS may then hide or refuse some app data, such as sandbox containers, and the Trash. To allow it: open the settings below, press +, choose Banish, then quit and reopen Banish."))
+                    .font(.callout)
+                    .foregroundStyle(Palette.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: DS.Space.md) {
+                    Button("Open Full Disk Access Settings") { model.openFullDiskAccess() }
+                    Button("Show Banish in Finder") { model.reveal(Bundle.main.bundleURL) }
                 }
-            ))
-            Divider()
-            Text("Protected items").font(.headline)
-            Text(String(localized: "Banish never moves these items or anything inside them, and Put Back leaves them in the Trash. Protect a file from its right-click menu or an app from its detail view."))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            if model.protectedItems.isEmpty {
-                Text("None yet.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 6) {
-                        ForEach(model.protectedItems, id: \.self) { path in
-                            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                                Text(verbatim: model.shortPath(URL(fileURLWithPath: path)))
-                                    .font(.caption.monospaced())
-                                    .lineLimit(2)
-                                    .truncationMode(.middle)
-                                    .textSelection(.enabled)
-                                    .help(path)
-                                Spacer(minLength: 8)
-                                Button("Remove") {
-                                    model.removeProtection(URL(fileURLWithPath: path))
-                                }
-                                .controlSize(.small)
-                                .accessibilityLabel(String(format: String(localized: "Stop protecting %@"), URL(fileURLWithPath: path).lastPathComponent))
+            } header: {
+                Label("Full Disk Access", systemImage: "lock.shield")
+            }
+
+            Section {
+                Toggle(isOn: Binding(
+                    get: { notifyOnRemoval.value },
+                    set: { value in
+                        notifyOnRemoval.value = value
+                        UserDefaults.standard.set(value, forKey: UserNotificationPoster.enabledKey)
+                    }
+                )) {
+                    Text("Notify when a removal finishes")
+                }
+                .toggleStyle(.switch)
+            } header: {
+                Label("Notifications", systemImage: "bell")
+            }
+
+            Section {
+                if model.protectedItems.isEmpty {
+                    Text("None yet.")
+                        .foregroundStyle(Palette.textSecondary)
+                } else {
+                    ForEach(model.protectedItems, id: \.self) { path in
+                        HStack(alignment: .firstTextBaseline, spacing: DS.Space.md) {
+                            Image(systemName: "lock.fill")
+                                .font(.caption)
+                                .foregroundStyle(Palette.textSecondary)
+                                .accessibilityHidden(true)
+                            Text(verbatim: model.shortPath(URL(fileURLWithPath: path)))
+                                .font(.callout.monospaced())
+                                .lineLimit(2)
+                                .truncationMode(.middle)
+                                .textSelection(.enabled)
+                                .help(path)
+                            Spacer(minLength: DS.Space.md)
+                            Button("Remove") {
+                                model.removeProtection(URL(fileURLWithPath: path))
                             }
+                            .controlSize(.small)
+                            .accessibilityLabel(String(format: String(localized: "Stop protecting %@"), URL(fileURLWithPath: path).lastPathComponent))
                         }
                     }
                 }
-                .frame(maxHeight: 110)
+            } header: {
+                Label("Protected items", systemImage: "lock")
+            } footer: {
+                Text(String(localized: "Banish never moves these items or anything inside them, and Put Back leaves them in the Trash. Protect a file from its right-click menu or an app from its detail view."))
+                    .font(.caption)
+                    .foregroundStyle(Palette.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Divider()
-            HStack {
-                Button("How Banish Decides") { model.showHelp = true }
-                Button("Releases & Updates") {
-                    // Opens the releases page in the browser; Banish itself never uses the network.
-                    if let url = URL(string: "https://github.com/macshed/banish/releases") {
-                        NSWorkspace.shared.open(url)
+
+            Section {
+                HStack(spacing: DS.Space.md) {
+                    Button("How Banish Decides") { model.showHelp = true }
+                    Button("Releases & Updates") {
+                        // Opens the releases page in the browser; Banish itself never uses the network.
+                        if let url = URL(string: "https://github.com/macshed/banish/releases") {
+                            NSWorkspace.shared.open(url)
+                        }
                     }
                 }
+                Text(String(localized: "Updates are installed by downloading the next release; Banish does not update itself."))
+                    .font(.caption)
+                    .foregroundStyle(Palette.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(String(format: String(localized: "Banish %@. Free and open source. No accounts, tracking or network access. Nothing is permanently deleted."), version))
+                    .font(.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("History: ~/Library/Application Support/Banish/history.json (backup: history.backup.json)")
+                    .font(.caption.monospaced())
+                    .foregroundStyle(Palette.textSecondary)
+                    .textSelection(.enabled)
+            } header: {
+                Label("About Banish", systemImage: "info.circle")
             }
-            Text(String(localized: "Updates are installed by downloading the next release; Banish does not update itself."))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Divider()
-            Text(String(format: String(localized: "Banish %@. Free and open source. No accounts, tracking or network access. Nothing is permanently deleted."), version))
-                .fixedSize(horizontal: false, vertical: true)
-            Text("History: ~/Library/Application Support/Banish/history.json (backup: history.backup.json)")
-                .font(.caption.monospaced())
-                .foregroundStyle(.secondary)
-                .textSelection(.enabled)
         }
-        .padding(20)
-        .frame(width: 460)
+        .formStyle(.grouped)
+        .frame(width: 520, height: 620)
     }
 }

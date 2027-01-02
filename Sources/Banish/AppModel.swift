@@ -17,6 +17,15 @@ enum Tab: String, CaseIterable, Identifiable {
         case .storage: String(localized: "Storage")
         }
     }
+
+    var symbol: String {
+        switch self {
+        case .apps: "square.grid.2x2"
+        case .leftovers: "shippingbox"
+        case .history: "clock.arrow.circlepath"
+        case .storage: "internaldrive"
+        }
+    }
 }
 
 extension AppSort {
@@ -150,6 +159,8 @@ final class AppModel: ObservableObject {
     @Published var showWelcome = !UserDefaults.standard.bool(forKey: "banish.welcomeSeen")
     @Published var showHelp = false
     @Published var showPalette = false
+    /// Bumped by ⌘F so the visible section can focus its own search field.
+    @Published var searchFocusRequest = 0
     @Published var infoApp: InstalledApp?
     @Published var explaining: Candidate?
 
@@ -1495,6 +1506,10 @@ final class AppModel: ObservableObject {
 
     func reveal(_ url: URL) {
         NSWorkspace.shared.activateFileViewerSelecting([url])
+    }
+
+    func requestSearchFocus() {
+        searchFocusRequest &+= 1
     }
 
     func shortPath(_ url: URL) -> String {

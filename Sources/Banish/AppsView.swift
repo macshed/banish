@@ -3,51 +3,41 @@ import BanishCore
 
 struct AppsView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @FocusState private var searching: Bool
 
     var body: some View {
         HStack(spacing: 0) {
-            sidebar.frame(width: 300)
+            appList
+                .frame(width: DS.Layout.appListWidth)
+                .background(Palette.canvas)
             Divider()
-            detail.frame(maxWidth: .infinity, maxHeight: .infinity)
+            detail
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Palette.canvas)
         }
-        .background {
-            Button("Find") { searching = true }
-                .keyboardShortcut("f", modifiers: .command)
-                .opacity(0)
-                .accessibilityHidden(true)
+        .onChange(of: model.searchFocusRequest) { _, _ in
+            searching = true
         }
+        .dsAnimation(DS.Motion.quick, value: model.selectedPath, reduceMotion: reduceMotion)
     }
 
-    private var sidebar: some View {
-        let apps = model.visibleApps
-        return VStack(spacing: 8) {
-            TextField("Search apps (⌘F)", text: $model.search)
-                .textFieldStyle(.roundedBorder)
-                .focused($searching)
-            Picker("Sort by", selection: $model.sort) {
-                ForEach(AppSort.allCases) { Text($0.title).tag($0) }
-            }
-            .pickerStyle(.menu)
-            Toggle("Dry run (nothing moves)", isOn: $model.dryRun)
-                .help("Inspect and export reports without moving anything to the Trash")
-                .fixedSize()
+    private var apps: [InstalledApp] { model.visibleApps }
 
-            HStack(spacing: 10) {
-                Menu {
+    private var appList: some View {
+        VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: DS.Space.md) {
+                SearchField(placeholder: "Search apps", text: $model.search, focus: $searching)
+                HStack(spacing: DS.Space.md) {
+                    sortMenu
                     filterMenu
-                } label: {
-                    Label(filterTitle, systemImage: "line.3.horizontal.decrease.circle")
+                    groupToggle
+                    Spacer(minLength: 0)
                 }
-                .menuStyle(.borderlessButton)
-                .fixedSize()
-                .help("Show only running, recent, unused, Intel-only, duplicate, Homebrew, App Store, unsigned or large apps")
-                Toggle("Group by developer", isOn: $model.groupByDeveloper)
-                    .toggleStyle(.checkbox)
-                    .help("Show a section per developer, most sections sorted by name")
-                Spacer(minLength: 0)
             }
-            .font(.caption)
+            .padding(.horizontal, DS.Space.lg)
+            .padding(.top, DS.Space.lg)
+            .padding(.bottom, DS.Space.md)
 
             Group {
                 if model.batchMode {
@@ -71,47 +61,115 @@ struct AppsView: View {
                 }
             }
             .listStyle(.inset)
+            .scrollContentBackground(.hidden)
+            .environment(\.defaultMinListRowHeight, DS.Layout.appRowHeight)
             .overlay {
                 if apps.isEmpty {
                     if model.loading {
-                        ProgressView("Looking for apps…")
+                        VStack(spacing: DS.Space.md) {
+                            ProgressView().controlSize(.small)
+                            Text("Looking for apps…")
+                                .font(.caption)
+                                .foregroundStyle(Palette.textSecondary)
+                        }
                     } else {
-                        Text(verbatim: emptySearchMessage)
-                            .foregroundStyle(.secondary)
+                        VStack(spacing: DS.Space.md) {
+                            Image(systemName: "magnifyingglass")
+                                .font(.title2)
+                                .foregroundStyle(Palette.textTertiary)
+                                .accessibilityHidden(true)
+                            Text(verbatim: emptySearchMessage)
+                                .font(.callout)
+                                .foregroundStyle(Palette.textSecondary)
+                                .multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                            if model.filters.activeCount > 0 {
+                                Button("Clear Filters") { model.filters = AppFilters() }
+                                    .controlSize(.small)
+                            }
+                        }
+                        .padding(DS.Space.xl)
                     }
                 }
             }
 
-            HStack(spacing: 6) {
-                Group {
-                    if model.batchMode {
-                        Text(model.batchSelection.isEmpty
-                            ? "Click apps to pick several."
-                            : "\(model.batchSelection.count) selected · ⌘-click for more.")
-                    } else {
-                        Text(String(format: String(localized: "%lld apps. macOS’s own apps are hidden."), apps.count) +
-                             (model.externalAppCount > 0
-                              ? " " + String(format: String(localized: "%lld more outside the Applications folders are known."), model.externalAppCount)
-                              : ""))
-                            .help("Apps elsewhere on this Mac, found from Spotlight metadata. They are never removed here, and their data stays out of Leftovers.")
+            Divider()
+            footer
+        }
+    }
+
+    private var sortMenu: some View {
+        Menu {
+            Picker("Sort by", selection: $model.sort) {
+                ForEach(AppSort.allCases) { Text($0.title).tag($0) }
+            }
+        } label: {
+            Label(model.sort.title, systemImage: "arrow.up.arrow.down")
+                .font(.callout)
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help("Sort by")
+    }
+
+    private var filterMenu: some View {
+        Menu {
+            filterMenuContent
+        } label: {
+            Label(filterTitle, systemImage: "line.3.horizontal.decrease.circle")
+                .font(.callout)
+        }
+        .menuStyle(.borderlessButton)
+        .fixedSize()
+        .help("Show only running, recent, unused, Intel-only, duplicate, Homebrew, App Store, unsigned or large apps")
+    }
+
+    private var groupToggle: some View {
+        Toggle(isOn: $model.groupByDeveloper) {
+            Image(systemName: "person.2")
+                .font(.callout)
+        }
+        .toggleStyle(.button)
+        .controlSize(.small)
+        .help("Group by developer")
+        .accessibilityLabel(String(localized: "Group by developer"))
+    }
+
+    private var footer: some View {
+        HStack(alignment: .center, spacing: DS.Space.md) {
+            if model.batchMode {
+                Text(verbatim: model.batchSelection.isEmpty
+                     ? String(localized: "Click apps to pick several.")
+                     : String(format: String(localized: "%lld selected · ⌘-click for more."), model.batchSelection.count))
+                    .font(.caption)
+                    .foregroundStyle(Palette.textSecondary)
+                    .lineLimit(2)
+            } else {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(verbatim: String(format: String(localized: "%lld apps. macOS’s own apps are hidden."), apps.count))
+                        .font(.caption)
+                        .foregroundStyle(Palette.textSecondary)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if model.externalAppCount > 0 {
+                        Text(verbatim: String(format: String(localized: "%lld more outside the Applications folders are known."), model.externalAppCount))
+                            .font(.caption2)
+                            .foregroundStyle(Palette.textTertiary)
+                            .lineLimit(2)
                     }
                 }
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(3)
-                .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 4)
-                Button(model.batchMode ? String(localized: "Done") : String(localized: "Select…")) { model.toggleBatchMode() }
-                    .buttonStyle(.borderless)
-                    .font(.caption)
-                    .fixedSize()
-                    .disabled(model.busy || model.quitting || model.loading)
-                    .help(model.batchMode ? "Stop choosing apps" : "Choose several apps to remove together")
+                .help("Apps elsewhere on this Mac, found from Spotlight metadata. They are never removed here, and their data stays out of Leftovers.")
             }
-            .padding(.bottom, 8)
+            Spacer(minLength: DS.Space.sm)
+            Button(model.batchMode ? String(localized: "Done") : String(localized: "Select…")) { model.toggleBatchMode() }
+                .buttonStyle(.bordered)
+                .controlSize(.small)
+                .fixedSize()
+                .disabled(model.busy || model.quitting || model.loading)
+                .help(model.batchMode ? "Stop choosing apps" : "Choose several apps to remove together")
         }
-        .padding(.horizontal, 10)
-        .padding(.top, 10)
+        .padding(.horizontal, DS.Space.lg)
+        .padding(.vertical, DS.Space.md)
     }
 
     private var emptySearchMessage: String {
@@ -135,7 +193,7 @@ struct AppsView: View {
         )
     }
 
-    @ViewBuilder private var filterMenu: some View {
+    @ViewBuilder private var filterMenuContent: some View {
         Toggle("Running", isOn: $model.filters.running)
         Toggle("Recently installed", isOn: $model.filters.recentlyInstalled)
         Toggle("Unused (90+ days)", isOn: $model.filters.unused)
@@ -152,6 +210,8 @@ struct AppsView: View {
             Toggle("500 MB", isOn: sizeBinding(500_000_000))
             Toggle("1 GB", isOn: sizeBinding(1_000_000_000))
         }
+        Divider()
+        Toggle("Group by developer", isOn: $model.groupByDeveloper)
         if model.filters.activeCount > 0 {
             Divider()
             Button("Clear Filters") { model.filters = AppFilters() }
@@ -165,6 +225,8 @@ struct AppsView: View {
             BatchResultView(batch: batch)
         } else if let app = model.selectedApp {
             AppDetail(app: app)
+                .id(app.url.path)
+                .transition(.opacity)
         } else if let done = model.lastRemoval, done.items.first?.source != .orphan {
             RemovalResult(entry: done)
         } else {
@@ -191,25 +253,45 @@ struct AppRow: View {
     }
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: DS.Space.lg) {
             if model.batchMode {
                 let picked = model.batchSelection.contains(app.url.path)
                 Image(systemName: picked ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(picked ? Color.accentColor : Color.secondary)
+                    .font(.system(size: 15))
+                    .foregroundStyle(picked ? Palette.accent : Palette.textTertiary)
                     .accessibilityHidden(true)
             }
-            FileIcon(url: app.url)
+            FileIcon(url: app.url, size: 36)
             VStack(alignment: .leading, spacing: 1) {
-                Text(app.name).lineLimit(1)
-                Text(verbatim: used).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text(app.name)
+                    .font(.body.weight(.medium))
+                    .lineLimit(1)
+                HStack(spacing: DS.Space.xs) {
+                    if app.broken {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .font(.system(size: 9))
+                            .foregroundStyle(Palette.warning)
+                            .accessibilityHidden(true)
+                    } else if model.isRunning(app) {
+                        Circle()
+                            .fill(Palette.success)
+                            .frame(width: 6, height: 6)
+                            .accessibilityHidden(true)
+                    }
+                    Text(verbatim: used)
+                        .font(.caption)
+                        .foregroundStyle(Palette.textSecondary)
+                        .lineLimit(1)
+                }
             }
-            Spacer()
-            Text(app.bytes.map { formattedBytes($0) } ?? "…")
+            Spacer(minLength: DS.Space.sm)
+            Text(verbatim: app.bytes.map { formattedBytes($0) } ?? "…")
                 .font(.callout)
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.textSecondary)
+                .lineLimit(1)
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, DS.Space.xs)
         .accessibilityElement(children: .combine)
         .contextMenu {
             if model.protectedItems.contains(app.url.path) {
@@ -223,59 +305,56 @@ struct AppRow: View {
 
 struct AppDetail: View {
     @EnvironmentObject private var model: AppModel
+    @StateObject private var detailsOpen = LocalState(false)
+    @FocusState private var fileSearching: Bool
     let app: InstalledApp
 
     var body: some View {
         VStack(spacing: 0) {
             header
-            Divider()
-            factsPanel
-            Divider()
-            if app.broken {
-                EmptyState(
-                    symbol: "exclamationmark.triangle",
-                    title: String(localized: "This app can’t be removed"),
-                    text: String(localized: "Its bundle is damaged or incomplete, so Banish only lists it. Reinstall it, or remove it with its own installer.")
-                ) {
-                    EmptyView()
-                }
-            } else if let scan = model.scan {
-                List {
-                    ForEach(scan.warnings, id: \.self) { warning in
-                        HStack {
-                            Banner(text: warning + " " + String(localized: "Some files may be missing from this list."))
-                            Button("Full Disk Access…") { model.openFullDiskAccess() }
-                        }
-                    }
-                    if let cask = model.brewCasks[app.url.path] {
-                        Banner(text: homebrewNote(cask), symbol: "shippingbox")
-                    }
-                    ForEach(scan.notes, id: \.self) { Banner(text: $0, symbol: "info.circle") }
-                    ForEach(model.displayedCandidates) { item in
-                        CandidateRow(item: item, selection: $model.selectedIDs, title: item.category.rawValue)
-                    }
-                    if scan.candidates.count == 1 {
-                        Text(String(localized: "No other files were found in your Library."))
-                            .foregroundStyle(.secondary)
-                    } else if model.displayedCandidates.isEmpty,
-                              !model.candidateSearch.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        Text(verbatim: String(format: String(localized: "No files match “%@”."), model.candidateSearch))
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .listStyle(.inset)
-                RemoveBar(plan: model.plan)
-            } else if let error = model.scanError {
-                EmptyState(symbol: "exclamationmark.circle", title: String(format: String(localized: "Couldn’t inspect %@"), app.name), text: error) {
-                    Button("Refresh") { model.refresh() }
-                        .disabled(model.loading || model.busy || model.quitting)
-                }
-            } else {
-                ProgressView {
-                    Text(String(format: String(localized: "Finding %@’s files…"), app.name))
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            actionBar
+            if !app.broken, model.scan != nil {
+                summaryCard
             }
+            Divider()
+            content
+        }
+        .onChange(of: app.url.path) { _, _ in
+            detailsOpen.value = false
+            model.candidateSearch = ""
+        }
+    }
+
+    @ViewBuilder private var content: some View {
+        if app.broken {
+            EmptyState(
+                symbol: "exclamationmark.triangle",
+                title: String(localized: "This app can’t be removed"),
+                text: String(localized: "Its bundle is damaged or incomplete, so Banish only lists it. Reinstall it, or remove it with its own installer.")
+            ) {
+                EmptyView()
+            }
+        } else if let scan = model.scan {
+            filterBar(scan: scan)
+            candidateList(scan: scan)
+            RemoveBar(plan: model.plan)
+        } else if let error = model.scanError {
+            EmptyState(
+                symbol: "exclamationmark.circle",
+                title: String(format: String(localized: "Couldn’t inspect %@"), app.name),
+                text: error
+            ) {
+                Button("Refresh") { model.refresh() }
+                    .disabled(model.loading || model.busy || model.quitting)
+            }
+        } else {
+            VStack(spacing: DS.Space.md) {
+                ProgressView()
+                Text(verbatim: String(format: String(localized: "Finding %@’s files…"), app.name))
+                    .font(.callout)
+                    .foregroundStyle(Palette.textSecondary)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 
@@ -331,52 +410,15 @@ struct AppDetail: View {
         app.broken ? String(localized: "Not available") : String(localized: "Scanning…")
     }
 
-    private var factRows: [(String, String)] {
-        var rows: [(String, String)] = [
+    private var detailRows: [(String, String)] {
+        [
             (String(localized: "Developer"), developerText),
             (String(localized: "Team ID"), app.teamID ?? String(localized: "Unknown")),
             (String(localized: "Source"), sourceTitle),
             (String(localized: "Installed"), installedText),
             (String(localized: "Last opened"), lastOpenedText),
-            (String(localized: "Location"), model.shortPath(app.url)),
-            (String(localized: "Bundle size"), formattedBytes(app.bytes))
+            (String(localized: "Location"), model.shortPath(app.url))
         ]
-        if let stats = storageStats {
-            rows.append((String(localized: "Associated data"), formattedBytes(stats.data)))
-            rows.append((String(localized: "Caches"), formattedBytes(stats.cache)))
-            rows.append((String(localized: "Total footprint"), formattedBytes(stats.footprint)))
-            rows.append((String(localized: "Reclaimable"), formattedBytes(stats.reclaimable)))
-        } else {
-            rows.append((String(localized: "Associated data"), scanningText))
-            rows.append((String(localized: "Total footprint"), scanningText))
-            rows.append((String(localized: "Reclaimable"), scanningText))
-        }
-        return rows
-    }
-
-    private var factsPanel: some View {
-        LazyVGrid(
-            columns: [GridItem(.adaptive(minimum: 250), spacing: 14, alignment: .leading)],
-            alignment: .leading, spacing: 5
-        ) {
-            ForEach(factRows, id: \.0) { label, value in
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(label)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .frame(width: 104, alignment: .leading)
-                    Text(value)
-                        .font(.caption)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                        .textSelection(.enabled)
-                        .help(value)
-                }
-            }
-        }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var infoText: String {
@@ -407,31 +449,233 @@ struct AppDetail: View {
             cask.token, cask.version)
     }
 
-    /// The app, then what is ticked by default, then the rest, then what stays.
-    private func order(_ item: Candidate) -> Int {
-        if item.category == .application { return 0 }
-        if item.preselected { return 1 }
-        return item.eligibility == .blocked ? 3 : 2
+    private var header: some View {
+        HStack(alignment: .top, spacing: DS.Space.xl) {
+            FileIcon(url: app.url, size: 60)
+            VStack(alignment: .leading, spacing: DS.Space.xs) {
+                HStack(spacing: DS.Space.md) {
+                    Text(verbatim: app.name)
+                        .font(.dsPageTitle)
+                        .lineLimit(1)
+                        .textSelection(.enabled)
+                        .help(app.name)
+                    if model.protectedItems.contains(app.url.path) {
+                        StatusBadge(text: String(localized: "Protected"), color: Palette.accent, symbol: "lock.fill")
+                    }
+                }
+                Text(verbatim: String(format: String(localized: "Version %@ · %@"), app.version, app.bundleID))
+                    .font(.dsMeta)
+                    .foregroundStyle(Palette.textSecondary)
+                    .textSelection(.enabled)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .help(app.bundleID)
+                if !facts.isEmpty {
+                    Text(verbatim: facts)
+                        .font(.caption)
+                        .foregroundStyle(Palette.textSecondary)
+                        .lineLimit(2)
+                        .help("Facts read from the app bundle and its code signature")
+                }
+            }
+            Spacer(minLength: DS.Space.md)
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(verbatim: model.scan.map { formattedBytes($0.candidates.compactMap(\.bytes).reduce(0, +)) } ?? "…")
+                    .font(.dsHeroNumber)
+                    .monospacedDigit()
+                    .lineLimit(1)
+                Text("Total footprint")
+                    .font(.caption)
+                    .foregroundStyle(Palette.textSecondary)
+                    .lineLimit(1)
+            }
+        }
+        .padding(.horizontal, DS.Layout.pagePadding)
+        .padding(.top, DS.Space.xl)
+        .padding(.bottom, DS.Space.lg)
+    }
+
+    private var actionBar: some View {
+        HStack(spacing: DS.Space.sm) {
+            Spacer(minLength: 0)
+            if let scan = model.scan, !app.broken {
+                exportMenu(scan: scan)
+                    .controlSize(.small)
+                    .fixedSize()
+                moreMenu
+                    .controlSize(.small)
+                    .fixedSize()
+            }
+            Button("Show in Finder") { model.reveal(app.url) }
+                .controlSize(.small)
+                .fixedSize()
+            copyMenu
+                .controlSize(.small)
+                .fixedSize()
+        }
+        .padding(.horizontal, DS.Layout.pagePadding)
+        .padding(.bottom, DS.Space.lg)
+    }
+
+    private var moreMenu: some View {
+        Menu {
+            Button("Reset App…") { model.openReset(app) }
+                .disabled(app.broken || model.scan == nil || model.busy || model.quitting)
+            Button("Clear Caches & Logs…") { model.openCacheCleanup(app) }
+                .disabled(app.broken || model.scan == nil || model.busy || model.quitting)
+            Button("Custom Rules…") { model.customRulesApp = app }
+                .disabled(model.busy || model.quitting)
+            Button("Background Items…") { model.openBackgroundItems(for: app) }
+                .disabled(model.busy || model.quitting)
+            Divider()
+            if model.protectedItems.contains(app.url.path) {
+                Button("Stop Protecting App") { model.removeProtection(app.url) }
+            } else {
+                Button("Protect App") { model.protect(app.url) }
+            }
+        } label: {
+            Label("More", systemImage: "ellipsis.circle")
+        }
+        .fixedSize()
+        .help("Reset the app, clear its caches, add custom rules, list background items or protect it")
+    }
+
+    private var copyMenu: some View {
+        Menu("Copy") {
+            Button("Copy Info") { model.copy(infoText) }
+            Button("Copy Bundle ID") { model.copy(app.bundleID) }
+            Button("Copy Path") { model.copy(app.url.path) }
+        }
+        .fixedSize()
+    }
+
+    private var summaryCard: some View {
+        let stats = storageStats
+        return VStack(alignment: .leading, spacing: DS.Space.lg) {
+            HStack(alignment: .top, spacing: DS.Space.lg) {
+                StatItem(title: String(localized: "Bundle size"), value: formattedBytes(app.bytes))
+                StatItem(title: String(localized: "Associated data"), value: stats.map { formattedBytes($0.data) } ?? scanningText)
+                StatItem(title: String(localized: "Caches"), value: stats.map { formattedBytes($0.cache) } ?? scanningText)
+                StatItem(title: String(localized: "Reclaimable"), value: stats.map { formattedBytes($0.reclaimable) } ?? scanningText)
+            }
+            Divider()
+            DisclosureGroup(isExpanded: $detailsOpen.value) {
+                LazyVGrid(
+                    columns: [GridItem(.adaptive(minimum: 190), spacing: DS.Space.xl, alignment: .leading)],
+                    alignment: .leading, spacing: 6
+                ) {
+                    ForEach(detailRows, id: \.0) { label, value in
+                        HStack(alignment: .firstTextBaseline, spacing: DS.Space.md) {
+                            Text(verbatim: label)
+                                .font(.caption)
+                                .foregroundStyle(Palette.textSecondary)
+                                .frame(width: 78, alignment: .leading)
+                            Text(verbatim: value)
+                                .font(.caption)
+                                .foregroundStyle(Palette.textPrimary)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                                .textSelection(.enabled)
+                                .help(value)
+                        }
+                    }
+                }
+                .padding(.top, DS.Space.md)
+            } label: {
+                Text("Details")
+                    .font(.dsSectionTitle)
+                    .foregroundStyle(Palette.textSecondary)
+            }
+        }
+        .cardSurface(padding: DS.Space.lg)
+        .padding(.horizontal, DS.Layout.pagePadding)
+        .padding(.bottom, DS.Space.lg)
     }
 
     private func filterBar(scan: ScanResult) -> some View {
-        HStack(spacing: 8) {
-            TextField("Filter files by name, path or reason", text: $model.candidateSearch)
-                .textFieldStyle(.roundedBorder)
-                .frame(maxWidth: 260)
-            Picker("Sort files by", selection: $model.candidateSort) {
-                ForEach(CandidateSort.allCases) { Text($0.title).tag($0) }
+        HStack(spacing: DS.Space.md) {
+            SearchField(placeholder: "Filter files", text: $model.candidateSearch, focus: $fileSearching)
+                .frame(minWidth: 110, maxWidth: 220)
+                .help("Filter files by name, path or reason")
+            Menu {
+                Picker("Sort files by", selection: $model.candidateSort) {
+                    ForEach(CandidateSort.allCases) { Text($0.title).tag($0) }
+                }
+            } label: {
+                Label(model.candidateSort.title, systemImage: "arrow.up.arrow.down")
+                    .font(.callout)
             }
-            .pickerStyle(.menu)
+            .menuStyle(.borderlessButton)
             .fixedSize()
-            Spacer()
-            Text("\(model.displayedCandidates.count) of \(scan.candidates.count)")
+            .help("Sort files by")
+            selectMenu(scan: scan)
+            Spacer(minLength: DS.Space.sm)
+            Text(verbatim: String(format: String(localized: "%lld of %lld ticked"), model.selectedIDs.count, scan.candidates.count))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.textSecondary)
                 .monospacedDigit()
+                .lineLimit(1)
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 6)
+        .padding(.horizontal, DS.Layout.pagePadding)
+        .padding(.vertical, DS.Space.md)
+    }
+
+    private func selectMenu(scan: ScanResult) -> some View {
+        Menu("Select") {
+            Button("Only certain files") {
+                model.selectedIDs = Set(scan.candidates.filter(\.preselected).map(\.id))
+            }
+            Button("Everything that can be removed") {
+                model.selectedIDs = Set(scan.candidates.filter { $0.eligibility != .blocked }.map(\.id))
+            }
+            Button("Nothing") { model.selectedIDs = [] }
+        }
+        .fixedSize()
+        .help("Choose which files are ticked")
+    }
+
+    private func candidateList(scan: ScanResult) -> some View {
+        List {
+            ForEach(scan.warnings, id: \.self) { warning in
+                HStack(spacing: DS.Space.md) {
+                    Banner(text: warning + " " + String(localized: "Some files may be missing from this list."))
+                    Button("Full Disk Access…") { model.openFullDiskAccess() }
+                        .controlSize(.small)
+                        .fixedSize()
+                }
+                .listRowSeparator(.hidden)
+            }
+            if let cask = model.brewCasks[app.url.path] {
+                Banner(text: homebrewNote(cask), symbol: "shippingbox")
+                    .listRowSeparator(.hidden)
+            }
+            ForEach(scan.notes, id: \.self) { note in
+                Banner(text: note, symbol: "info.circle")
+                    .listRowSeparator(.hidden)
+            }
+            ForEach(model.displayedCandidates) { item in
+                CandidateRow(item: item, selection: $model.selectedIDs, title: item.category.rawValue)
+            }
+            if scan.candidates.count == 1 {
+                Text(String(localized: "No other files were found in your Library."))
+                    .font(.callout)
+                    .foregroundStyle(Palette.textSecondary)
+            } else if model.displayedCandidates.isEmpty,
+                      !model.candidateSearch.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                VStack(spacing: DS.Space.md) {
+                    Text(verbatim: String(format: String(localized: "No files match “%@”."), model.candidateSearch))
+                        .font(.callout)
+                        .foregroundStyle(Palette.textSecondary)
+                    Button("Clear Search") { model.candidateSearch = "" }
+                        .controlSize(.small)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, DS.Space.xxl)
+            }
+        }
+        .listStyle(.inset)
+        .scrollContentBackground(.hidden)
+        .environment(\.defaultMinListRowHeight, DS.Layout.rowMinHeight)
     }
 
     private func exportMenu(scan: ScanResult) -> some View {
@@ -455,83 +699,6 @@ struct AppDetail: View {
         }
         .fixedSize()
         .help("Export this scan or the ticked plan as JSON, CSV or HTML")
-    }
-
-    private var header: some View {
-        HStack(spacing: 14) {
-            FileIcon(url: app.url, size: 56)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(app.name).font(.title2.weight(.semibold)).lineLimit(1)
-                Text(verbatim: String(format: String(localized: "Version %@ · %@"), app.version, app.bundleID))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .textSelection(.enabled)
-                    .lineLimit(1)
-                Text(verbatim: facts)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-                    .help("Facts read from the app bundle and its code signature")
-            }
-            Spacer()
-            VStack(alignment: .trailing, spacing: 3) {
-                if let scan = model.scan {
-                    Text(formattedBytes(scan.candidates.compactMap(\.bytes).reduce(0, +)))
-                        .font(.title2.weight(.semibold))
-                        .monospacedDigit()
-                }
-                HStack(spacing: 8) {
-                    if let scan = model.scan, !app.broken {
-                        Button("Reset App…") { model.openReset(app) }
-                            .controlSize(.small)
-                            .disabled(model.busy || model.quitting)
-                            .help("Move caches, logs, saved state and web data to the Trash while keeping the app installed")
-                        Button("Clear Caches & Logs…") { model.openCacheCleanup(app) }
-                            .controlSize(.small)
-                            .disabled(model.busy || model.quitting)
-                            .help("Move only caches and logs named exactly for this app to the Trash, leaving the app installed")
-                        exportMenu(scan: scan)
-                            .controlSize(.small)
-                        Button("Custom Rules…") { model.customRulesApp = app }
-                            .controlSize(.small)
-                            .disabled(model.busy || model.quitting)
-                            .help("Add your own unticked suggestions for this app, inside the approved Library folders")
-                        Menu("Select") {
-                            Button("Only certain files") {
-                                model.selectedIDs = Set(scan.candidates.filter(\.preselected).map(\.id))
-                            }
-                            Button("Everything that can be removed") {
-                                model.selectedIDs = Set(scan.candidates.filter { $0.eligibility != .blocked }.map(\.id))
-                            }
-                            Button("Nothing") { model.selectedIDs = [] }
-                        }
-                        .fixedSize()
-                        if model.protectedItems.contains(app.url.path) {
-                            Button("Protected") { model.removeProtection(app.url) }
-                                .controlSize(.small)
-                                .help("This app is protected from removal. Click to allow removing it again.")
-                        } else {
-                            Button("Protect App") { model.protect(app.url) }
-                                .controlSize(.small)
-                                .help("Keep this app out of every removal, including batch removal")
-                        }
-                        Button("Background Items…") { model.openBackgroundItems(for: app) }
-                            .controlSize(.small)
-                            .disabled(model.busy || model.quitting)
-                            .help("List login items, launch agents and helpers owned by this app (read-only)")
-                    }
-                    Button("Show in Finder") { model.reveal(app.url) }
-                        .controlSize(.small)
-                    Menu("Copy") {
-                        Button("Copy Info") { model.copy(infoText) }
-                        Button("Copy Bundle ID") { model.copy(app.bundleID) }
-                        Button("Copy Path") { model.copy(app.url.path) }
-                    }
-                    .fixedSize()
-                }
-            }
-        }
-        .padding(16)
     }
 }
 
@@ -562,8 +729,9 @@ struct RemovalResult: View {
                 title: title,
                 text: text
             ) {
-                HStack {
+                HStack(spacing: DS.Space.md) {
                     Button("Put Back (⌘Z)") { model.putBack(entry.id) }
+                        .buttonStyle(.borderedProminent)
                         .disabled(entry.movedCount == 0 || model.busy)
                     ReportExportMenu(report: ScanReport.historyEntry(entry))
                     Button("Done") {
@@ -574,12 +742,17 @@ struct RemovalResult: View {
             }
             if !stayed.isEmpty {
                 List(stayed) { item in
-                    VStack(alignment: .leading) {
-                        Text(model.shortPath(item.original)).font(.caption.monospaced())
-                        Text(item.message).font(.caption).foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(model.shortPath(item.original))
+                            .font(.caption.monospaced())
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                        Text(item.message).font(.caption).foregroundStyle(Palette.textSecondary)
                     }
+                    .padding(.vertical, 2)
                 }
                 .listStyle(.inset)
+                .scrollContentBackground(.hidden)
                 .frame(maxHeight: 200)
             }
         }
@@ -599,89 +772,111 @@ struct BatchDetail: View {
         if apps.isEmpty {
             EmptyState(
                 symbol: "checklist",
-                title: "Choose apps to remove together",
-                text: "Click apps on the left (⌘-click or Shift-click for more). Banish inspects each one, then moves only each app’s certain files in one pass. Everything still goes to the Trash and can be put back."
+                title: String(localized: "Choose apps to remove together"),
+                text: String(localized: "Click apps on the left (⌘-click or Shift-click for more). Banish inspects each one, then moves only each app’s certain files in one pass. Everything still goes to the Trash and can be put back.")
             ) {
                 EmptyView()
             }
         } else {
             VStack(spacing: 0) {
+                HStack(alignment: .firstTextBaseline, spacing: DS.Space.lg) {
+                    VStack(alignment: .leading, spacing: DS.Space.xs) {
+                        Text("Selected apps")
+                            .font(.dsPageTitle)
+                        Text(verbatim: apps.count == 1
+                             ? String(localized: "1 app")
+                             : String(format: String(localized: "%lld apps"), apps.count))
+                            .font(.dsMeta)
+                            .foregroundStyle(Palette.textSecondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, DS.Layout.pagePadding)
+                .padding(.top, DS.Space.xl)
+                .padding(.bottom, DS.Space.lg)
+                Divider()
                 List {
-                    Section("Selected apps") {
-                        ForEach(apps) { app in
-                            HStack(spacing: 10) {
-                                FileIcon(url: app.url, size: 28)
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(app.name).fontWeight(.medium)
-                                    if let error = model.batchScanErrors[app.url.path] {
-                                        Text("Not included: \(error)")
-                                            .font(.caption)
-                                            .foregroundStyle(.orange)
-                                    } else if let item = items.first(where: { $0.app.url.path == app.url.path }) {
-                                        Text("\(item.plan.count) item\(item.plan.count == 1 ? "" : "s") · \(formattedBytes(item.movedBytes))")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                    } else if model.batchScans[app.url.path] != nil {
-                                        Text("Nothing certain to move")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                    } else {
-                                        Text("Inspecting…")
-                                            .font(.caption)
-                                            .foregroundStyle(.secondary)
-                                    }
-                                }
-                                Spacer()
-                                if model.isRunning(app) {
-                                    Text("Running")
+                    ForEach(apps) { app in
+                        HStack(spacing: DS.Space.lg) {
+                            FileIcon(url: app.url, size: 32)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(app.name).font(.dsRowTitle).lineLimit(1)
+                                if let error = model.batchScanErrors[app.url.path] {
+                                    Text("Not included: \(error)")
                                         .font(.caption)
-                                        .foregroundStyle(.secondary)
+                                        .foregroundStyle(Palette.warning)
+                                } else if let item = items.first(where: { $0.app.url.path == app.url.path }) {
+                                    Text(verbatim: item.plan.count == 1
+                                         ? "\(String(localized: "1 item")) · \(formattedBytes(item.movedBytes))"
+                                         : "\(String(format: String(localized: "%lld items"), item.plan.count)) · \(formattedBytes(item.movedBytes))")
+                                        .font(.caption)
+                                        .foregroundStyle(Palette.textSecondary)
+                                } else if model.batchScans[app.url.path] != nil {
+                                    Text("Nothing certain to move")
+                                        .font(.caption)
+                                        .foregroundStyle(Palette.textSecondary)
+                                } else {
+                                    Text("Inspecting…")
+                                        .font(.caption)
+                                        .foregroundStyle(Palette.textSecondary)
                                 }
                             }
+                            Spacer(minLength: DS.Space.md)
+                            if model.isRunning(app) {
+                                StatusBadge(text: String(localized: "Running"), color: Palette.success)
+                            }
                         }
+                        .padding(.vertical, DS.Space.sm)
                     }
                     Section {
                         Text("Only each app and its certain files move (caches, logs and saved state named exactly for it). A file shared by two selected apps is moved once, and data used by a duplicate copy stays. Items that may hold your data are not included here; open an app to choose them individually.")
                             .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Palette.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
+                            .padding(.vertical, DS.Space.sm)
                     }
                 }
                 .listStyle(.inset)
+                .scrollContentBackground(.hidden)
 
-                HStack {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(itemCount == 0
-                            ? "Nothing to move yet"
-                            : "\(items.count) app\(items.count == 1 ? "" : "s") · \(itemCount) item\(itemCount == 1 ? "" : "s") · \(formattedBytes(bytes))")
-                            .fontWeight(.medium)
-                            .monospacedDigit()
-                        Text(model.scanningBatch ? "Inspecting selected apps…" : "Goes to the Trash. You can put it back.")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                VStack(spacing: 0) {
+                    Divider()
+                    HStack(spacing: DS.Space.lg) {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(verbatim: itemCount == 0
+                                 ? String(localized: "Nothing to move yet")
+                                 : "\(apps.count == 1 ? String(localized: "1 app") : String(format: String(localized: "%lld apps"), apps.count)) · \(itemCount == 1 ? String(localized: "1 item") : String(format: String(localized: "%lld items"), itemCount)) · \(formattedBytes(bytes))")
+                                .font(.callout.weight(.semibold))
+                                .monospacedDigit()
+                            Text(model.scanningBatch ? String(localized: "Inspecting selected apps…") : String(localized: "Goes to the Trash. You can put it back."))
+                                .font(.caption)
+                                .foregroundStyle(Palette.textSecondary)
+                        }
+                        Spacer(minLength: DS.Space.md)
+                        if model.busy || model.quitting { ProgressView().controlSize(.small) }
+                        if let progress = model.batchProgress {
+                            Text(verbatim: progress)
+                                .font(.caption)
+                                .foregroundStyle(Palette.textSecondary)
+                                .lineLimit(1)
+                        }
+                        if !items.isEmpty {
+                            ReportExportMenu(
+                                report: ScanReport.dryRunPlan(
+                                    title: "Batch", candidates: items.flatMap(\.plan),
+                                    warnings: Array(model.batchScanErrors.values)),
+                                label: "Export Plan…",
+                                includeRedactedCopy: false)
+                        }
+                        Button("Remove \(items.count) App\(items.count == 1 ? "" : "s")…") { model.requestBatchRemoval() }
+                            .buttonStyle(.borderedProminent)
+                            .tint(Palette.danger)
+                            .controlSize(.large)
+                            .disabled(model.dryRun || items.isEmpty || model.scanningBatch || model.busy || model.quitting || model.loading)
                     }
-                    Spacer()
-                    if model.busy || model.quitting { ProgressView().controlSize(.small) }
-                    if let progress = model.batchProgress {
-                        Text(progress)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    if !items.isEmpty {
-                        ReportExportMenu(
-                            report: ScanReport.dryRunPlan(
-                                title: "Batch", candidates: items.flatMap(\.plan),
-                                warnings: Array(model.batchScanErrors.values)),
-                            label: "Export Plan…",
-                            includeRedactedCopy: false)
-                    }
-                    Button("Remove \(items.count) App\(items.count == 1 ? "" : "s")…") { model.requestBatchRemoval() }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.red)
-                        .controlSize(.large)
-                        .disabled(model.dryRun || items.isEmpty || model.scanningBatch || model.busy || model.quitting || model.loading)
+                    .padding(.horizontal, DS.Layout.pagePadding)
+                    .padding(.vertical, DS.Space.lg)
                 }
-                .padding(14)
                 .background(.bar)
             }
         }
@@ -699,11 +894,12 @@ struct BatchResultView: View {
                 symbol: batch.failures.isEmpty && batch.movedCount > 0 ? "checkmark.circle" : "exclamationmark.circle",
                 title: "\(batch.entries.count) app\(batch.entries.count == 1 ? "" : "s") · \(batch.movedCount) item\(batch.movedCount == 1 ? "" : "s") moved to the Trash",
                 text: batch.movedCount == 0
-                    ? "Nothing was moved. Review the results below."
-                    : "\(formattedBytes(batch.movedBytes)) moved. You can put everything back until you empty the Trash."
+                    ? String(localized: "Nothing was moved. Review the results below.")
+                    : String(format: String(localized: "%@ moved. You can put everything back until you empty the Trash."), formattedBytes(batch.movedBytes))
             ) {
-                HStack {
+                HStack(spacing: DS.Space.md) {
                     Button("Put Back All (⌘Z)") { model.putBackBatch() }
+                        .buttonStyle(.borderedProminent)
                         .disabled(batch.movedCount == 0 || model.busy)
                     ReportExportMenu(report: ScanReport.historyBatch(batch.entries, failures: batch.failures))
                     Button("Done") { model.dismissBatchResult() }
@@ -714,10 +910,11 @@ struct BatchResultView: View {
                 List(batch.failures, id: \.self) { failure in
                     Text(failure)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Palette.textSecondary)
                         .textSelection(.enabled)
                 }
                 .listStyle(.inset)
+                .scrollContentBackground(.hidden)
                 .frame(maxHeight: 160)
             }
         }

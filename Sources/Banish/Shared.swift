@@ -38,20 +38,32 @@ struct EmptyState<Actions: View>: View {
     @ViewBuilder var actions: Actions
 
     var body: some View {
-        VStack(spacing: 10) {
-            Image(systemName: symbol)
-                .font(.system(size: 40, weight: .light))
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
-            Text(title).font(.title2.weight(.semibold))
-            Text(text)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: 380)
-            actions.padding(.top, 6)
+        VStack(spacing: DS.Space.lg) {
+            ZStack {
+                Circle()
+                    .fill(Palette.raised)
+                    .frame(width: 72, height: 72)
+                    .overlay(Circle().strokeBorder(Palette.hairline.opacity(0.6), lineWidth: 0.5))
+                Image(systemName: symbol)
+                    .font(.system(size: 28, weight: .regular))
+                    .foregroundStyle(Palette.textSecondary)
+            }
+            .accessibilityHidden(true)
+            VStack(spacing: DS.Space.sm) {
+                Text(title)
+                    .font(.title3.weight(.semibold))
+                    .multilineTextAlignment(.center)
+                Text(text)
+                    .font(.callout)
+                    .foregroundStyle(Palette.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 380)
+            }
+            actions
+                .padding(.top, DS.Space.xs)
         }
-        .padding(30)
+        .padding(DS.Space.xxxl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
@@ -60,16 +72,29 @@ struct Banner: View {
     let text: String
     var symbol = "exclamationmark.triangle"
 
+    private var tint: Color {
+        symbol.contains("exclamation") || symbol.contains("warning") ? Palette.warning : Palette.info
+    }
+
     var body: some View {
-        Label {
-            Text(text).fixedSize(horizontal: false, vertical: true)
-        } icon: {
-            Image(systemName: symbol).foregroundStyle(.orange)
+        HStack(alignment: .top, spacing: DS.Space.md) {
+            Image(systemName: symbol)
+                .font(.callout.weight(.medium))
+                .foregroundStyle(tint)
+                .accessibilityHidden(true)
+            Text(text)
+                .font(.callout)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
         }
-        .font(.callout)
-        .padding(10)
+        .padding(.horizontal, DS.Space.lg)
+        .padding(.vertical, DS.Space.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.orange.opacity(0.1), in: RoundedRectangle(cornerRadius: 8))
+        .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.card))
+        .overlay(
+            RoundedRectangle(cornerRadius: DS.Radius.card)
+                .strokeBorder(tint.opacity(0.25), lineWidth: 0.5)
+        )
     }
 }
 
@@ -91,8 +116,15 @@ struct CandidateRow: View {
         }
     }
 
+    private var certaintyColor: Color {
+        if blocked { return Palette.neutral }
+        if item.preselected { return Palette.success }
+        if item.confidence == .high { return Palette.info }
+        return Palette.warning
+    }
+
     var body: some View {
-        HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: DS.Space.md) {
             Toggle(isOn: Binding(
                 get: { selection.contains(item.id) },
                 set: { if $0 { selection.insert(item.id) } else { selection.remove(item.id) } }
@@ -102,51 +134,62 @@ struct CandidateRow: View {
             .toggleStyle(.checkbox)
             .labelsHidden()
             .disabled(blocked || model.busy)
+            .padding(.top, 1)
 
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 8) {
-                    Image(systemName: blocked ? "lock" : item.category.symbol)
-                        .foregroundStyle(.secondary)
-                        .frame(width: 16)
-                        .accessibilityHidden(true)
-                    Text(LocalizedStringKey(title)).fontWeight(.medium)
-                    Text(certainty)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(item.preselected ? Color.green : blocked || item.confidence == .high ? .secondary : .orange)
-                    Spacer()
-                    Text(blocked ? "" : formattedBytes(item.bytes))
-                        .monospacedDigit()
+            Group {
+                if item.category == .application, !blocked {
+                    FileIcon(url: item.url, size: 20)
+                } else {
+                    Image(systemName: blocked ? "lock.fill" : item.category.symbol)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(Palette.textSecondary)
+                        .frame(width: 20, height: 20)
+                        .background(Palette.raised, in: RoundedRectangle(cornerRadius: 5))
                 }
-                Text(model.shortPath(item.url))
-                    .font(.caption.monospaced())
-                    .lineLimit(2)
+            }
+            .frame(width: 20, height: 20)
+            .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(alignment: .firstTextBaseline, spacing: DS.Space.sm) {
+                    Text(LocalizedStringKey(title))
+                        .font(.dsRowTitle)
+                        .lineLimit(1)
+                    StatusBadge(text: certainty, color: certaintyColor)
+                    Spacer(minLength: DS.Space.sm)
+                    Text(verbatim: formattedBytes(item.bytes))
+                        .font(.callout)
+                        .monospacedDigit()
+                        .foregroundStyle(blocked ? Palette.textTertiary : Palette.textPrimary)
+                }
+                Text(verbatim: model.shortPath(item.url))
+                    .font(.system(size: 11, design: .monospaced))
+                    .foregroundStyle(Palette.textSecondary)
+                    .lineLimit(1)
                     .truncationMode(.middle)
                     .textSelection(.enabled)
+                    .help(model.shortPath(item.url))
                 Text(item.reason)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 1)
             }
 
-            Button {
-                model.explaining = item
-            } label: {
-                Image(systemName: "info.circle")
+            HStack(spacing: 2) {
+                RowIconButton(
+                    symbol: "info.circle",
+                    help: String(localized: "Explain this item"),
+                    label: String(format: String(localized: "Explain %@"), item.url.lastPathComponent)
+                ) { model.explaining = item }
+                RowIconButton(
+                    symbol: "magnifyingglass",
+                    help: String(localized: "Show in Finder"),
+                    label: String(format: String(localized: "Show %@ in Finder"), item.url.lastPathComponent)
+                ) { model.reveal(item.url) }
             }
-            .buttonStyle(.borderless)
-            .help("Explain this item")
-            .accessibilityLabel(String(format: String(localized: "Explain %@"), item.url.lastPathComponent))
-
-            Button {
-                model.reveal(item.url)
-            } label: {
-                Image(systemName: "magnifyingglass")
-            }
-            .buttonStyle(.borderless)
-            .help("Show in Finder")
-            .accessibilityLabel(String(format: String(localized: "Show %@ in Finder"), item.url.lastPathComponent))
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, DS.Space.sm)
         .contextMenu {
             if model.protectedItems.contains(item.url.path) {
                 Button("Stop Protecting") { model.removeProtection(item.url) }
@@ -167,6 +210,7 @@ struct CandidateRow: View {
 /// The bar under a list: how much is ticked, and the one destructive button.
 struct RemoveBar: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let plan: [Candidate]
 
     private var summary: String {
@@ -178,26 +222,35 @@ struct RemoveBar: View {
     }
 
     var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: DS.Space.lg) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(verbatim: summary)
-                    .fontWeight(.medium)
+                    .font(.callout.weight(.semibold))
                     .monospacedDigit()
-                Text(model.dryRun
-                     ? String(localized: "Dry run: nothing will be moved.")
-                     : String(localized: "Goes to the Trash. You can put it back."))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .contentTransition(.numericText())
+                    .dsAnimation(DS.Motion.quick, value: plan.count, reduceMotion: reduceMotion)
+                Label {
+                    Text(model.dryRun
+                         ? String(localized: "Dry run: nothing will be moved.")
+                         : String(localized: "Goes to the Trash. You can put it back."))
+                } icon: {
+                    Image(systemName: model.dryRun ? "eye" : "arrow.uturn.backward")
+                        .font(.caption)
+                }
+                .font(.caption)
+                .foregroundStyle(Palette.textSecondary)
             }
-            Spacer()
+            Spacer(minLength: DS.Space.md)
             if model.busy || model.quitting { ProgressView().controlSize(.small) }
             Button("Move to Trash…") { model.requestRemoval() }
                 .buttonStyle(.borderedProminent)
-                .tint(.red)
+                .tint(Palette.danger)
                 .controlSize(.large)
                 .disabled(model.dryRun || plan.isEmpty || model.busy || model.quitting || model.loading)
         }
-        .padding(14)
+        .padding(.horizontal, DS.Layout.pagePadding)
+        .padding(.vertical, DS.Space.lg)
         .background(.bar)
+        .overlay(alignment: .top) { Divider() }
     }
 }

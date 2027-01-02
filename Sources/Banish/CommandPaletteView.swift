@@ -81,8 +81,11 @@ struct CommandPaletteView: View {
         let list = items
         let clamped = min(max(selection.value, 0), max(list.count - 1, 0))
         VStack(spacing: 0) {
-            HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass").foregroundStyle(.secondary).accessibilityHidden(true)
+            HStack(spacing: DS.Space.lg) {
+                Image(systemName: "magnifyingglass")
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(Palette.textSecondary)
+                    .accessibilityHidden(true)
                 TextField("Type a command or an app", text: $query.value)
                     .textFieldStyle(.plain)
                     .font(.title3)
@@ -91,12 +94,19 @@ struct CommandPaletteView: View {
                     .onChange(of: query.value) { _, _ in selection.value = 0 }
                     .accessibilityLabel(String(localized: "Command palette search"))
             }
-            .padding(14)
+            .padding(.horizontal, DS.Space.xl)
+            .padding(.vertical, 14)
             Divider()
             if list.isEmpty {
-                Text("Nothing matches “\(query.value)”.")
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, minHeight: 120)
+                VStack(spacing: DS.Space.sm) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.title2)
+                        .foregroundStyle(Palette.textTertiary)
+                        .accessibilityHidden(true)
+                    Text(verbatim: String(format: String(localized: "Nothing matches “%@”."), query.value))
+                        .foregroundStyle(Palette.textSecondary)
+                }
+                .frame(maxWidth: .infinity, minHeight: 160)
             } else {
                 ScrollViewReader { proxy in
                     List {
@@ -105,31 +115,42 @@ struct CommandPaletteView: View {
                                 selection.value = index
                                 run(list, index)
                             } label: {
-                                HStack(spacing: 10) {
+                                HStack(spacing: DS.Space.lg) {
                                     Image(systemName: item.symbol)
-                                        .frame(width: 20)
-                                        .foregroundStyle(.secondary)
+                                        .font(.system(size: 14))
+                                        .frame(width: 22)
+                                        .foregroundStyle(index == clamped ? Palette.accent : Palette.textSecondary)
                                         .accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: 1) {
-                                        Text(item.title).fontWeight(.medium)
-                                        Text(item.subtitle).font(.caption).foregroundStyle(.secondary)
+                                        Text(item.title)
+                                            .font(.body.weight(.medium))
+                                            .lineLimit(1)
+                                        Text(item.subtitle)
+                                            .font(.caption)
+                                            .foregroundStyle(Palette.textSecondary)
+                                            .lineLimit(1)
                                     }
-                                    Spacer()
+                                    Spacer(minLength: DS.Space.md)
                                     if index == clamped {
                                         Image(systemName: "return")
                                             .font(.caption)
-                                            .foregroundStyle(.tertiary)
+                                            .foregroundStyle(Palette.textTertiary)
                                             .accessibilityHidden(true)
                                     }
                                 }
+                                .padding(.horizontal, DS.Space.md)
+                                .padding(.vertical, DS.Space.sm)
                                 .contentShape(Rectangle())
-                                .background(index == clamped ? Color.accentColor.opacity(0.14) : .clear, in: RoundedRectangle(cornerRadius: 6))
+                                .background(index == clamped ? Palette.accent.opacity(0.14) : .clear, in: RoundedRectangle(cornerRadius: 7))
                             }
                             .buttonStyle(.plain)
                             .id(item.id)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 1, leading: DS.Space.md, bottom: 1, trailing: DS.Space.md))
                         }
                     }
                     .listStyle(.plain)
+                    .scrollContentBackground(.hidden)
                     .onChange(of: selection.value) { _, new in
                         if list.indices.contains(new) { proxy.scrollTo(list[new].id) }
                     }
@@ -139,13 +160,15 @@ struct CommandPaletteView: View {
             HStack {
                 Text("↑↓ to move · Return to run · Esc to close")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.textSecondary)
                 Spacer()
                 Button("Close") { model.showPalette = false }
                     .keyboardShortcut(.cancelAction)
             }
-            .padding(10)
+            .padding(.horizontal, DS.Space.xl)
+            .padding(.vertical, DS.Space.lg)
         }
+        .background(Palette.raised)
         .frame(width: 560, height: 420)
         .onKeyPress(.downArrow) {
             move(by: 1, in: list)
