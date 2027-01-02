@@ -639,6 +639,35 @@
         }
       }
     },
+    "%lld files · %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld archivos · %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld Dateien · %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld fichiers · %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ファイル · %@"
+          }
+        }
+      }
+    },
     "%lld folders": {
       "extractionState": "manual",
       "localizations": {
@@ -1074,6 +1103,35 @@
         }
       }
     },
+    "1 GB": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 GB"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 GB"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Go"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 GB"
+          }
+        }
+      }
+    },
     "1 app": {
       "extractionState": "manual",
       "localizations": {
@@ -1302,6 +1360,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 件の削除"
+          }
+        }
+      }
+    },
+    "100 MB": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 MB"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 MB"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 Mo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 MB"
+          }
+        }
+      }
+    },
+    "50 MB": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 MB"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 MB"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 Mo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 MB"
+          }
+        }
+      }
+    },
+    "500 MB": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 MB"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 MB"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 Mo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "500 MB"
           }
         }
       }
@@ -1679,6 +1824,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "関連データ"
+          }
+        }
+      }
+    },
+    "Background": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segundo plano"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrund"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrière-plan"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックグラウンド"
           }
         }
       }
@@ -2582,6 +2756,35 @@
         }
       }
     },
+    "Copy Info, Bundle ID or Path": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar información, ID de paquete o ruta"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Infos, Bundle-ID oder Pfad kopieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier les infos, l’ID de bundle ou le chemin"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "情報、バンドル ID、パスをコピー"
+          }
+        }
+      }
+    },
     "Could not look for AI models": {
       "extractionState": "manual",
       "localizations": {
@@ -2959,31 +3162,31 @@
         }
       }
     },
-    "Developer Data": {
+    "Developer, source, install date, last opened and location": {
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Entwicklerdaten"
-          }
-        },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Datos de desarrollo"
+            "value": "Desarrollador, origen, fecha de instalación, última apertura y ubicación"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entwickler, Quelle, Installationsdatum, zuletzt geöffnet und Ort"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Données de développement"
+            "value": "Développeur, source, date d’installation, dernière ouverture et emplacement"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "開発者データ"
+            "value": "開発元、入手元、インストール日、最後に開いた日、場所"
           }
         }
       }
@@ -4350,6 +4553,35 @@
         }
       }
     },
+    "Large Files": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archivos grandes"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Große Dateien"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers volumineux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大きなファイル"
+          }
+        }
+      }
+    },
     "Large caches and support folders": {
       "extractionState": "manual",
       "localizations": {
@@ -4669,6 +4901,35 @@
         }
       }
     },
+    "Login items, launch agents and helpers found on this Mac. Read-only — manage them in Login Items Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objetos de inicio, agentes de inicio y ayudantes encontrados en este Mac. Solo lectura: adminístralos en Ajustes de objetos de inicio."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anmeldeobjekte, Launch Agents und Helfer auf diesem Mac. Nur Lesen – verwalte sie in den Einstellungen für Anmeldeobjekte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments d’ouverture, agents de lancement et assistants trouvés sur ce Mac. Lecture seule — gérez-les dans les Réglages des éléments d’ouverture."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この Mac で見つかったログイン項目、Launch Agent、ヘルパー。読み取り専用 — ログイン項目の設定で管理します。"
+          }
+        }
+      }
+    },
     "Logs": {
       "extractionState": "manual",
       "localizations": {
@@ -4785,6 +5046,35 @@
         }
       }
     },
+    "Looking for background items…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando elementos en segundo plano…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hintergrundobjekte werden gesucht…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche d’éléments en arrière-plan…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックグラウンド項目を検索中…"
+          }
+        }
+      }
+    },
     "Looking for caches and logs…": {
       "extractionState": "manual",
       "localizations": {
@@ -4843,6 +5133,35 @@
         }
       }
     },
+    "Looking for large files…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscando archivos grandes…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Große Dateien werden gesucht…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche de fichiers volumineux…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大きなファイルを検索中…"
+          }
+        }
+      }
+    },
     "Looking for leftovers…": {
       "extractionState": "manual",
       "localizations": {
@@ -4868,6 +5187,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "残存ファイルを検索中…"
+          }
+        }
+      }
+    },
+    "Map": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マップ"
           }
         }
       }
@@ -5363,6 +5711,35 @@
         }
       }
     },
+    "No background items found": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron elementos en segundo plano"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Hintergrundobjekte gefunden"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun élément en arrière-plan trouvé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バックグラウンド項目が見つかりません"
+          }
+        }
+      }
+    },
     "No caches, logs, preferences or saved state from a missing app were found.": {
       "extractionState": "manual",
       "localizations": {
@@ -5475,6 +5852,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "重複したバンドル ID は見つかりませんでした。"
+          }
+        }
+      }
+    },
+    "No files larger than %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay archivos mayores de %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Dateien größer als %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun fichier de plus de %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ を超えるファイルはありません"
           }
         }
       }
@@ -5620,6 +6026,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "「%@」に一致する残存ファイルはありません。"
+          }
+        }
+      }
+    },
+    "No login items, launch agents, launch daemons, privileged helpers or bundled helpers were found.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontraron objetos de inicio, agentes de inicio, daemons, ayudantes privilegiados ni ayudantes incluidos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Anmeldeobjekte, Launch Agents, Launch Daemons, privilegierten Helfer oder mitgelieferten Helfer gefunden."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun élément d’ouverture, agent de lancement, démon, assistant privilégié ou assistant intégré trouvé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログイン項目、Launch Agent、Launch Daemon、特権ヘルパー、同梱ヘルパーは見つかりませんでした。"
           }
         }
       }
@@ -6175,6 +6610,35 @@
         }
       }
     },
+    "Nothing to map": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada que mostrar en el mapa"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts für die Karte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rien à cartographier"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マップに表示するものがありません"
+          }
+        }
+      }
+    },
     "Nothing to measure": {
       "extractionState": "manual",
       "localizations": {
@@ -6345,6 +6809,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "Only Library folders Banish can read are checked. Try a lower size.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se revisan las carpetas de Library que Banish puede leer. Prueba con un tamaño menor."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Library-Ordner, die Banish lesen darf, werden geprüft. Versuche eine kleinere Größe."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les dossiers Library lisibles par Banish sont vérifiés. Essayez une taille inférieure."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish が読み取れる Library フォルダのみを確認します。より小さいサイズをお試しください。"
           }
         }
       }
@@ -6635,6 +7128,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "フルディスクアクセスの設定を開く"
+          }
+        }
+      }
+    },
+    "Open Login Items Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Ajustes de objetos de inicio"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen für Anmeldeobjekte öffnen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir les Réglages des éléments d’ouverture"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ログイン項目の設定を開く"
           }
         }
       }
@@ -7277,6 +7799,64 @@
         }
       }
     },
+    "Read-only — remove files from Apps or Leftovers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lectura: elimina archivos desde Apps o Restos."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Lesen – Dateien über Apps oder Überbleibsel entfernen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture seule — supprimez des fichiers depuis Apps ou Résidus."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取り専用 — ファイルの削除は「アプリ」または「残存ファイル」から行います。"
+          }
+        }
+      }
+    },
+    "Read-only: Banish lists these items and shows where they live. Turn them off in Login Items Settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lectura: Banish muestra estos elementos y dónde están. Desactívalos en Ajustes de objetos de inicio."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Lesen: Banish listet diese Objekte und ihren Speicherort auf. Schalte sie in den Einstellungen für Anmeldeobjekte aus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture seule : Banish liste ces éléments et leur emplacement. Désactivez-les dans les Réglages des éléments d’ouverture."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取り専用：Banish は項目と保存場所を一覧表示します。ログイン項目の設定でオフにしてください。"
+          }
+        }
+      }
+    },
     "Read-only: Banish never removes developer data or virtual machines. Remove them in Finder or in the app; caches and derived data are rebuilt.": {
       "extractionState": "manual",
       "localizations": {
@@ -7331,6 +7911,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "読み取り専用：この画面からは何も削除できません。アプリまたは残存ファイルを使用してください。"
+          }
+        }
+      }
+    },
+    "Read-only: nothing here can be removed. Open a file in Finder to remove it yourself.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo lectura: aquí no se puede eliminar nada. Abre un archivo en Finder para eliminarlo tú mismo."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Lesen: Hier kann nichts entfernt werden. Öffne eine Datei im Finder, um sie selbst zu entfernen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture seule : rien ne peut être supprimé ici. Ouvrez un fichier dans le Finder pour le supprimer vous-même."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "読み取り専用：ここからは何も削除できません。削除するには Finder でファイルを開いてください。"
           }
         }
       }
@@ -7741,6 +8350,35 @@
         }
       }
     },
+    "Running state unavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado de ejecución no disponible"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausführungsstatus nicht verfügbar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "État d’exécution indisponible"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実行状態を取得できません"
+          }
+        }
+      }
+    },
     "Sandboxed": {
       "extractionState": "manual",
       "localizations": {
@@ -7940,6 +8578,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "残存ファイルをスキャン"
+          }
+        }
+      }
+    },
+    "Scanning…": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analizando…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannen…"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyse…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スキャン中…"
           }
         }
       }
@@ -8349,6 +9016,35 @@
         }
       }
     },
+    "Show files larger than": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar archivos mayores de"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien anzeigen, die größer sind als"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher les fichiers de plus de"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次のサイズを超えるファイルを表示"
+          }
+        }
+      }
+    },
     "Show in Finder": {
       "extractionState": "manual",
       "localizations": {
@@ -8581,6 +9277,35 @@
         }
       }
     },
+    "Sort files by": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenar archivos por"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien sortieren nach"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trier les fichiers par"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイルの並び替え"
+          }
+        }
+      }
+    },
     "Sort old removal groups and their items": {
       "extractionState": "manual",
       "localizations": {
@@ -8635,6 +9360,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "並び替え: %@"
+          }
+        }
+      }
+    },
+    "Space map of %@ across %lld folders": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa de espacio de %@ en %lld carpetas"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherkarte über %@ in %lld Ordnern"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carte de l’espace : %@ réparti sur %lld dossiers"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ のスペースマップ（%lld 個のフォルダ）"
+          }
+        }
+      }
+    },
+    "Squares are sized by disk usage. Select a square for its path.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los cuadrados se dimensionan según el uso de disco. Selecciona uno para ver su ruta."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Quadrate richten sich nach dem belegten Speicher. Wähle ein Quadrat für seinen Pfad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La taille des carrés suit l’espace occupé. Sélectionnez un carré pour afficher son chemin."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "四角形の大きさはディスク使用量に比例します。選ぶとパスが表示されます。"
           }
         }
       }

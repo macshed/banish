@@ -24,13 +24,13 @@ enum DS {
     }
 
     enum Layout {
-        static let sidebarMin: CGFloat = 168
-        static let sidebarIdeal: CGFloat = 186
-        static let sidebarMax: CGFloat = 230
-        static let appListWidth: CGFloat = 276
-        static let rowMinHeight: CGFloat = 44
-        static let appRowHeight: CGFloat = 48
-        static let pagePadding: CGFloat = 18
+        static let sidebarMin: CGFloat = 156
+        static let sidebarIdeal: CGFloat = 160
+        static let sidebarMax: CGFloat = 220
+        static let appListWidth: CGFloat = 250
+        static let rowMinHeight: CGFloat = 40
+        static let appRowHeight: CGFloat = 42
+        static let pagePadding: CGFloat = 16
         static let actionsGap: CGFloat = 8
     }
 
@@ -84,7 +84,7 @@ extension Font {
     static let dsMeta = Font.system(.callout)
     static let dsCaption = Font.system(.caption)
     static let dsStat = Font.system(.callout, weight: .semibold)
-    static let dsHeroNumber = Font.system(.title, weight: .semibold)
+    static let dsHeroNumber = Font.system(.title2, weight: .semibold)
 }
 
 /// A tinted capsule for certainty, source and status labels. The dot carries
@@ -190,8 +190,8 @@ struct PageHeader<Trailing: View>: View {
             trailing
         }
         .padding(.horizontal, DS.Layout.pagePadding)
-        .padding(.top, DS.Space.xl)
-        .padding(.bottom, DS.Space.lg)
+        .padding(.top, DS.Space.lg)
+        .padding(.bottom, DS.Space.md)
     }
 }
 

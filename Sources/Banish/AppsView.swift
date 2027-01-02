@@ -155,7 +155,7 @@ struct AppsView: View {
                         Text(verbatim: String(format: String(localized: "%lld more outside the Applications folders are known."), model.externalAppCount))
                             .font(.caption2)
                             .foregroundStyle(Palette.textTertiary)
-                            .lineLimit(2)
+                            .lineLimit(3)
                     }
                 }
                 .help("Apps elsewhere on this Mac, found from Spotlight metadata. They are never removed here, and their data stays out of Leftovers.")
@@ -253,7 +253,7 @@ struct AppRow: View {
     }
 
     var body: some View {
-        HStack(spacing: DS.Space.lg) {
+        HStack(spacing: DS.Space.md) {
             if model.batchMode {
                 let picked = model.batchSelection.contains(app.url.path)
                 Image(systemName: picked ? "checkmark.circle.fill" : "circle")
@@ -261,7 +261,7 @@ struct AppRow: View {
                     .foregroundStyle(picked ? Palette.accent : Palette.textTertiary)
                     .accessibilityHidden(true)
             }
-            FileIcon(url: app.url, size: 36)
+            FileIcon(url: app.url, size: 30)
             VStack(alignment: .leading, spacing: 1) {
                 Text(app.name)
                     .font(.body.weight(.medium))
@@ -312,9 +312,8 @@ struct AppDetail: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            actionBar
-            if !app.broken, model.scan != nil {
-                summaryCard
+            if app.broken || model.scan == nil {
+                standaloneActions
             }
             Divider()
             content
@@ -335,7 +334,7 @@ struct AppDetail: View {
                 EmptyView()
             }
         } else if let scan = model.scan {
-            filterBar(scan: scan)
+            toolbar(scan: scan)
             candidateList(scan: scan)
             RemoveBar(plan: model.plan)
         } else if let error = model.scanError {
@@ -450,55 +449,119 @@ struct AppDetail: View {
     }
 
     private var header: some View {
-        HStack(alignment: .top, spacing: DS.Space.xl) {
-            FileIcon(url: app.url, size: 60)
-            VStack(alignment: .leading, spacing: DS.Space.xs) {
-                HStack(spacing: DS.Space.md) {
-                    Text(verbatim: app.name)
-                        .font(.dsPageTitle)
-                        .lineLimit(1)
+        VStack(alignment: .leading, spacing: DS.Space.md) {
+            HStack(alignment: .top, spacing: DS.Space.lg) {
+                FileIcon(url: app.url, size: 44)
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: DS.Space.sm) {
+                        Text(verbatim: app.name)
+                            .font(.dsPageTitle)
+                            .lineLimit(1)
+                            .textSelection(.enabled)
+                            .help(app.name)
+                        if model.protectedItems.contains(app.url.path) {
+                            StatusBadge(text: String(localized: "Protected"), color: Palette.accent, symbol: "lock.fill")
+                        }
+                    }
+                    Text(verbatim: String(format: String(localized: "Version %@ · %@"), app.version, app.bundleID))
+                        .font(.dsMeta)
+                        .foregroundStyle(Palette.textSecondary)
                         .textSelection(.enabled)
-                        .help(app.name)
-                    if model.protectedItems.contains(app.url.path) {
-                        StatusBadge(text: String(localized: "Protected"), color: Palette.accent, symbol: "lock.fill")
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .help(app.bundleID)
+                    if !facts.isEmpty {
+                        Text(verbatim: facts)
+                            .font(.caption)
+                            .foregroundStyle(Palette.textSecondary)
+                            .lineLimit(2)
+                            .help("Facts read from the app bundle and its code signature")
                     }
                 }
-                Text(verbatim: String(format: String(localized: "Version %@ · %@"), app.version, app.bundleID))
-                    .font(.dsMeta)
-                    .foregroundStyle(Palette.textSecondary)
-                    .textSelection(.enabled)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                    .help(app.bundleID)
-                if !facts.isEmpty {
-                    Text(verbatim: facts)
+                Spacer(minLength: DS.Space.md)
+                VStack(alignment: .trailing, spacing: 1) {
+                    Text(verbatim: model.scan.map { formattedBytes($0.candidates.compactMap(\.bytes).reduce(0, +)) } ?? "…")
+                        .font(.dsHeroNumber)
+                        .monospacedDigit()
+                        .lineLimit(1)
+                    Text("Total footprint")
                         .font(.caption)
                         .foregroundStyle(Palette.textSecondary)
-                        .lineLimit(2)
-                        .help("Facts read from the app bundle and its code signature")
+                        .lineLimit(1)
                 }
             }
-            Spacer(minLength: DS.Space.md)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(verbatim: model.scan.map { formattedBytes($0.candidates.compactMap(\.bytes).reduce(0, +)) } ?? "…")
-                    .font(.dsHeroNumber)
-                    .monospacedDigit()
-                    .lineLimit(1)
-                Text("Total footprint")
-                    .font(.caption)
-                    .foregroundStyle(Palette.textSecondary)
-                    .lineLimit(1)
+            if !app.broken {
+                HStack(alignment: .top, spacing: DS.Space.lg) {
+                    Grid(alignment: .leading, horizontalSpacing: DS.Space.xl, verticalSpacing: 4) {
+                        GridRow {
+                            compactStat("Bundle size", formattedBytes(app.bytes))
+                            compactStat("Associated data", storageStats.map { formattedBytes($0.data) } ?? scanningText)
+                        }
+                        GridRow {
+                            compactStat("Caches", storageStats.map { formattedBytes($0.cache) } ?? scanningText)
+                            compactStat("Reclaimable", storageStats.map { formattedBytes($0.reclaimable) } ?? scanningText)
+                        }
+                    }
+                    Spacer(minLength: DS.Space.sm)
+                    Button {
+                        detailsOpen.value.toggle()
+                    } label: {
+                        Label("Details", systemImage: "info.circle")
+                            .font(.caption)
+                            .foregroundStyle(Palette.textSecondary)
+                    }
+                    .buttonStyle(.plain)
+                    .help("Developer, source, install date, last opened and location")
+                    .popover(isPresented: $detailsOpen.value, arrowEdge: .bottom) {
+                        detailsPopover
+                    }
+                }
             }
         }
         .padding(.horizontal, DS.Layout.pagePadding)
-        .padding(.top, DS.Space.xl)
-        .padding(.bottom, DS.Space.lg)
+        .padding(.top, DS.Space.lg)
+        .padding(.bottom, DS.Space.md)
     }
 
-    private var actionBar: some View {
-        HStack(spacing: DS.Space.sm) {
-            Spacer(minLength: 0)
-            if let scan = model.scan, !app.broken {
+    private func compactStat(_ title: String, _ value: String) -> some View {
+        HStack(spacing: DS.Space.xs) {
+            Text(verbatim: title)
+                .font(.caption)
+                .foregroundStyle(Palette.textSecondary)
+                .lineLimit(1)
+            Text(verbatim: value)
+                .font(.callout.weight(.semibold))
+                .monospacedDigit()
+                .lineLimit(1)
+        }
+        .fixedSize()
+    }
+
+    private var detailsPopover: some View {
+        VStack(alignment: .leading, spacing: DS.Space.sm) {
+            ForEach(detailRows, id: \.0) { label, value in
+                HStack(alignment: .firstTextBaseline, spacing: DS.Space.md) {
+                    Text(verbatim: label)
+                        .font(.caption)
+                        .foregroundStyle(Palette.textSecondary)
+                        .frame(width: 78, alignment: .leading)
+                    Text(verbatim: value)
+                        .font(.caption)
+                        .foregroundStyle(Palette.textPrimary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .textSelection(.enabled)
+                        .help(value)
+                }
+            }
+        }
+        .padding(DS.Space.lg)
+        .frame(minWidth: 300)
+    }
+
+    private func actionButtons(scan: ScanResult?) -> some View {
+        HStack(spacing: DS.Space.xs) {
+            if let scan, !app.broken {
                 exportMenu(scan: scan)
                     .controlSize(.small)
                     .fixedSize()
@@ -506,15 +569,22 @@ struct AppDetail: View {
                     .controlSize(.small)
                     .fixedSize()
             }
-            Button("Show in Finder") { model.reveal(app.url) }
-                .controlSize(.small)
-                .fixedSize()
+            RowIconButton(
+                symbol: "magnifyingglass",
+                help: String(localized: "Show in Finder"),
+                label: String(format: String(localized: "Show %@ in Finder"), app.name)
+            ) { model.reveal(app.url) }
             copyMenu
-                .controlSize(.small)
-                .fixedSize()
+        }
+    }
+
+    private var standaloneActions: some View {
+        HStack {
+            Spacer(minLength: 0)
+            actionButtons(scan: app.broken ? nil : model.scan)
         }
         .padding(.horizontal, DS.Layout.pagePadding)
-        .padding(.bottom, DS.Space.lg)
+        .padding(.bottom, DS.Space.md)
     }
 
     private var moreMenu: some View {
@@ -541,83 +611,53 @@ struct AppDetail: View {
     }
 
     private var copyMenu: some View {
-        Menu("Copy") {
+        Menu {
             Button("Copy Info") { model.copy(infoText) }
             Button("Copy Bundle ID") { model.copy(app.bundleID) }
             Button("Copy Path") { model.copy(app.url.path) }
+        } label: {
+            Image(systemName: "doc.on.doc")
+                .font(.system(size: 13))
+                .foregroundStyle(Palette.textSecondary)
         }
+        .menuStyle(.borderlessButton)
         .fixedSize()
+        .help("Copy Info, Bundle ID or Path")
+        .accessibilityLabel(String(localized: "Copy"))
     }
 
-    private var summaryCard: some View {
-        let stats = storageStats
-        return VStack(alignment: .leading, spacing: DS.Space.lg) {
-            HStack(alignment: .top, spacing: DS.Space.lg) {
-                StatItem(title: String(localized: "Bundle size"), value: formattedBytes(app.bytes))
-                StatItem(title: String(localized: "Associated data"), value: stats.map { formattedBytes($0.data) } ?? scanningText)
-                StatItem(title: String(localized: "Caches"), value: stats.map { formattedBytes($0.cache) } ?? scanningText)
-                StatItem(title: String(localized: "Reclaimable"), value: stats.map { formattedBytes($0.reclaimable) } ?? scanningText)
-            }
-            Divider()
-            DisclosureGroup(isExpanded: $detailsOpen.value) {
-                LazyVGrid(
-                    columns: [GridItem(.adaptive(minimum: 190), spacing: DS.Space.xl, alignment: .leading)],
-                    alignment: .leading, spacing: 6
-                ) {
-                    ForEach(detailRows, id: \.0) { label, value in
-                        HStack(alignment: .firstTextBaseline, spacing: DS.Space.md) {
-                            Text(verbatim: label)
-                                .font(.caption)
-                                .foregroundStyle(Palette.textSecondary)
-                                .frame(width: 78, alignment: .leading)
-                            Text(verbatim: value)
-                                .font(.caption)
-                                .foregroundStyle(Palette.textPrimary)
-                                .lineLimit(1)
-                                .truncationMode(.middle)
-                                .textSelection(.enabled)
-                                .help(value)
-                        }
-                    }
-                }
-                .padding(.top, DS.Space.md)
-            } label: {
-                Text("Details")
-                    .font(.dsSectionTitle)
-                    .foregroundStyle(Palette.textSecondary)
-            }
-        }
-        .cardSurface(padding: DS.Space.lg)
-        .padding(.horizontal, DS.Layout.pagePadding)
-        .padding(.bottom, DS.Space.lg)
-    }
-
-    private func filterBar(scan: ScanResult) -> some View {
+    private func toolbar(scan: ScanResult) -> some View {
         HStack(spacing: DS.Space.md) {
+            actionButtons(scan: scan)
+            Spacer(minLength: DS.Space.sm)
             SearchField(placeholder: "Filter files", text: $model.candidateSearch, focus: $fileSearching)
-                .frame(minWidth: 110, maxWidth: 220)
+                .frame(minWidth: 88, maxWidth: 130)
                 .help("Filter files by name, path or reason")
             Menu {
                 Picker("Sort files by", selection: $model.candidateSort) {
                     ForEach(CandidateSort.allCases) { Text($0.title).tag($0) }
                 }
             } label: {
-                Label(model.candidateSort.title, systemImage: "arrow.up.arrow.down")
-                    .font(.callout)
+                Image(systemName: "arrow.up.arrow.down")
+                    .font(.system(size: 13))
+                    .foregroundStyle(Palette.textSecondary)
             }
             .menuStyle(.borderlessButton)
             .fixedSize()
             .help("Sort files by")
+            .accessibilityLabel(String(localized: "Sort files by"))
             selectMenu(scan: scan)
-            Spacer(minLength: DS.Space.sm)
+                .controlSize(.small)
+                .fixedSize()
             Text(verbatim: String(format: String(localized: "%lld of %lld ticked"), model.selectedIDs.count, scan.candidates.count))
                 .font(.caption)
                 .foregroundStyle(Palette.textSecondary)
                 .monospacedDigit()
                 .lineLimit(1)
+                .fixedSize()
         }
         .padding(.horizontal, DS.Layout.pagePadding)
-        .padding(.vertical, DS.Space.md)
+        .padding(.vertical, DS.Space.sm)
     }
 
     private func selectMenu(scan: ScanResult) -> some View {

@@ -254,9 +254,9 @@ struct RootView: View {
             .foregroundStyle(Palette.textSecondary)
             .help("How Banish Decides")
         }
-        .padding(.horizontal, DS.Space.lg)
-        .padding(.top, DS.Space.md)
-        .padding(.bottom, DS.Space.lg)
+        .padding(.horizontal, DS.Space.md)
+        .padding(.top, DS.Space.sm)
+        .padding(.bottom, DS.Space.md)
     }
 
     private var detail: some View {

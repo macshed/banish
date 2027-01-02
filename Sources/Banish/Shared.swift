@@ -38,20 +38,20 @@ struct EmptyState<Actions: View>: View {
     @ViewBuilder var actions: Actions
 
     var body: some View {
-        VStack(spacing: DS.Space.lg) {
+        VStack(spacing: DS.Space.md) {
             ZStack {
                 Circle()
                     .fill(Palette.raised)
-                    .frame(width: 72, height: 72)
+                    .frame(width: 56, height: 56)
                     .overlay(Circle().strokeBorder(Palette.hairline.opacity(0.6), lineWidth: 0.5))
                 Image(systemName: symbol)
-                    .font(.system(size: 28, weight: .regular))
+                    .font(.system(size: 22, weight: .regular))
                     .foregroundStyle(Palette.textSecondary)
             }
             .accessibilityHidden(true)
-            VStack(spacing: DS.Space.sm) {
+            VStack(spacing: DS.Space.xs) {
                 Text(title)
-                    .font(.title3.weight(.semibold))
+                    .font(.headline)
                     .multilineTextAlignment(.center)
                 Text(text)
                     .font(.callout)
@@ -63,7 +63,7 @@ struct EmptyState<Actions: View>: View {
             actions
                 .padding(.top, DS.Space.xs)
         }
-        .padding(DS.Space.xxxl)
+        .padding(DS.Space.xxl)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
@@ -87,8 +87,8 @@ struct Banner: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, DS.Space.lg)
-        .padding(.vertical, DS.Space.md)
+        .padding(.horizontal, DS.Space.md)
+        .padding(.vertical, DS.Space.sm)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: DS.Radius.card))
         .overlay(
@@ -124,7 +124,7 @@ struct CandidateRow: View {
     }
 
     var body: some View {
-        HStack(alignment: .top, spacing: DS.Space.md) {
+        HStack(alignment: .top, spacing: DS.Space.sm) {
             Toggle(isOn: Binding(
                 get: { selection.contains(item.id) },
                 set: { if $0 { selection.insert(item.id) } else { selection.remove(item.id) } }
@@ -189,7 +189,7 @@ struct CandidateRow: View {
                 ) { model.reveal(item.url) }
             }
         }
-        .padding(.vertical, DS.Space.sm)
+        .padding(.vertical, DS.Space.xs)
         .contextMenu {
             if model.protectedItems.contains(item.url.path) {
                 Button("Stop Protecting") { model.removeProtection(item.url) }
@@ -249,7 +249,7 @@ struct RemoveBar: View {
                 .disabled(model.dryRun || plan.isEmpty || model.busy || model.quitting || model.loading)
         }
         .padding(.horizontal, DS.Layout.pagePadding)
-        .padding(.vertical, DS.Space.lg)
+        .padding(.vertical, DS.Space.md)
         .background(.bar)
         .overlay(alignment: .top) { Divider() }
     }
