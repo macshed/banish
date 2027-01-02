@@ -1,12 +1,13 @@
 # Banish website
 
-`index.html` is a single, self-contained page for Banish. It can be published with GitHub Pages
-later; it is not deployed yet and there is no build step.
+`index.html` is a single, self-contained page for Banish, published to
+**https://macshed.github.io/banish/** by `.github/workflows/pages.yml` (GitHub Pages, Actions build)
+on every push to `main` that touches `website/`. There is no build step.
 
 - **Inline HTML, CSS and a small amount of inline vanilla JavaScript.** No frameworks, no CDN, no
   external fonts (system font stack only), no analytics, no cookies, no `localStorage`, and no
   network requests — no `<script src>`, no `@import`, no `fetch`/`XMLHttpRequest`, no remote images.
-  Images are the existing screenshots in `../docs/images/`.
+  Images are the screenshots in `images/` (copies of the same PNGs in `../docs/images/`).
 - **JavaScript only enhances; the page is fully usable with JavaScript off.** The whole page is
   readable and navigable without it, and every interactive piece has a complete static fallback:
   - *Review → Trash → Put Back*: the three-step visual becomes a plain ordered sequence of all three
@@ -26,13 +27,12 @@ later; it is not deployed yet and there is no build step.
 
 ## Preview locally
 
-Serve the **repository root** (not just `website/`), so the relative image paths
-`../docs/images/*.png` resolve:
+Serve `website/` (the same folder the Pages workflow uploads), so the image paths `images/*.png`
+resolve:
 
 ```bash
-# from the repository root
-python3 -m http.server 8000
-# then open http://localhost:8000/website/
+python3 -m http.server -d website 8000
+# then open http://localhost:8000/
 ```
 
 Opening `website/index.html` directly from Finder also works for a quick look; relative images
@@ -54,10 +54,10 @@ resolve from the file path.
 
 ## Image paths and publishing notes
 
-- Screenshots live in `../docs/images/` and are rendered offscreen by the app
-  (`BANISH_RENDER=<folder> swift run Banish`) from made-up apps and a fake Library — never from
-  real apps or a real Library. The page shows five views in both appearances through `<picture>`
-  and `prefers-color-scheme`:
+- Screenshots live in `website/images/` (and are copied to `../docs/images/` for the docs) and are
+  rendered offscreen by the app (`BANISH_RENDER=<folder> swift run Banish`) from made-up apps and a
+  fake Library — never from real apps or a real Library. The page shows five views in both
+  appearances through `<picture>` and `prefers-color-scheme`:
   - `review-{light,dark}.png` (lead)
   - `leftovers-{light,dark}.png`
   - `removed-{light,dark}.png`
@@ -66,20 +66,15 @@ resolve from the file path.
 - The palette and components follow the app's design system: neutral macOS surfaces, graphite
   controls, capsule status badges with a dot, white/grey Review checkboxes, and hairline borders.
   The only warm accent is the hand-drawn "undo" swoosh and the sample-kicker dot.
-- If the site is later published with GitHub Pages set to serve the `website/` folder as its root,
-  those `../docs/images` paths will not resolve outside the published root; either publish from a
-  branch/subfolder that keeps `docs/images` available, or copy the PNGs next to the page and
-  update the paths.
-- Social preview meta tags (`og:image`, `twitter:image`) currently use the relative path
-  `../docs/images/review-light.png` as a placeholder. Most social networks want an absolute URL
-  once a real site URL exists; update the tags when the site is published.
+- The page URL is `https://macshed.github.io/banish/` — keep `canonical`, `og:url`, `og:image` and
+  `twitter:image` pointing at it. The Pages workflow checks that every `images/...` reference in
+  `src`/`srcset` exists in `website/`.
 - Outbound links point to GitHub (repository, Releases, issues and docs). No external resource is
   loaded by the page itself.
 
-## Before publishing
+## Editing
 
-1. Add the real site URL (`og:url`, canonical link) once known.
-2. Replace relative social preview image paths with absolute URLs.
-3. Decide where the site is hosted and keep the screenshot paths working there.
-4. Re-check the copy against README and docs if a release changes facts (version, notarization
-   status, features). Do not add numbers or claims that are not verified in the repository.
+- Screenshots: replace the files in `images/` (and the same ones in `../docs/images/` if the docs
+  should match).
+- Re-check the copy against README and docs if a release changes facts (version, notarization
+  status, features). Do not add numbers or claims that are not verified in the repository.
