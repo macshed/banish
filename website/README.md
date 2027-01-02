@@ -1,13 +1,28 @@
-# Banish website (static placeholder)
+# Banish website
 
-`index.html` is a single, self-contained static page for Banish. It is a placeholder that can be
-published with GitHub Pages later; it is not deployed yet and there is no build step.
+`index.html` is a single, self-contained page for Banish. It can be published with GitHub Pages
+later; it is not deployed yet and there is no build step.
 
-- **No JavaScript, cookies, analytics, external fonts, CDNs or third-party resources.** Everything
-  is inline HTML and CSS; images are the existing screenshots in `../docs/images/`.
-- Light and dark mode follow `prefers-color-scheme`; layout is responsive down to phone widths.
-- Semantic sections, a skip link, focus styles and native `<details>` FAQ (works without JS).
-- Copy is factual: no download counts, user counts, benchmarks or accuracy percentages.
+- **Inline HTML, CSS and a small amount of inline vanilla JavaScript.** No frameworks, no CDN, no
+  external fonts (system font stack only), no analytics, no cookies, no `localStorage`, and no
+  network requests — no `<script src>`, no `@import`, no `fetch`/`XMLHttpRequest`, no remote images.
+  Images are the existing screenshots in `../docs/images/`.
+- **JavaScript only enhances; the page is fully usable with JavaScript off.** The whole page is
+  readable and navigable without it, and every interactive piece has a complete static fallback:
+  - *Review → Trash → Put Back*: the three-step visual becomes a plain ordered sequence of all three
+    steps, each with its list of sample files.
+  - *What would be removed*: the sample app's full file list, its default ticks, the precomputed
+    default total (55.7 MB) and a note that the live total needs JavaScript.
+  - *FAQ*: all questions and answers are native `<details>` elements and open without JavaScript.
+    The search box is hidden when JavaScript is off.
+- Light and dark mode follow `prefers-color-scheme`; layout is responsive down to 320px. Motion
+  respects `prefers-reduced-motion: reduce`.
+- Semantic landmarks, a skip link, visible focus rings, native checkboxes and buttons, and an
+  `aria-live` region for the live total.
+- Copy is factual and verifiable in `README.md` and `docs/`: no download counts, user counts,
+  reviews, benchmarks or accuracy percentages. Version 0.3.0 is described as a pre-release whose
+  builds are ad-hoc signed and not notarized, and the manual QA walkthrough is marked as not yet
+  verified.
 
 ## Preview locally
 
@@ -23,13 +38,31 @@ python3 -m http.server 8000
 Opening `website/index.html` directly from Finder also works for a quick look; relative images
 resolve from the file path.
 
+## Interactive pieces
+
+1. **Review → Trash → Put Back** (hero): step buttons with `aria-pressed` and arrow-key support flip
+   one sample app through the three states. All three panels are in the HTML; without JavaScript
+   they are all shown.
+2. **What would be removed** (sample app "Sketchpad", invented — not a real scan): tickable items
+   across Banish's leftover categories, with certainty labels and reasons. Certain items start
+   ticked, uncertain items start unticked and say why, and kept items are disabled checkboxes with
+   the reason shown. The total size and item count update live; **Reset to default ticks** restores
+   the initial selection.
+3. **FAQ search**: filters the native `<details>` items as you type (all search terms must match),
+   announces the count, shows a "no matches" message and restores the reader's open/closed state
+   when cleared.
+
 ## Image paths and publishing notes
 
 - Screenshots are referenced as `../docs/images/review-light.png`, `review-dark.png` (via
-  `<picture>` for dark mode), `leftovers-light.png` and `removed-light.png`. If the site is later
-  published with GitHub Pages set to serve the `website/` folder as its root, those `../docs/images`
-  paths will not resolve outside the published root; either publish from a branch/subfolder that
-  keeps `docs/images` available, or copy the four PNGs next to the page and update the paths.
+  `<picture>` and `prefers-color-scheme`), `leftovers-light.png` and `removed-light.png`.
+- Only the review view exists in both appearances. `leftovers-light.png` and `removed-light.png`
+  are light-only captures; the page labels them as light-only in their captions and does not fake a
+  dark version. Screenshots are rendered offscreen from made-up apps.
+- If the site is later published with GitHub Pages set to serve the `website/` folder as its root,
+  those `../docs/images` paths will not resolve outside the published root; either publish from a
+  branch/subfolder that keeps `docs/images` available, or copy the four PNGs next to the page and
+  update the paths.
 - Social preview meta tags (`og:image`, `twitter:image`) currently use the relative path
   `../docs/images/review-light.png` as a placeholder. Most social networks want an absolute URL
   once a real site URL exists; update the tags when the site is published.
