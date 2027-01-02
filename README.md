@@ -13,7 +13,7 @@ SwiftUI, macOS 14 or later, MIT licence. No accounts, no tracking, no network ac
 **[Download Banish](https://github.com/macshed/banish/releases)** (latest pre-release) ·
 [View all releases](https://github.com/macshed/banish/releases) ·
 [Browse the source](https://github.com/macshed/banish) ·
-[Static website](website/index.html)
+[Website](https://macshed.github.io/banish/)
 
 > **Status: pre-release (0.3.0 in the source tree).** Matching, removal and Put Back are tested
 > against fake apps, a fake Library and a fake Trash. They have not yet been exercised on real
@@ -243,7 +243,7 @@ More in [docs/FAQ.md](docs/FAQ.md) and [docs/TROUBLESHOOTING.md](docs/TROUBLESHO
 - [docs/HOMEBREW.md](docs/HOMEBREW.md): draft Homebrew cask (not published yet; use Releases).
 - [QA.md](QA.md): manual QA walkthrough, every human-only step marked NOT verified.
 - [docs/research.md](docs/research.md): background market and technical research.
-- [Static website](website/index.html): self-contained placeholder page, no scripts or trackers.
+- [Website](https://macshed.github.io/banish/) ([source](website/index.html)): self-contained static page, no scripts or trackers.
 
 ## Build from source
 
