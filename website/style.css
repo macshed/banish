@@ -8,16 +8,16 @@
 
 :root {
   color-scheme: light dark;
-  --paper: #f3f6f5;
+  --paper: #f2f5fa;
   --surface: #fff;
-  --inset: #e7edeb;
-  --ink: #162427;
-  --muted: #4b5d61;
-  --line: #cad6d4;
-  --accent: #9b3d20;
-  --action-bg: #19272a;
+  --inset: #e6edf7;
+  --ink: #162537;
+  --muted: #495c73;
+  --line: #c8d6e7;
+  --accent: #254b9e;
+  --action-bg: #183d8f;
   --action-ink: #fff;
-  --action-hover: #34474a;
+  --action-hover: #254fa7;
   --ok: #215d49;
   --glass: rgb(247 251 251 / 77%);
   --glass-panel: rgb(239 248 249 / 82%);
@@ -25,8 +25,8 @@
   --glass-outline: rgb(45 79 81 / 19%);
   --glass-shadow: 0 15px 36px -18px rgb(25 56 60 / 50%);
   --glass-gleam: rgb(255 255 255 / 74%);
-  --demo-accent: #ffd0b6;
-  --demo-action-ink: #361e13;
+  --demo-accent: #c1d7ff;
+  --demo-action-ink: #142c59;
   --sky: #cbd9dc;
   --stage: #253638;
   --stage-ink: #f4f8f7;
@@ -46,10 +46,10 @@
     --ink: #edf4f3;
     --muted: #b3c3c4;
     --line: #354749;
-    --accent: #ffaf88;
-    --action-bg: #ffc1a2;
-    --action-ink: #2b1c14;
-    --action-hover: #ffd7c4;
+    --accent: #a9c5ff;
+    --action-bg: #bdd3ff;
+    --action-ink: #101e3e;
+    --action-hover: #d5e3ff;
     --ok: #9ddbc4;
     --glass: rgb(20 32 37 / 84%);
     --glass-panel: rgb(28 44 50 / 84%);
@@ -75,7 +75,7 @@ a:hover { text-decoration-thickness: 2px; }
 img { display: block; max-width: 100%; height: auto; }
 code { overflow-wrap: anywhere; font-size: .9em; }
 summary { cursor: pointer; }
-::selection { background: #ffd0b9; color: #301d15; }
+::selection { background: #c1d7ff; color: #11244b; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .wrap { width: min(1120px, 100% - clamp(32px, 9vw, 128px)); margin-inline: auto; }
 .sr-only {
@@ -525,11 +525,11 @@ footer.site p { margin: 6px 0 0; }
 .demo-actions .btn { font-family: inherit; cursor: pointer; }
 .demo-primary {
   color: var(--demo-action-ink);
-  background: linear-gradient(#ffe4d6, var(--demo-accent));
-  border-color: rgb(117 48 20 / 28%);
-  box-shadow: inset 0 1px 0 #fff5ed, 0 5px 15px -9px #6c3219;
+  background: linear-gradient(#e6efff, var(--demo-accent));
+  border-color: rgb(45 82 154 / 28%);
+  box-shadow: inset 0 1px 0 #f4f8ff, 0 5px 15px -9px #244983;
 }
-.demo-primary:hover { background: #ffe6d8; }
+.demo-primary:hover { background: #e6f0ff; }
 .demo-primary:disabled {
   color: var(--muted);
   background: var(--inset);

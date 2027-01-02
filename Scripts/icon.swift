@@ -48,26 +48,17 @@ func generateIcon(pixels: Int, filename: String) throws {
     }
 
     let tile = NSBezierPath(
-        roundedRect: NSRect(x: 80, y: 80, width: 864, height: 864),
-        xRadius: 194,
-        yRadius: 194
+        roundedRect: NSRect(x: 76, y: 76, width: 872, height: 872),
+        xRadius: 196,
+        yRadius: 196
     )
-    NSGradient(starting: color(0.06, 0.11, 0.12), ending: color(0.19, 0.29, 0.30))?
-        .draw(in: tile, angle: 90)
-    color(0.76, 0.90, 0.89, alpha: 0.32).setStroke()
-    tile.lineWidth = 10
+    NSGradient(starting: color(0.08, 0.23, 0.68), ending: color(0.38, 0.64, 0.96))?
+        .draw(in: tile, angle: 82)
+    NSGradient(starting: color(0.77, 0.91, 1, alpha: 0.55), ending: color(0.77, 0.91, 1, alpha: 0))?
+        .draw(in: tile, relativeCenterPosition: NSPoint(x: -0.60, y: 0.65))
+    color(0.88, 0.95, 1, alpha: 0.49).setStroke()
+    tile.lineWidth = 8
     tile.stroke()
-
-    let plate = NSBezierPath(
-        roundedRect: NSRect(x: 180, y: 180, width: 664, height: 664),
-        xRadius: 143,
-        yRadius: 143
-    )
-    NSGradient(starting: color(0.94, 0.42, 0.23), ending: color(1, 0.79, 0.63))?
-        .draw(in: plate, angle: 90)
-    color(1, 0.92, 0.84, alpha: 0.66).setStroke()
-    plate.lineWidth = 9
-    plate.stroke()
 
     let returnArrow = NSBezierPath()
     returnArrow.move(to: NSPoint(x: 330, y: 567))
@@ -81,10 +72,15 @@ func generateIcon(pixels: Int, filename: String) throws {
     returnArrow.move(to: NSPoint(x: 425, y: 662))
     returnArrow.line(to: NSPoint(x: 330, y: 567))
     returnArrow.line(to: NSPoint(x: 425, y: 472))
-    returnArrow.lineWidth = 67
+    returnArrow.lineWidth = 81
     returnArrow.lineCapStyle = .round
     returnArrow.lineJoinStyle = .round
-    color(0.17, 0.10, 0.08).setStroke()
+    let shadow = NSShadow()
+    shadow.shadowColor = color(0.04, 0.12, 0.39, alpha: 0.36)
+    shadow.shadowOffset = NSSize(width: 0, height: -15)
+    shadow.shadowBlurRadius = 28
+    shadow.set()
+    color(0.95, 0.98, 1).setStroke()
     returnArrow.stroke()
 
     NSGraphicsContext.restoreGraphicsState()

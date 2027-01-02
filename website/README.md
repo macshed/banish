@@ -20,7 +20,7 @@ Open `http://localhost:8000/`.
 
 - The screenshot PNGs are also in `docs/images/`. The WebP versions are sized
   for the site. They show the development build with sample apps and files.
-- `images/banish-icon.png` comes from `Scripts/icon.swift`.
+- `images/banish-blue.png` comes from `Scripts/icon.swift`.
 - `images/coast.webp` is an original ImageGen illustration of a foggy Pacific
   Northwest shore, with open sky and forested headlands. It is decorative.
 - Inter is self-hosted under the license in `fonts/OFL.txt`.
