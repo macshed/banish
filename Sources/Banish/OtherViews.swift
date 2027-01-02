@@ -3,74 +3,80 @@ import BanishCore
 
 struct LeftoversView: View {
     @EnvironmentObject private var model: AppModel
+    @FocusState private var searching: Bool
 
     var body: some View {
         VStack(spacing: 0) {
-            // Two rows so long translated labels never squeeze the search field
-            // at the minimum window width.
-            VStack(spacing: 8) {
-                HStack(spacing: 8) {
-                    TextField("Search leftovers", text: $model.leftoverSearch)
-                        .textFieldStyle(.roundedBorder)
-                        .frame(maxWidth: 240)
-                    Spacer()
-                    if let result = model.leftovers, !result.candidates.isEmpty {
-                        let report = ScanReport.leftovers(result)
-                        Menu("Export Leftovers…") {
-                            Button("JSON…") { ReportExporter.export(report, preferred: .json, model: model) }
-                            Button("CSV…") { ReportExporter.export(report, preferred: .csv, model: model) }
-                            Divider()
-                            Button("Copy Redacted Report") { ReportExporter.copyRedacted(report, model: model) }
-                        }
-                        .fixedSize()
-                        .help("Export the leftovers list as a local JSON or CSV file")
+            PageHeader(
+                title: Tab.leftovers.title,
+                subtitle: String(localized: "Leftovers from apps that are already gone. Nothing is ticked for you.")
+            ) {
+                if let result = model.leftovers, !result.candidates.isEmpty {
+                    let report = ScanReport.leftovers(result)
+                    Menu("Export Leftovers…") {
+                        Button("JSON…") { ReportExporter.export(report, preferred: .json, model: model) }
+                        Button("CSV…") { ReportExporter.export(report, preferred: .csv, model: model) }
+                        Divider()
+                        Button("Copy Redacted Report") { ReportExporter.copyRedacted(report, model: model) }
                     }
-                    Button("Scan Again") {
-                        if model.lastRemoval?.items.first?.source == .orphan { model.lastRemoval = nil }
-                        model.refresh()
-                    }
-                    .disabled(model.scanningLeftovers || model.busy || model.quitting)
                     .fixedSize()
+                    .help("Export the leftovers list as a local JSON or CSV file")
                 }
-                HStack(spacing: 10) {
-                    Menu {
-                        Picker("Group by", selection: $model.leftoverGrouping) {
-                            ForEach(LeftoverGrouping.allCases) { Text($0.title).tag($0) }
-                        }
-                    } label: {
-                        Label(String(format: String(localized: "Group: %@"), model.leftoverGrouping.title),
-                              systemImage: "square.stack.3d.up")
-                    }
-                    .menuStyle(.borderlessButton)
-                    .fixedSize()
-                    .help("Group leftovers by bundle ID or by developer")
-                    Menu {
-                        Picker("Sort by", selection: $model.leftoverSort) {
-                            ForEach(LeftoverSort.allCases) { Text($0.title).tag($0) }
-                        }
-                    } label: {
-                        Label(String(format: String(localized: "Sort: %@"), model.leftoverSort.title),
-                              systemImage: "arrow.up.arrow.down")
-                    }
-                    .menuStyle(.borderlessButton)
-                    .fixedSize()
-                    .help("Sort old removal groups and their items")
-                    if model.keptLeftoverCount > 0 {
-                        Toggle(String(format: String(localized: "Show kept (%lld)"), model.keptLeftoverCount), isOn: $model.showKeptLeftovers)
-                            .help("Items Banish will not remove: used by another app, unowned, or not attributed by history.")
-                            .fixedSize()
-                    }
-                    Spacer(minLength: 0)
+                Button("Scan Again") {
+                    if model.lastRemoval?.items.first?.source == .orphan { model.lastRemoval = nil }
+                    model.refresh()
                 }
+                .disabled(model.scanningLeftovers || model.busy || model.quitting)
+                .fixedSize()
             }
-            .padding(14)
+            HStack(spacing: DS.Space.lg) {
+                SearchField(placeholder: "Search leftovers", text: $model.leftoverSearch, focus: $searching)
+                    .frame(minWidth: 140, maxWidth: 260)
+                Menu {
+                    Picker("Group by", selection: $model.leftoverGrouping) {
+                        ForEach(LeftoverGrouping.allCases) { Text($0.title).tag($0) }
+                    }
+                } label: {
+                    Label(String(format: String(localized: "Group: %@"), model.leftoverGrouping.title),
+                          systemImage: "square.stack.3d.up")
+                        .font(.callout)
+                }
+                .menuStyle(.borderlessButton)
+                .fixedSize()
+                .help("Group leftovers by bundle ID or by developer")
+                Menu {
+                    Picker("Sort by", selection: $model.leftoverSort) {
+                        ForEach(LeftoverSort.allCases) { Text($0.title).tag($0) }
+                    }
+                } label: {
+                    Label(String(format: String(localized: "Sort: %@"), model.leftoverSort.title),
+                          systemImage: "arrow.up.arrow.down")
+                        .font(.callout)
+                }
+                .menuStyle(.borderlessButton)
+                .fixedSize()
+                .help("Sort old removal groups and their items")
+                if model.keptLeftoverCount > 0 {
+                    Toggle(String(format: String(localized: "Show kept (%lld)"), model.keptLeftoverCount), isOn: $model.showKeptLeftovers)
+                        .help("Items Banish will not remove: used by another app, unowned, or not attributed by history.")
+                        .fixedSize()
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, DS.Layout.pagePadding)
+            .padding(.bottom, DS.Space.lg)
             Divider()
 
             if let done = model.lastRemoval, done.items.first?.source == .orphan {
                 RemovalResult(entry: done)
             } else if model.scanningLeftovers || model.leftovers == nil {
-                ProgressView("Looking for leftovers…")
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                VStack(spacing: DS.Space.md) {
+                    ProgressView()
+                    Text("Looking for leftovers…")
+                        .font(.callout)
+                        .foregroundStyle(Palette.textSecondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let result = model.leftovers, !result.candidates.isEmpty {
                 let visible = model.visibleLeftovers()
                 if visible.isEmpty {
@@ -88,7 +94,10 @@ struct LeftoversView: View {
                 } else {
                     let sections = model.leftoverSections
                     List {
-                        ForEach(result.warnings, id: \.self) { Banner(text: $0) }
+                        ForEach(result.warnings, id: \.self) { warning in
+                            Banner(text: warning)
+                                .listRowSeparator(.hidden)
+                        }
                         ForEach(sections) { section in
                             Section(model.leftoverSectionTitle(section)) {
                                 ForEach(section.items) {
@@ -98,6 +107,7 @@ struct LeftoversView: View {
                         }
                     }
                     .listStyle(.inset)
+                    .scrollContentBackground(.hidden)
                     RemoveBar(plan: model.leftoverPlan)
                 }
             } else if let result = model.leftovers {
@@ -109,8 +119,9 @@ struct LeftoversView: View {
                 ) {}
             }
         }
+        .background(Palette.canvas)
+        .onChange(of: model.searchFocusRequest) { _, _ in searching = true }
     }
-
 }
 
 extension LeftoverGrouping {
@@ -125,6 +136,7 @@ struct HistoryView: View {
     @EnvironmentObject private var model: AppModel
     @StateObject private var filter = LocalState<HistoryFilter>(HistoryFilter())
     @StateObject private var confirmClear = LocalState<Bool>(false)
+    @FocusState private var searching: Bool
 
     private var summary: String {
         let removals = model.history.count == 1
@@ -151,65 +163,58 @@ struct HistoryView: View {
             }
         } else {
             VStack(spacing: 0) {
-                VStack(spacing: 8) {
-                    HStack(spacing: 8) {
-                        Text(verbatim: summary)
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
-                            .monospacedDigit()
-                            .lineLimit(2)
-                        Spacer()
-                        Menu {
-                            Button("Export as CSV…") { model.exportHistory(defaultCSV: true) }
-                            Button("Export as JSON…") { model.exportHistory(defaultCSV: false) }
-                        } label: {
-                            Label("Export History…", systemImage: "square.and.arrow.up")
-                        }
-                        .fixedSize()
-                        .disabled(model.busy || model.history.isEmpty)
-                        .help("Save a copy of this history as a CSV or JSON file")
-                        Button("Clear History…") { confirmClear.value = true }
-                            .fixedSize()
-                            .disabled(model.busy)
-                            .help("Forget Banish's removal records. Files in the Trash are not deleted.")
-                        Button("Undo Last (⌘Z)") { model.undoLast() }
-                            .fixedSize()
-                            .disabled(model.movedTotal == 0 || model.busy)
+                PageHeader(title: Tab.history.title, subtitle: summary) {
+                    Menu {
+                        Button("Export as CSV…") { model.exportHistory(defaultCSV: true) }
+                        Button("Export as JSON…") { model.exportHistory(defaultCSV: false) }
+                    } label: {
+                        Label("Export History…", systemImage: "square.and.arrow.up")
                     }
-                    HStack(spacing: 8) {
-                        TextField("Search history", text: $filter.value.search)
-                            .textFieldStyle(.roundedBorder)
-                            .frame(maxWidth: 240)
-                        Menu {
-                            Picker("App", selection: $filter.value.appName) {
-                                Text("All Apps").tag(String?.none)
-                                ForEach(HistoryFilter.appNames(in: model.history), id: \.self) { name in
-                                    Text(name).tag(String?.some(name))
-                                }
-                            }
-                        } label: {
-                            Label(filter.value.appName ?? String(localized: "All Apps"), systemImage: "app.badge")
-                        }
-                        .menuStyle(.borderlessButton)
+                    .fixedSize()
+                    .disabled(model.busy || model.history.isEmpty)
+                    .help("Save a copy of this history as a CSV or JSON file")
+                    Button("Undo Last (⌘Z)") { model.undoLast() }
                         .fixedSize()
-                        .help("Show only one app's removals")
-                        Menu {
-                            Picker("Date", selection: $filter.value.range) {
-                                ForEach(HistoryDateRange.allCases) { range in
-                                    Text(range.title).tag(range)
-                                }
-                            }
-                        } label: {
-                            Label(filter.value.range.title, systemImage: "calendar")
-                        }
-                        .menuStyle(.borderlessButton)
+                        .disabled(model.movedTotal == 0 || model.busy)
+                    Button("Clear History…") { confirmClear.value = true }
                         .fixedSize()
-                        .help("Show only removals from a date range")
-                        Spacer(minLength: 0)
-                    }
+                        .disabled(model.busy)
+                        .help("Forget Banish's removal records. Files in the Trash are not deleted.")
                 }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
+                HStack(spacing: DS.Space.lg) {
+                    SearchField(placeholder: "Search history", text: $filter.value.search, focus: $searching)
+                        .frame(minWidth: 150, maxWidth: 260)
+                    Menu {
+                        Picker("App", selection: $filter.value.appName) {
+                            Text("All Apps").tag(String?.none)
+                            ForEach(HistoryFilter.appNames(in: model.history), id: \.self) { name in
+                                Text(name).tag(String?.some(name))
+                            }
+                        }
+                    } label: {
+                        Label(filter.value.appName ?? String(localized: "All Apps"), systemImage: "app.badge")
+                            .font(.callout)
+                    }
+                    .menuStyle(.borderlessButton)
+                    .fixedSize()
+                    .help("Show only one app's removals")
+                    Menu {
+                        Picker("Date", selection: $filter.value.range) {
+                            ForEach(HistoryDateRange.allCases) { range in
+                                Text(range.title).tag(range)
+                            }
+                        }
+                    } label: {
+                        Label(filter.value.range.title, systemImage: "calendar")
+                            .font(.callout)
+                    }
+                    .menuStyle(.borderlessButton)
+                    .fixedSize()
+                    .help("Show only removals from a date range")
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, DS.Layout.pagePadding)
+                .padding(.bottom, DS.Space.lg)
                 Divider()
                 if entries.isEmpty {
                     EmptyState(
@@ -224,8 +229,11 @@ struct HistoryView: View {
                         HistoryRow(entry: entry, expanded: entry.id == model.history.first?.id)
                     }
                     .listStyle(.inset)
+                    .scrollContentBackground(.hidden)
                 }
             }
+            .background(Palette.canvas)
+            .onChange(of: model.searchFocusRequest) { _, _ in searching = true }
             .confirmationDialog(
                 "Clear history?",
                 isPresented: $confirmClear.value,

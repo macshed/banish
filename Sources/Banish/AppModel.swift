@@ -17,6 +17,15 @@ enum Tab: String, CaseIterable, Identifiable {
         case .storage: String(localized: "Storage")
         }
     }
+
+    var symbol: String {
+        switch self {
+        case .apps: "square.grid.2x2"
+        case .leftovers: "shippingbox"
+        case .history: "clock.arrow.circlepath"
+        case .storage: "internaldrive"
+        }
+    }
 }
 
 extension AppSort {
@@ -62,6 +71,7 @@ enum CandidateSort: String, CaseIterable, Identifiable {
 struct RemovalRequest {
     let app: InstalledApp?
     let plan: [Candidate]
+    var largeFiles = false
 }
 
 struct BatchResult {
@@ -150,6 +160,8 @@ final class AppModel: ObservableObject {
     @Published var showWelcome = !UserDefaults.standard.bool(forKey: "banish.welcomeSeen")
     @Published var showHelp = false
     @Published var showPalette = false
+    /// Bumped by ⌘F so the visible section can focus its own search field.
+    @Published var searchFocusRequest = 0
     @Published var infoApp: InstalledApp?
     @Published var explaining: Candidate?
 
@@ -789,6 +801,14 @@ final class AppModel: ObservableObject {
         }
     }
 
+    func requestLargeFileRemoval(_ plan: [Candidate]) {
+        guard !busy, !quitting, !loading, !confirming, !quitPrompt else { return }
+        if dryRun { message = Self.dryRunMessage; return }
+        guard !plan.isEmpty else { return }
+        removalRequest = RemovalRequest(app: nil, plan: plan, largeFiles: true)
+        confirming = true
+    }
+
     func quitSelected(_ request: RemovalRequest) {
         guard let app = request.app, !busy, !quitting else { return }
         quitting = true
@@ -816,6 +836,11 @@ final class AppModel: ObservableObject {
         guard !busy, !quitting else { return }
         let selection = Set(request.plan.map(\.id))
         perform(request) {
+            if request.largeFiles {
+                return try await self.operations.executeLargeFileCleanup(
+                    title: String(localized: "Large Files"), candidates: request.plan,
+                    selection: selection)
+            }
             guard let app = request.app else {
                 return try await self.operations.executeCleanup(
                     title: "Leftovers", candidates: request.plan, selection: selection)
@@ -1495,6 +1520,10 @@ final class AppModel: ObservableObject {
 
     func reveal(_ url: URL) {
         NSWorkspace.shared.activateFileViewerSelecting([url])
+    }
+
+    func requestSearchFocus() {
+        searchFocusRequest &+= 1
     }
 
     func shortPath(_ url: URL) -> String {

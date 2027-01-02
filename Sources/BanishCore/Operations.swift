@@ -160,7 +160,7 @@ public actor OperationCoordinator {
     }
 
     private func recoverTrashLocation(for item: HistoryItem) -> URL? {
-        guard let root = try? policy.authorizedRoot(for: item.original, category: item.category),
+        guard let root = try? policy.historyRoot(for: item.original, category: item.category, source: item.source),
               (try? FileSafety.verifyAncestors(of: item.original)) != nil,
               let originalRoot = try? FileSafety.identity(root),
               let folder = try? trashService.folder(for: item.original),
@@ -380,6 +380,38 @@ public actor OperationCoordinator {
         return entries[0]
     }
 
+    /// Moves ticked large files to the Trash. Each file must be a regular file
+    /// nested inside an approved Library root, unchanged since the scan and not
+    /// protected. Recorded in History with Put Back like any other cleanup.
+    public func executeLargeFileCleanup(
+        title: String,
+        candidates: [Candidate],
+        selection: Set<String>
+    ) throws -> HistoryEntry {
+        try begin()
+        defer { busy = false }
+
+        let plan = RemovalPlanner.make(candidates: candidates, selection: selection)
+
+        guard !plan.isEmpty,
+              plan.count == selection.count,
+              plan.allSatisfy({
+                  $0.source == .storage && $0.eligibility == .manual &&
+                  $0.category != .application && $0.bundleID.isEmpty
+              }) else {
+            throw BanishError.unsafe("The removal selection is invalid.")
+        }
+
+        try record(title, plan, kind: .cleanup)
+
+        for index in plan.indices {
+            move(plan[index], index: index)
+            try save()
+        }
+
+        return entries[0]
+    }
+
     /// Clears caches and logs of an app that stays installed. Exact identifiers
     /// only, nothing preselected, and nothing moves while the app is running.
     public func executeCacheCleanup(
@@ -502,7 +534,10 @@ public actor OperationCoordinator {
 
         let pinned: Pinned
         do {
-            pinned = try currentPolicy().validate(candidate)
+            let policy = currentPolicy()
+            pinned = candidate.source == .storage
+                ? try policy.validateStorageFile(candidate)
+                : try policy.validate(candidate)
         } catch {
             return finish(.failed, error.localizedDescription)
         }
@@ -594,7 +629,7 @@ public actor OperationCoordinator {
                 throw BanishError.unsafe("You protected this item from removal.")
             }
 
-            let root = try policy.authorizedRoot(for: record.original, category: record.category)
+            let root = try policy.historyRoot(for: record.original, category: record.category, source: record.source)
 
             do {
                 try FileSafety.verifyAncestors(of: record.original)

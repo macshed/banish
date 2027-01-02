@@ -5,39 +5,67 @@ import BanishCore
 /// Nothing here can be ticked, moved or removed: use Apps or Leftovers for that.
 struct StorageView: View {
     @EnvironmentObject private var model: AppModel
+    @FocusState private var searching: Bool
 
     var body: some View {
         VStack(spacing: 0) {
-            Picker("Storage view", selection: $model.storageSection) {
-                ForEach(StorageSection.allCases) { Text($0.title).tag($0) }
+            VStack(alignment: .leading, spacing: DS.Space.lg) {
+                VStack(alignment: .leading, spacing: DS.Space.xs) {
+                    Text(Tab.storage.title)
+                        .font(.dsPageTitle)
+                    Text(String(localized: "What takes space in your Library. Everything here is read-only except Large Files, which can move files to the Trash."))
+                        .font(.dsMeta)
+                        .foregroundStyle(Palette.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Picker("Storage view", selection: $model.storageSection) {
+                    ForEach(StorageSection.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .controlSize(.small)
+                .fixedSize()
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .fixedSize()
-            .padding(.top, 10)
-            .padding(.bottom, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, DS.Layout.pagePadding)
+            .padding(.top, DS.Space.xl)
+            .padding(.bottom, DS.Space.lg)
+            Divider()
             switch model.storageSection {
             case .folders: folders
+            case .map: StorageMapView()
+            case .largeFiles: LargeFilesView()
+            case .background: BackgroundItemsSection()
             case .insights: StorageInsightsView()
             case .relationships: StorageRelationshipsView()
             case .models, .developer: ModelDataSection(section: model.storageSection)
             }
+        }
+        .background(Palette.canvas)
+        .onChange(of: model.searchFocusRequest) { _, _ in
+            if model.storageSection != .folders { model.storageSection = .folders }
+            searching = true
         }
     }
 
     @ViewBuilder
     private var folders: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 8) {
-                TextField("Search storage", text: $model.storageSearch)
-                    .textFieldStyle(.roundedBorder)
-                    .frame(maxWidth: 240)
-                Picker("Sort by", selection: $model.storageSort) {
-                    ForEach(StorageSort.allCases) { Text($0.title).tag($0) }
+            HStack(spacing: DS.Space.md) {
+                SearchField(placeholder: "Search storage", text: $model.storageSearch, focus: $searching)
+                    .frame(minWidth: 140, maxWidth: 240)
+                Menu {
+                    Picker("Sort by", selection: $model.storageSort) {
+                        ForEach(StorageSort.allCases) { Text($0.title).tag($0) }
+                    }
+                } label: {
+                    Label(model.storageSort.title, systemImage: "arrow.up.arrow.down")
+                        .font(.callout)
                 }
-                .pickerStyle(.menu)
-                .frame(maxWidth: 170)
-                Spacer()
+                .menuStyle(.borderlessButton)
+                .fixedSize()
+                .help("Sort by")
+                Spacer(minLength: DS.Space.md)
                 if let groups = model.storage, !groups.isEmpty {
                     let report = ScanReport.storage(groups)
                     Menu("Export Overview…") {
@@ -51,9 +79,11 @@ struct StorageView: View {
                 }
                 Button("Scan") { model.loadStorage() }
                     .disabled(model.scanningStorage)
+                    .fixedSize()
                 if model.scanningStorage { ProgressView().controlSize(.small) }
             }
-            .padding(14)
+            .padding(.horizontal, DS.Layout.pagePadding)
+            .padding(.vertical, DS.Space.md)
             Divider()
 
             if let groups = model.storage {
@@ -83,8 +113,13 @@ struct StorageView: View {
                     Button("Scan Again") { model.loadStorage() }
                 }
             } else {
-                ProgressView("Measuring Library folders…")
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                VStack(spacing: DS.Space.md) {
+                    ProgressView()
+                    Text("Measuring Library folders…")
+                        .font(.callout)
+                        .foregroundStyle(Palette.textSecondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
     }
@@ -104,6 +139,7 @@ struct StorageView: View {
             }
         }
         .listStyle(.inset)
+        .scrollContentBackground(.hidden)
     }
 
     private func groupCount(_ count: Int) -> String {
@@ -114,16 +150,25 @@ struct StorageView: View {
         VStack(spacing: 0) {
             Divider()
             HStack {
-                Text(verbatim: String(format: String(localized: "%@ · %@ in approved Library folders"), groupCount(groups.count), formattedBytes(groups.reduce(0) { $0 + $1.bytes })))
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-                Spacer()
+                Label {
+                    Text(verbatim: String(format: String(localized: "%@ · %@ in approved Library folders"), groupCount(groups.count), formattedBytes(groups.reduce(0) { $0 + $1.bytes })))
+                        .font(.callout)
+                        .foregroundStyle(Palette.textSecondary)
+                        .monospacedDigit()
+                } icon: {
+                    Image(systemName: "lock")
+                        .font(.caption)
+                        .foregroundStyle(Palette.textSecondary)
+                }
+                Spacer(minLength: DS.Space.md)
                 Text(String(localized: "Read-only: nothing here can be removed from this view — use Apps or Leftovers."))
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Palette.textSecondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.trailing)
             }
-            .padding(14)
+            .padding(.horizontal, DS.Layout.pagePadding)
+            .padding(.vertical, DS.Space.lg)
         }
     }
 }
@@ -133,40 +178,49 @@ struct StorageRow: View {
     let group: StorageGroup
 
     var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: group.category.symbol)
-                .foregroundStyle(.secondary)
-                .frame(width: 20)
-                .accessibilityHidden(true)
+        HStack(spacing: DS.Space.lg) {
+            Group {
+                if group.category == .application {
+                    FileIcon(url: group.url, size: 20)
+                } else {
+                    Image(systemName: group.category.symbol)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(Palette.textSecondary)
+                        .frame(width: 20, height: 20)
+                        .background(Palette.raised, in: RoundedRectangle(cornerRadius: 5))
+                }
+            }
+            .frame(width: 20, height: 20)
+            .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
-                Text(group.name).lineLimit(1)
-                Text(model.shortPath(group.url))
-                    .font(.caption.monospaced())
-                    .foregroundStyle(.secondary)
+                Text(group.name)
+                    .font(.dsRowTitle)
+                    .lineLimit(1)
+                Text(verbatim: model.shortPath(group.url))
+                    .font(.system(size: 11, design: .monospaced))
+                    .foregroundStyle(Palette.textSecondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
                     .textSelection(.enabled)
+                    .help(model.shortPath(group.url))
             }
-            Spacer()
+            Spacer(minLength: DS.Space.md)
             Text(verbatim: group.itemCount == 1 ? String(localized: "1 item") : String(format: String(localized: "%lld items"), group.itemCount))
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.textSecondary)
                 .monospacedDigit()
-            Text(formattedBytes(group.bytes))
+            Text(verbatim: formattedBytes(group.bytes))
                 .font(.callout)
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Palette.textSecondary)
                 .frame(minWidth: 70, alignment: .trailing)
-            Button {
-                model.reveal(group.url)
-            } label: {
-                Image(systemName: "magnifyingglass")
-            }
-            .buttonStyle(.borderless)
-            .help("Show in Finder")
-            .accessibilityLabel(String(format: String(localized: "Show %@ in Finder"), group.name))
+            RowIconButton(
+                symbol: "magnifyingglass",
+                help: String(localized: "Show in Finder"),
+                label: String(format: String(localized: "Show %@ in Finder"), group.name)
+            ) { model.reveal(group.url) }
         }
-        .padding(.vertical, 2)
-        .accessibilityElement(children: .combine)
+        .padding(.vertical, DS.Space.xs)
+        .accessibilityElement(children: .contain)
     }
 }

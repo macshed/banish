@@ -13,7 +13,7 @@ final class ModelDataModel: ObservableObject {
     private var loadedKey = ""
 
     func loadIfNeeded(policy: PathPolicy, apps: [InstalledApp], section: StorageSection) {
-        guard section != .folders else { return }
+        guard section == .models || section == .developer else { return }
         let key = key(policy, apps, section)
         guard task == nil, loadedKey != key || failed else { return }
         load(policy: policy, apps: apps, section: section)
@@ -26,7 +26,7 @@ final class ModelDataModel: ObservableObject {
     }
 
     func load(policy: PathPolicy, apps: [InstalledApp], section: StorageSection) {
-        guard section != .folders else { return }
+        guard section == .models || section == .developer else { return }
         task?.cancel()
         scanning = true
         failed = false
@@ -40,7 +40,7 @@ final class ModelDataModel: ObservableObject {
                     return (try? await AIModels.scan(home: home), nil)
                 case .developer:
                     return (nil, await DeveloperData.scan(policy: policy, installedApps: apps))
-                case .folders, .insights, .relationships:
+                case .folders, .map, .largeFiles, .background, .insights, .relationships:
                     return (nil, nil)
                 }
             }

@@ -76,6 +76,13 @@ enum Render {
         try file("Library/Containers/\(id)/data", megabytes: 3)
         try file("Library/Caches/net.oldtool.viewer/cache", megabytes: 5)
         try file("Library/Preferences/net.oldtool.viewer.plist", megabytes: 0.01)
+        try file("Library/Application Support/Orbital/backup.bin", megabytes: 60)
+        try write("Library/LaunchAgents/org.example.tunebox.agent.plist", PropertyListSerialization.data(
+            fromPropertyList: [
+                "Label": "org.example.tunebox.agent",
+                "ProgramArguments": [home.appendingPathComponent("Applications/Tunebox.app/Contents/MacOS/bin").path],
+                "RunAtLoad": true
+            ], format: .xml, options: 0))
         try fm.createDirectory(at: home.appendingPathComponent("Trash"), withIntermediateDirectories: true)
         try fm.createDirectory(at: home.appendingPathComponent("Library/Application Support"), withIntermediateDirectories: true)
 
@@ -94,10 +101,10 @@ enum Render {
 
         func settle() async { try? await Task.sleep(nanoseconds: 1_200_000_000) }
 
-        func shot(_ name: String) async throws {
+        func shot(_ name: String, @ViewBuilder root: @escaping () -> some View) async throws {
             for (suffix, appearance) in [("light", NSAppearance.Name.aqua), ("dark", .darkAqua)] {
                 window.appearance = NSAppearance(named: appearance)
-                let view = NSHostingView(rootView: RootView().environmentObject(model))
+                let view = NSHostingView(rootView: AnyView(root().environmentObject(model)))
                 view.sizingOptions = []
                 window.contentView = view
                 window.setContentSize(NSSize(width: 1000, height: 660))
@@ -110,6 +117,10 @@ enum Render {
                 try image.representation(using: .png, properties: [:])?
                     .write(to: folder.appendingPathComponent("\(name)-\(suffix).png"))
             }
+        }
+
+        func shot(_ name: String) async throws {
+            try await shot(name) { RootView() }
         }
 
         model.refresh()
@@ -129,7 +140,19 @@ enum Render {
         model.tab = .storage
         await settle()
         try await shot("storage")
+        model.storageSection = .map
+        await settle()
+        try await shot("storage-map")
+        model.storageSection = .largeFiles
+        await settle()
+        try await shot("large-files")
+        model.storageSection = .background
+        await settle()
+        try await shot("background")
+        model.storageSection = .folders
         model.tab = .apps
+        model.selectedPath = model.apps.first { $0.bundleID == id }?.url.path
+        await settle()
         model.requestRemoval()
         model.confirming = false
         if let request = model.removalRequest { model.remove(request) }
@@ -145,5 +168,21 @@ enum Render {
         model.storageSection = .relationships
         await settle()
         try await shot("relationships")
+        try await shot("settings") {
+            SettingsView()
+                .frame(width: 1000, height: 660)
+                .background(Palette.canvas)
+        }
+        try await shot("palette") {
+            ZStack {
+                Palette.canvas
+                CommandPaletteView()
+                    .background(Palette.raised)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Palette.hairline.opacity(0.7), lineWidth: 0.5))
+                    .shadow(color: .black.opacity(0.18), radius: 24, y: 8)
+            }
+            .frame(width: 1000, height: 660)
+        }
     }
 }
