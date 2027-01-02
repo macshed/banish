@@ -79,6 +79,7 @@ struct BanishApp: App {
             CommandGroup(replacing: .help) {
                 Button("How Banish Decides") { model.showHelp = true }
                     .keyboardShortcut("/", modifiers: .command)
+                Button("Try Banish with Sample Files") { model.showPractice = true }
             }
         }
 
@@ -103,7 +104,10 @@ struct RootView: View {
             .pickerStyle(.segmented)
             .labelsHidden()
             .fixedSize()
-            .padding(8)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+            .banishGlass(radius: 14)
+            .padding(7)
             Divider()
 
             if !model.inventoryWarnings.isEmpty {
@@ -124,6 +128,7 @@ struct RootView: View {
         }
         .background(Color(nsColor: .windowBackgroundColor))
         .sheet(isPresented: $model.showWelcome) { WelcomeView().environmentObject(model) }
+        .sheet(isPresented: $model.showPractice) { PracticeView() }
         .sheet(isPresented: $model.showHelp) { HelpView().environmentObject(model) }
         .sheet(isPresented: $model.showPalette) { CommandPaletteView().environmentObject(model) }
         .sheet(item: $model.infoApp) { app in

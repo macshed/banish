@@ -1364,6 +1364,35 @@
         }
       }
     },
+    "Another installed app uses this folder.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine andere installierte App nutzt diesen Ordner."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra app instalada usa esta carpeta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une autre app installée utilise ce dossier."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のインストール済みアプリがこのフォルダを使用しています。"
+          }
+        }
+      }
+    },
     "Anything that may hold your data (preferences, Application Support, containers, web data) waits for you to tick it.": {
       "extractionState": "manual",
       "localizations": {
@@ -2756,6 +2785,35 @@
         }
       }
     },
+    "Demo": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demostración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デモ"
+          }
+        }
+      }
+    },
     "Derived data, simulators, IDE caches and containers appear here read-only when their app is installed.": {
       "extractionState": "manual",
       "localizations": {
@@ -3332,6 +3390,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "検索"
+          }
+        }
+      }
+    },
+    "Find Leftovers": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste finden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar restos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher les fichiers résiduels"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残存ファイルを探す"
           }
         }
       }
@@ -4756,6 +4843,35 @@
         }
       }
     },
+    "Move to Demo Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Demo-Papierkorb bewegen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a la papelera de demostración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacer dans la corbeille de démonstration"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デモ用のゴミ箱に移動"
+          }
+        }
+      }
+    },
     "Move to Trash": {
       "extractionState": "manual",
       "localizations": {
@@ -4837,6 +4953,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "ゴミ箱に移動…"
+          }
+        }
+      }
+    },
+    "Moved to the Demo Trash": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Demo-Papierkorb bewegt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Movido a la papelera de demostración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacé dans la corbeille de démonstration"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デモ用のゴミ箱に移動しました"
           }
         }
       }
@@ -6552,6 +6697,35 @@
         }
       }
     },
+    "Practice with sample files. This demo makes no changes to your Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übe mit Beispieldateien. Diese Demo verändert nichts auf deinem Mac."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practica con archivos de ejemplo. Esta demostración no modifica tu Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entraînez-vous avec des fichiers d’exemple. Cette démo ne modifie rien sur votre Mac."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サンプルファイルで練習できます。このデモでは Mac に変更を加えません。"
+          }
+        }
+      }
+    },
     "Preferences": {
       "extractionState": "manual",
       "localizations": {
@@ -7219,6 +7393,35 @@
         }
       }
     },
+    "Reset Demo": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demo zurücksetzen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reiniciar la demostración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser la démo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デモをリセット"
+          }
+        }
+      }
+    },
     "Restoration only works while the item is still identifiable in the Trash.": {
       "extractionState": "manual",
       "localizations": {
@@ -7273,6 +7476,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "確認"
+          }
+        }
+      }
+    },
+    "Review an App": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine App prüfen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisar una app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Examiner une app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリを確認"
           }
         }
       }
@@ -7389,6 +7621,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "実行中"
+          }
+        }
+      }
+    },
+    "Sample files put back.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beispieldateien wiederhergestellt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se han restaurado los archivos de ejemplo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fichiers d’exemple remis en place."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サンプルファイルを元に戻しました。"
           }
         }
       }
@@ -7737,6 +7998,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "選択"
+          }
+        }
+      }
+    },
+    "Selected application bundle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ausgewähltes App-Bundle."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquete de la aplicación seleccionada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paquet de l’app sélectionnée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選択したアプリケーションバンドルです。"
           }
         }
       }
@@ -8494,6 +8784,35 @@
         }
       }
     },
+    "The app is gone. This cache can be rebuilt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die App wurde entfernt. Dieser Cache lässt sich neu erstellen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La app ya no está instalada. Esta caché se puede regenerar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’app a été supprimée. Ce cache peut être régénéré."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アプリは削除されています。このキャッシュは再作成できます。"
+          }
+        }
+      }
+    },
     "The app list could not be refreshed.": {
       "extractionState": "manual",
       "localizations": {
@@ -8548,6 +8867,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "アプリ、正確な ID のキャッシュ、ログ、保存済みの状態、およびアプリ内のプログラムを起動する Launch Agent が自動的にチェックされます。"
+          }
+        }
+      }
+    },
+    "The cache name exactly matches the bundle identifier.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Cache-Name stimmt exakt mit der Bundle-ID überein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El nombre de la caché coincide exactamente con el identificador del paquete."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le nom du cache correspond exactement à l’identifiant du paquet."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キャッシュ名がバンドル識別子と完全に一致しています。"
           }
         }
       }
@@ -8668,6 +9016,35 @@
         }
       }
     },
+    "This file can contain your settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei kann deine Einstellungen enthalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este archivo puede contener tus ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier peut contenir vos réglages."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定が含まれている可能性があるファイルです。"
+          }
+        }
+      }
+    },
     "This item is no longer in the Trash (it may have been emptied).": {
       "extractionState": "manual",
       "localizations": {
@@ -8693,6 +9070,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "この項目はもうゴミ箱にありません（ゴミ箱が空にされた可能性があります）。"
+          }
+        }
+      }
+    },
+    "This preferences file could contain personal settings.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei kann persönliche Einstellungen enthalten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este archivo de preferencias podría contener ajustes personales."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce fichier de préférences peut contenir des réglages personnels."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この環境設定ファイルには個人設定が含まれている可能性があります。"
           }
         }
       }
@@ -8780,6 +9186,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "再試行"
+          }
+        }
+      }
+    },
+    "Try Banish": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish ausprobieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar Banish"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayer Banish"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish を試す"
+          }
+        }
+      }
+    },
+    "Try Banish with Sample Files": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Banish mit Beispieldateien ausprobieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probar Banish con archivos de ejemplo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayer Banish avec des fichiers d’exemple"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サンプルファイルで Banish を試す"
           }
         }
       }

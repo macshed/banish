@@ -1,8 +1,10 @@
+import AppKit
 import SwiftUI
 import BanishCore
 
 struct WelcomeView: View {
     @EnvironmentObject private var model: AppModel
+    @State private var showPractice = false
 
     private let points: [(String, LocalizedStringKey)] = [
         ("checklist", "Only what you tick moves, and it goes to the Trash."),
@@ -15,14 +17,18 @@ struct WelcomeView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 12) {
-                Image(systemName: "trash.slash")
-                    .font(.system(size: 26, weight: .medium))
-                    .foregroundStyle(.tint)
+                Image(nsImage: NSApplication.shared.applicationIconImage)
+                    .resizable()
+                    .frame(width: 52, height: 52)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Welcome to Banish").font(.title2.weight(.semibold))
                     Text("Remove a Mac app completely — and undo it.").foregroundStyle(.secondary)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(10)
+            .banishGlass(radius: 16)
 
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(points.indices, id: \.self) { index in
@@ -34,6 +40,7 @@ struct WelcomeView: View {
             .padding(.vertical, 4)
 
             HStack {
+                Button("Try Banish with Sample Files") { showPractice = true }
                 Spacer()
                 Button("Get Started") { model.dismissWelcome() }
                     .keyboardShortcut(.defaultAction)
@@ -41,7 +48,8 @@ struct WelcomeView: View {
             }
         }
         .padding(24)
-        .frame(width: 460)
+        .frame(width: 500)
+        .sheet(isPresented: $showPractice) { PracticeView() }
     }
 }
 

@@ -3,10 +3,10 @@
 GitHub Pages publishes this static site at **https://macshed.github.io/banish/**.
 Pushes to `main` that touch `website/` trigger `.github/workflows/pages.yml`.
 
-The site serves its own font, styles and images. It uses no JavaScript, cookies or
-analytics. The system color scheme controls light and dark mode. The FAQ,
-download instructions and keyboard-operable screenshot gallery work without
-JavaScript.
+The site serves its own font, styles, images and sample demo. It uses no cookies
+or analytics. The two demo workflows run with in-memory sample data in the
+browser. The FAQ, download instructions and keyboard-operable screenshot gallery
+work without JavaScript. The site follows the system color scheme.
 
 ## Local preview
 
@@ -20,7 +20,7 @@ Open `http://localhost:8000/`.
 
 - The screenshot PNGs are also in `docs/images/`. The WebP versions are sized
   for the site. They show the development build with sample apps and files.
-- `images/banish-icon.png` comes from `Scripts/icon.swift`.
+- `images/banish-blue.png` comes from `Scripts/icon.swift`.
 - `images/coast.webp` is an original ImageGen illustration of a foggy Pacific
   Northwest shore, with open sky and forested headlands. It is decorative.
 - Inter is self-hosted under the license in `fonts/OFL.txt`.

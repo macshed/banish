@@ -38,39 +38,50 @@ func generateIcon(pixels: Int, filename: String) throws {
 
     NSGraphicsContext.current = context
 
-    let rect = NSRect(
-        x: s * 0.09,
-        y: s * 0.09,
-        width: s * 0.82,
-        height: s * 0.82
+    // Work in a single coordinate system so the Dock icon and favicon match.
+    let scale = NSAffineTransform()
+    scale.scale(by: s / 1024)
+    scale.concat()
+
+    func color(_ red: CGFloat, _ green: CGFloat, _ blue: CGFloat, alpha: CGFloat = 1) -> NSColor {
+        NSColor(srgbRed: red, green: green, blue: blue, alpha: alpha)
+    }
+
+    let tile = NSBezierPath(
+        roundedRect: NSRect(x: 76, y: 76, width: 872, height: 872),
+        xRadius: 196,
+        yRadius: 196
     )
+    NSGradient(starting: color(0.08, 0.23, 0.68), ending: color(0.38, 0.64, 0.96))?
+        .draw(in: tile, angle: 82)
+    NSGradient(starting: color(0.77, 0.91, 1, alpha: 0.55), ending: color(0.77, 0.91, 1, alpha: 0))?
+        .draw(in: tile, relativeCenterPosition: NSPoint(x: -0.60, y: 0.65))
+    color(0.88, 0.95, 1, alpha: 0.49).setStroke()
+    tile.lineWidth = 8
+    tile.stroke()
 
-    let shape = NSBezierPath(
-        roundedRect: rect,
-        xRadius: s * 0.19,
-        yRadius: s * 0.19
+    let returnArrow = NSBezierPath()
+    returnArrow.move(to: NSPoint(x: 330, y: 567))
+    returnArrow.line(to: NSPoint(x: 562, y: 567))
+    returnArrow.curve(
+        to: NSPoint(x: 562, y: 350),
+        controlPoint1: NSPoint(x: 712, y: 567),
+        controlPoint2: NSPoint(x: 712, y: 350)
     )
-
-    NSColor(calibratedRed: 0.13, green: 0.15, blue: 0.18, alpha: 1).setFill()
-    shape.fill()
-
-    // An arrow that goes round and comes back: removed, and can be put back.
-    let centre = NSPoint(x: s * 0.5, y: s * 0.47)
-    let radius = s * 0.21
-    let arc = NSBezierPath()
-    arc.appendArc(withCenter: centre, radius: radius, startAngle: 90, endAngle: 180, clockwise: true)
-    arc.lineWidth = s * 0.075
-    arc.lineCapStyle = .round
-    NSColor(calibratedRed: 1, green: 0.55, blue: 0.26, alpha: 1).set()
-    arc.stroke()
-
-    let head = NSBezierPath()
-    let top = centre.y + radius
-    head.move(to: NSPoint(x: centre.x - s * 0.15, y: top))
-    head.line(to: NSPoint(x: centre.x + s * 0.01, y: top + s * 0.11))
-    head.line(to: NSPoint(x: centre.x + s * 0.01, y: top - s * 0.11))
-    head.close()
-    head.fill()
+    returnArrow.line(to: NSPoint(x: 494, y: 350))
+    returnArrow.move(to: NSPoint(x: 425, y: 662))
+    returnArrow.line(to: NSPoint(x: 330, y: 567))
+    returnArrow.line(to: NSPoint(x: 425, y: 472))
+    returnArrow.lineWidth = 81
+    returnArrow.lineCapStyle = .round
+    returnArrow.lineJoinStyle = .round
+    let shadow = NSShadow()
+    shadow.shadowColor = color(0.04, 0.12, 0.39, alpha: 0.36)
+    shadow.shadowOffset = NSSize(width: 0, height: -15)
+    shadow.shadowBlurRadius = 28
+    shadow.set()
+    color(0.95, 0.98, 1).setStroke()
+    returnArrow.stroke()
 
     NSGraphicsContext.restoreGraphicsState()
 
