@@ -46,7 +46,6 @@ struct BanishApp: App {
                     .keyboardShortcut("r", modifiers: .command)
                 Toggle("Dry Run (nothing moves)", isOn: $model.dryRun)
                 Divider()
-                Divider()
                 Button("Background Items…") { model.openBackgroundItems(for: model.selectedApp) }
                 Divider()
                 Button("Move to Trash…") { model.removeShortcut() }
