@@ -1,0 +1,54 @@
+name: Performance regression
+
+on:
+  workflow_call:
+  pull_request:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  measure:
+    if: >-
+      !github.event.repository.private &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mode: banish
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Select comparison commit
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_REF: ${{ github.event.pull_request.base.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$BASE_REF" ]; then
+            BASE_REF=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/nightly-maintenance.yml/runs?branch=$DEFAULT_BRANCH&status=success&per_page=20" \
+              --jq '.workflow_runs[0].head_sha // ""')
+          fi
+          if [ -z "$BASE_REF" ] || ! git merge-base --is-ancestor "$BASE_REF" HEAD; then
+            BASE_REF=$(git rev-parse HEAD^)
+          fi
+          echo "sha=$BASE_REF" >> "$GITHUB_OUTPUT"
+      - name: Measure baseline and candidate
+        env:
+          BASE_REF: ${{ steps.base.outputs.sha }}
+          MODE: ${{ matrix.mode }}
+        run: python3 .github/performance-gate.py "$MODE" "$BASE_REF" "$RUNNER_TEMP/performance"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: regression-${{ matrix.mode }}
+          path: ${{ runner.temp }}/performance/
+          retention-days: 30

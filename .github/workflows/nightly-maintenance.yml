@@ -34,8 +34,16 @@ jobs:
           echo '## Banish CLI performance' >> "$GITHUB_STEP_SUMMARY"
           PERF_SKIP_TESTS=1 PERF_SKIP_BUILD=1 ./Scripts/perf.sh | sed 's/^/    /' | tee -a "$GITHUB_STEP_SUMMARY"
 
-  audit:
+  regression:
     if: github.ref_name == github.event.repository.default_branch && !github.event.repository.private
+    uses: ./.github/workflows/performance.yml
+    permissions:
+      contents: read
+      actions: read
+
+  audit:
+    needs: regression
+    if: "!cancelled() && github.ref_name == github.event.repository.default_branch && !github.event.repository.private"
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -55,12 +63,18 @@ jobs:
       - name: Install pinned OpenCode
         continue-on-error: true
         run: npm install --prefix "$RUNNER_TEMP/opencode" --no-audit --no-fund @opencode/cli@2.7.0
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: regression-*
+          path: ${{ runner.temp }}/measured
       - name: Audit public source and PR checks
         env:
           ORCAROUTER_API_KEY: ${{ secrets.ORCAROUTER_API_KEY }}
           FLOPMESH_API_KEY: ${{ secrets.FLOPMESH_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          PERFORMANCE_REPORTS: ${{ runner.temp }}/measured
         run: |
           python3 .github/nightly-audit.py "$RUNNER_TEMP/opencode/node_modules/.bin/opencode" "$RUNNER_TEMP/audit"
       - uses: actions/upload-artifact@v7
@@ -71,7 +85,7 @@ jobs:
           retention-days: 7
 
   delivery:
-    needs: [checks, audit]
+    needs: [checks, regression, audit]
     if: github.event_name == 'schedule' || inputs.audit_only == false
     runs-on: ubuntu-latest
     timeout-minutes: 8
